@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <title>다운힐</title>
 <meta name="ranks" content="downhill-rank">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="i/icon-192.png">
+<link rel="apple-touch-icon" href="i/icon-180.png">
+<meta name="theme-color" content="#08142a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="다운힐">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="폰에서 바로 하는 3D 산악자전거 다운힐 타임어택 게임. 맵은 세 가지, 눈 덮인 알프스, 노을 진 그랜드 캐니언, 은하수가 뜬 하와이의 한밤의 화산이다. 동메달을 따면 다음 맵이 열리고, 맵마다 최고 기록과 메달이 따로 남는다. 좌우 버튼으로 조향하고 브레이크와 부스트를 쓰며 바위, 젖소, 노새, 낙석, 화산탄을 피하고 끊긴 길과 용암 강을 뛰어넘는다. 한 번 완주하면 내 최고 주행이 고스트로 나와 함께 달린다. 빠른 록 음악이 흐른다. mountain bike downhill racing game, three.js, Swiss Alps, Grand Canyon, Hawaii volcano, map select.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Black+Han+Sans&family=Gothic+A1:wght@600;800&display=swap">
 <style>
-:root{color-scheme:light;--sign:#ffd400;--ink:#14213a;--red:#d8232a;--snow:#fff}
+:root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);color-scheme:light;--sign:#ffd400;--ink:#14213a;--red:#d8232a;--snow:#fff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:linear-gradient(#0c1d3d,#2c5688 38%,#8fb2d3 62%,#e9d3b4 78%,#08142a);color:var(--ink);font:600 16px/1.5 "Gothic A1","Apple SD Gothic Neo","Noto Sans KR",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
@@ -23,7 +31,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <body>
 
 <style>
-#hud{position:fixed;inset:0;pointer-events:none;color:#fff;background:linear-gradient(#08142abf,#08142a00 170px);font:italic 800 16px/1 "Barlow Condensed","Black Han Sans",sans-serif}
+#hud{position:fixed;inset:0;border:solid transparent;border-width:var(--st) var(--sr) var(--sb) var(--sl);pointer-events:none;color:#fff;background:linear-gradient(#08142abf,#08142a00 170px) border-box;font:italic 800 16px/1 "Barlow Condensed","Black Han Sans",sans-serif}
 #top{position:absolute;top:10px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start}
 #time{font-size:58px;line-height:.9;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-shadow:3px 3px 0 #08142ab3}
 #time small{font-size:.62em;color:var(--sign)}
@@ -88,7 +96,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </div>
 
 <style>
-#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:12px;padding:max(5vh,20px) 18px max(3.5vh,18px);overflow:auto;touch-action:pan-y;color:#fff;background:linear-gradient(#08142a99,#08142a00 34%,#08142a00 46%,#08142ad9 74%,#08142af2)}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:12px;padding:calc(max(5vh,20px) + var(--st)) calc(18px + var(--sr)) calc(max(3.5vh,18px) + var(--sb)) calc(18px + var(--sl));overflow:auto;touch-action:pan-y;color:#fff;background:linear-gradient(#08142a99,#08142a00 34%,#08142a00 46%,#08142ad9 74%,#08142af2)}
 #menu header{width:min(80%,44vh,400px)}
 #menu header svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 14px #08142a80)}
 #menu h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -167,7 +175,7 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
 .up button,.wide{flex:none;height:50px;padding:0 18px;border-radius:5px;background:#5fd4f5;color:#08142a;font:400 19px/50px "Black Han Sans",sans-serif;transform:skewX(-10deg);white-space:nowrap}
 .up button:disabled,.wide:disabled{opacity:.6}.wide{display:block;width:calc(100% - 12px);margin:0 auto}
 .tip{margin:7px 0 0;font-weight:700;font-size:13.5px;line-height:1.4;text-align:center;color:#d5e2ee}.tip.bad,.more .bad{color:#ff9a6e}
-#ranks{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(2.4vh,14px) 16px max(2vh,12px);color:#fff;background:linear-gradient(#0b1b38fb,#08142afd);word-break:keep-all}
+#ranks{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(max(2.4vh,14px) + var(--st)) calc(16px + var(--sr)) calc(max(2vh,12px) + var(--sb)) calc(16px + var(--sl));color:#fff;background:linear-gradient(#0b1b38fb,#08142afd);word-break:keep-all}
 #ranks>*{width:min(100%,440px)}
 #ranks header{display:flex;align-items:baseline;gap:10px;padding:0 4px}
 #ranks h2{font:400 32px/44px "Black Han Sans",sans-serif;transform:skewX(-8deg)}#total{flex:1;font-weight:800;font-size:15px;color:#c3d3e2}
@@ -186,7 +194,7 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
 #ranks li.say{display:block;height:auto;padding:44px 12px;background:none;text-align:center;font-size:16px}.say button{display:block;margin:14px auto 0;height:44px;padding:0 20px;border-radius:5px;background:#5fd4f5;color:#08142a;font:400 17px/44px "Black Han Sans",sans-serif}
 #foot{flex:none;display:grid;gap:8px}.my{margin:0 0 6px;text-align:center;font-weight:800;font-size:15px}.my b{font:italic 800 25px/1 "Barlow Condensed",sans-serif;color:var(--sign);vertical-align:-2px}
 .more{display:flex;justify-content:center;gap:6px;margin:0}.more button{height:44px;padding:0 10px;background:none;color:#c3d3e2;font-weight:800;font-size:14px}
-@media(max-height:520px){#ranks{padding:8px 16px;gap:6px}#ranks h2{font-size:24px;line-height:40px}#tabs button{height:36px;line-height:36px;font-size:15px}#ranks li{height:38px}#menu{align-items:flex-start}#card{margin:auto 0}.ranked .result dl{display:none!important}.ranked .home #chips{margin-top:2px}#gh,#rk{height:38px}}
+@media(max-height:520px){#ranks{padding:calc(8px + var(--st)) calc(16px + var(--sr)) calc(8px + var(--sb)) calc(16px + var(--sl));gap:6px}#ranks h2{font-size:24px;line-height:40px}#tabs button{height:36px;line-height:36px;font-size:15px}#ranks li{height:38px}#menu{align-items:flex-start}#card{margin:auto 0}.ranked .result dl{display:none!important}.ranked .home #chips{margin-top:2px}#gh,#rk{height:38px}}
 #next{display:block;width:calc(100% - 14px);height:54px;margin:14px auto 0;border-radius:6px;background:linear-gradient(#ff8a4a,#d8322a);color:#fff;font:400 22px/54px "Black Han Sans",sans-serif;transform:skewX(-12deg);box-shadow:0 5px 0 #6d1210;white-space:nowrap}
 #next[hidden],#how[hidden]{display:none}
 #how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -202,6 +210,7 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
 @keyframes shine{0%,55%{left:-40%}100%{left:125%}}
 #go:disabled{background:linear-gradient(90deg,#ffd400 var(--p,0%),#2b4468 0);color:#fff;font-size:22px;box-shadow:0 6px 0 #08142a;letter-spacing:0;text-shadow:0 1px 5px #08142a,0 0 2px #08142a}
 #go:disabled::after{display:none}
+#full{position:fixed;z-index:1;top:calc(4px + var(--st));right:calc(4px + var(--sr));width:46px;height:46px;padding:0;display:grid;place-items:center;background:none;color:#fff}#full svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #08142a)}#full path+path,#full[aria-pressed=true] path{display:none}#full[aria-pressed=true] path+path{display:block}#menu:not(.home) #full.ask{display:none}@media(max-height:520px){#full{top:auto;right:auto;bottom:calc(6px + var(--sb));left:calc(6px + var(--sl))}}
 #row{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-top:14px}
 #row button{height:44px;padding:0 5px;white-space:nowrap;background:none;color:#e6f0fa;font-weight:800;font-size:14px;display:flex;align-items:center;gap:5px}
 #row svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -226,6 +235,7 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
   <div id="tint"></div><i id="ring"></i><div id="spot"></div><p id="wait" role="status"></p>
 </div>
 <main id="menu" class="home">
+  <button id="full" aria-label="전체화면" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
   <header><h1 id="title">다운힐</h1><div id="logo"></div></header>
   <section id="card">
     <div id="home">
@@ -2183,7 +2193,7 @@ function fly(from,to){
   const stop=()=>{if(!R)return;R.dispose();R.forceContextLoss();R=null};
   const down=(async()=>{
     let pics=null;try{pics=await Promise.race([Promise.all(EARTH.need(to)),nap(4500)])}catch(e){}
-    await frame();
+    await FULL.wait;await frame();
     if(pics)try{
       const [e,cl,fa,ne,...pf]=pics,cv=document.createElement('canvas');cv.id='globe';box.querySelectorAll('.pf').forEach((m,i)=>{m.src=pf[i%3].src});
       R=new T.WebGLRenderer({canvas:cv,antialias:false});R.outputEncoding=T.LinearEncoding;const W=innerWidth,H=innerHeight,z=Math.min(devicePixelRatio||1,1.75);R.setPixelRatio(z);R.setSize(W,H,false);old.replaceWith(cv);
@@ -2203,6 +2213,22 @@ function fly(from,to){
   })();
   return {dark:nap(380),down,quick:()=>rate>1,async land(then){over=true;await down;for(let i=0;i<8;i++)await frame();await nap(Math.max(0,(rate>1?800:1550)-(performance.now()-fell)));if(then)then();box.classList.add('off');await nap(1150);clearInterval(watch);box.hidden=true;box.className='';const g=document.createElement('canvas');g.id='globe';g.width=g.height=1;el('globe').replaceWith(g)}};
 }
+/* ---------- full screen: a tap on 출발 clears the address bar away; leaving it (the phone's back gesture) pauses the ride ---------- */
+const FULL=(()=>{
+  const d=document,root=d.documentElement,ask=root.requestFullscreen||root.webkitRequestFullscreen,quit=d.exitFullscreen||d.webkitExitFullscreen,hosted=!!d.querySelector('meta[name=ranks]'),ua=navigator.userAgent;
+  const app=navigator.standalone===true||matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches,b=el('full'),view=d.querySelector('meta[name=viewport]'),plain=view.content;
+  let can=!!ask&&(d.fullscreenEnabled??d.webkitFullscreenEnabled??true)!==false;
+  const F={wait:null,on:()=>!!(d.fullscreenElement||d.webkitFullscreenElement),want:()=>(STORE.get('downhill-full')??(matchMedia('(pointer:coarse)').matches?'1':'0'))=='1',
+    enter(){if(!can||app||F.on())return;if(F.wait)return F.wait;let bad=false;
+      const go=new Promise(ok=>{let n=0;const done=()=>{if(++n>1)ok()};d.addEventListener('fullscreenchange',done,{once:true});d.addEventListener('webkitfullscreenchange',done,{once:true});addEventListener('resize',done,{once:true});setTimeout(ok,650);
+        try{const p=ask.call(root,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{bad=true;ok()})}catch(e){bad=true;ok()}});
+      return F.wait=go.then(()=>{F.wait=null;if(bad){can=false;show()}return !bad})},
+    async tap(){if(F.on()){STORE.set('downhill-full','0');quit.call(d);return}if(can){STORE.set('downhill-full','1');if(await F.enter())return}shelf(tip())}};
+  const tip=()=>/iPhone|iPad|iPod/.test(ua)?'공유 버튼에서 홈 화면에 추가한 뒤, 그 아이콘으로 열면 전체화면이에요':'여기서는 전체화면이 안 돼요. 크롬이나 삼성 인터넷으로 열어 주세요';
+  const show=()=>{const on=F.on();b.hidden=app||!can&&!hosted;b.className=can?'':'ask';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'전체화면 끄기':'전체화면 켜기');view.content=plain+(on||app?',viewport-fit=cover':'')};
+  for(const e of ['fullscreenchange','webkitfullscreenchange'])d.addEventListener(e,()=>{show();if(!F.on()&&!el('hud').hidden&&!busy)el('pause').click()});
+  d.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#go,#next,#re,#again,#duel');if(t&&!t.disabled&&F.want())F.enter()},true);
+  b.onclick=()=>F.tap();show();return F})();
 function counter(){                              // back to the choosing screen
   const m=el('menu');m.hidden=false;m.className='home';el('hud').hidden=true;el('result').hidden=el('next').hidden=el('re').hidden=el('list').hidden=el('gh').hidden=true;el('home').hidden=el('help').hidden=false;el('title').textContent='다운힐';el('logo').innerHTML=lettering([['다운힐',224]],MAPS[here].id!='alps');
 }
