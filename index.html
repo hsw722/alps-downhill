@@ -148,7 +148,7 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
 #chips{display:flex;justify-content:center;gap:10px;margin:4px 0 -6px}#rk{display:none}.ranked .home #rk{display:flex}.ranked .home #chips{margin-top:8px}
 #gh,#rk{align-items:center;gap:7px;height:44px;margin:0;padding:0 6px;white-space:nowrap;background:none;color:#c9f4ff;font-weight:800;font-size:15px;text-shadow:0 1px 4px #08142a}
 #gh{display:flex}#rk{color:#ffe27a}#gh[hidden]{display:none}#gh svg,#rk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
-#gh b{font:italic 800 21px/1 "Barlow Condensed",sans-serif;margin-left:2px}#gh i{padding:4px 9px;border-radius:4px;background:#5fd4f5;color:#08142a;font-style:normal;font-size:13px;line-height:1.2;text-shadow:none}
+#gh i{display:flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:4px;background:#5fd4f5;color:#08142a;font-style:normal;font-size:13.5px;line-height:1;text-shadow:none}#gh i b{font:italic 800 19px/1 "Barlow Condensed",sans-serif}#gh.top i{background:#ffd400}#gh .crown{width:17px;height:14px;fill:#08142a;stroke:none}
 #gh.off{color:#a9bccd}#gh.off i{background:#08142acc;color:#a9bccd;box-shadow:inset 0 0 0 1px #a9bccd80}
 #result .gd,#result .gd .n{color:#a5ecff}
 #rank{display:none}.ranked .result #rank{display:block}
@@ -176,6 +176,7 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
 #tabs button{flex:1 0 auto;height:44px;padding:0 12px;border-radius:5px;background:#ffffff14;color:#c3d3e2;font:400 17px/44px "Black Han Sans",sans-serif;transform:skewX(-10deg);white-space:nowrap}
 #tabs button[aria-pressed=true]{background:var(--sign);color:#08142a}
 #ranks ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+#duel{flex:none;height:48px;padding:0 14px;border-radius:5px;background:linear-gradient(#ff8a4a,#d8322a);color:#fff;font:400 18px/48px "Black Han Sans",sans-serif;transform:skewX(-10deg);width:min(100% - 12px,428px)!important;white-space:nowrap}#duel .crown{width:20px;height:16px;fill:#ffd400;margin-right:8px;vertical-align:-1px}
 #rows{flex:1;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
 #ranks li{flex:none;display:grid;grid-template-columns:42px 20px minmax(0,1fr) auto;align-items:center;gap:9px;height:44px;padding:0 14px 0 4px;background:#ffffff12;border-radius:5px;font-weight:800;font-size:17px}
 #ranks li>i{font:italic 800 25px/1 "Barlow Condensed",sans-serif;text-align:center;color:#c3d3e2}#ranks li.top>i{font-size:32px;color:var(--sign)}
@@ -251,6 +252,7 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
 <section id="ranks" role="dialog" aria-label="순위" hidden>
   <header><h2>순위</h2><span id="total"></span><button id="shut" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
   <div id="tabs" role="group" aria-label="맵"></div>
+  <button id="duel" hidden></button>
   <ol id="rows"></ol>
   <div id="foot"></div>
 </section>
@@ -1458,9 +1460,10 @@ const again=s=>{for(const [a,b] of gapsC)if(s>a-12&&s<b+5)return b+6;return s+3}
 const GN=6;let tape=[],phantom=null,gi=0,gapAt=0,lead=0,leadAt=-9,saved=0;
 const note=()=>{const c=(v,a,k)=>clamp(Math.round((v+a)*k),0,65535),fall=S.crash>0;tape.push(c(S.s,0,20),c(S.x-trail(S.s),60,500),c(S.y-drop(S.s),60,500),c((fall?sin(min(1,(1.15-S.crash)*2.2)*PI/2)*1.45:0)-S.lean,3,1e4),c(S.pitch,3,1e4),S.air>.03||S.fell||fall?1:0)};
 const pack16=a=>{const b=new Uint8Array(new Uint16Array(a).buffer);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
-function summon(){                               // read the stored ride of this map
-  const g=ghostOf(MAP);phantom=null;if(!g)return;try{const a=new Uint16Array(bytes(g.d).buffer);if(a.length>GN*20)phantom={t:g.t,a,n:a.length/GN}}catch(e){}
-  if(phantom)label('고스트 '+fmt(phantom.t));
+let foe='고스트';
+function summon(){                               // whom do we race: my own best ride, the leader's, or nobody
+  const f=foeOf(MAP),g=f.kind=='me'?f.g:f.kind=='top'?f.top:null,lead_=!!g&&(f.kind=='top'||f.first);phantom=null;gi=0;lead=0;gapAt=-9;foe=f.kind=='top'?f.top.r+'위':'고스트';if(!g)return;try{const a=new Uint16Array(bytes(g.d).buffer);if(a.length>GN*20)phantom={t:g.t,a,n:a.length/GN}}catch(e){}
+  if(phantom)label(lead_?f.top.r+'위 '+f.top.n:'고스트 '+fmt(phantom.t),lead_&&f.top.r==1);
 }
 const ghostG=new T.Group(),ghostU={k:{value:0}};ghostG.visible=false;scene.add(ghostG);
 const ghostMat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:ghostU,vertexShader:'varying vec3 n,v;void main(){vec4 q=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-q.xyz;gl_Position=projectionMatrix*q;}',
@@ -1470,8 +1473,11 @@ grab('a/ghost.json').then(b=>b.text()).then(t=>{const d=JSON.parse(t),q=new Int1
   ghostBody=new T.Group();const two=g=>{const o=new T.Group(),a=new T.Mesh(g,ghostPre),b=new T.Mesh(g,ghostMat);b.renderOrder=8;a.frustumCulled=b.frustumCulled=false;o.add(a,b);return o};ghostBody.add(two(g));
   const rim=[at(new T.TorusGeometry(.337,.030,7,30).rotateY(PI/2),0xffffff)];for(let i=0;i<7;i++){const a=i/7*2*PI;rim.push(tube([0,cos(a)*.03,sin(a)*.03],[0,cos(a)*.31,sin(a)*.31],.006,0xffffff,.006,4))}const w=merge(rim);
   for(const p of [REAR,FRONT]){const o=two(w);o.position.set(...p);ghostBody.add(o);ghostWheels.push(o)}ghostG.add(ghostBody);ghostG.scale.setScalar(1.2)}).catch(e=>console.warn("ghost",e));
-const tagC=document.createElement('canvas');tagC.width=384;tagC.height=72;const tagT=new T.CanvasTexture(tagC);tagT.encoding=T.sRGBEncoding;const ghostTag=new T.Sprite(new T.SpriteMaterial({map:tagT,transparent:true,depthTest:false,depthWrite:false,fog:false}));ghostTag.material.color.setRGB(2.1,2.5,2.7);ghostTag.renderOrder=9;ghostTag.visible=false;scene.add(ghostTag);
-function label(t){const c=tagC.getContext('2d');c.clearRect(0,0,384,72);c.font='400 40px "Black Han Sans","Gothic A1",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=12;c.strokeStyle='#08142a';c.strokeText(t,192,38);c.fillStyle='#c9f4ff';c.fillText(t,192,38);tagT.needsUpdate=true}
+const tagC=document.createElement('canvas');tagC.width=512;tagC.height=72;const tagT=new T.CanvasTexture(tagC);tagT.encoding=T.sRGBEncoding;const ghostTag=new T.Sprite(new T.SpriteMaterial({map:tagT,transparent:true,depthTest:false,depthWrite:false,fog:false}));ghostTag.material.color.setRGB(2.1,2.5,2.7);ghostTag.renderOrder=9;ghostTag.visible=false;scene.add(ghostTag);
+function label(t,crown){
+  const c=tagC.getContext('2d');c.clearRect(0,0,512,72);let z=40;const face=()=>c.font=`400 ${z}px "Black Han Sans","Gothic A1",sans-serif`,room=crown?436:492;face();while(z>24&&c.measureText(t).width>room){z-=2;face()}
+  const w=c.measureText(t).width,x=crown?256+25:256;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=12;c.strokeStyle='#08142a';c.strokeText(t,x,38);c.fillStyle=crown?'#ffe27a':'#c9f4ff';c.fillText(t,x,38);
+  if(crown){const l=x-w/2-52,p=new Path2D(`M${l} 52V22l10 12 10-18 10 18 10-12v30z`);c.stroke(p);c.fillStyle='#ffd400';c.fill(p)}tagT.needsUpdate=true}
 const tapeAt=t=>{const {a,n}=phantom,q=clamp(t*10,0,n-1.001),i=floor(q),f=q-i,g=(j,k)=>a[clamp(j,0,n-1)*GN+k],cr=k=>{const p=g(i-1,k),b=g(i,k),c=g(i+1,k),d=g(i+2,k);if(abs(c-b)>(k?2500:120))return f<.5?b:c;return b+.5*f*(c-p+f*(2*p-5*b+4*c-d+f*(3*(b-c)+d-p)))};
   const s=cr(0)/20,x=trail(s)+cr(1)/500-60,fly=g(i,5)||g(i+1,5);return {s,x,y:fly?drop(s)+cr(2)/500-60:floorAt(x,s),roll:cr(3)/1e4-3,pitch:cr(4)/1e4-3}};
 // how far ahead or behind: when was the ghost where the player is now?
@@ -1484,13 +1490,13 @@ function spook(dt){
     k=mix(.07,1,smooth(.8,2.7,dist))*(1-smooth(phantom.t,phantom.t+.8,S.t))*smooth(.15,.8,S.t);
     k*=1-.8*(1-smooth(-1.6,.2,p.s-S.s))*(1-smooth(.9,1.9,abs(p.x-S.x)));   // between the camera and the player: only a hint
     const c=hypot(p.x-cam.position.x,-p.s-cam.position.z);ghostTag.visible=k>.35&&p.s>S.s-1.5&&c<120;if(ghostTag.visible){const z=clamp(c*.044,.3,2.1);ghostTag.position.set(p.x,p.y+2.32+z*.6,-p.s);tagV.copy(ghostTag.position).project(cam);tagW.set(S.x,S.y+2.05,-S.s).project(cam);const low=tagW.y+.05-tagV.y;if(low>0&&abs(tagV.x-tagW.x)<.42)ghostTag.position.y+=low*c*Math.tan(cam.fov*PI/360)*(1-smooth(.26,.42,abs(tagV.x-tagW.x)));   // never on top of the player's own helmet
-      ghostTag.scale.set(z*5.33,z,1);ghostTag.material.opacity=.95*smooth(.35,.8,k)}
+      ghostTag.scale.set(z*7.111,z,1);ghostTag.material.opacity=.95*smooth(.35,.8,k)}
   }else ghostTag.visible=false;
   ghostG.visible=k>.03;ghostU.k.value=k;
   const e=$('gap');if(!on){if(!e.hidden)e.hidden=$('gmark').hidden=true;return}
   if(clock-gapAt<.16&&clock>=gapAt||S.t<1.2)return;gapAt=clock;const g=gapNow(),v=abs(g);e.hidden=$('gmark').hidden=false;$('gmark').style.left=clamp(tapeAt(min(S.t,phantom.t)).s/LEN,0,1)*100+'%';
-  e.className=v<.05?'even':g>0?'late':'';e.innerHTML=v<.05?'고스트와 나란히':`고스트보다 <b>${v.toFixed(1)}</b>초 ${g>0?'늦어요':'빨라요'}`;
-  const side_=g>.12?-1:g<-.12?1:0;if(side_&&side_!=lead){if(side_>0&&lead<0&&S.t-leadAt>6&&S.crash<=0){say('고스트 추월!',900,'ice');tone(784,.16,.08,'triangle');tone(1175,.3,.08,'triangle',1175,.09);leadAt=S.t}lead=side_}
+  e.className=v<.05?'even':g>0?'late':'';e.innerHTML=v<.05?foe+'와 나란히':`${foe}보다 <b>${v.toFixed(1)}</b>초 ${g>0?'늦어요':'빨라요'}`;
+  const side_=g>.12?-1:g<-.12?1:0;if(side_&&side_!=lead){if(side_>0&&lead<0&&S.t-leadAt>6&&S.crash<=0){say(foe+' 추월!',900,'ice');tone(784,.16,.08,'triangle');tone(1175,.3,.08,'triangle',1175,.09);leadAt=S.t}lead=side_}
 }
 function keepRide(){                             // after the finish: the faster ride becomes the ghost
   note();saved=0;const old=ghostOf(MAP);if(tape.length<GN*50)return;if(!old||S.t<old.t){STORE.set(MAP.key+'-ghost',JSON.stringify({v:1,t:S.t,d:pack16(tape)}));saved=old?2:1}
@@ -1602,7 +1608,7 @@ function finish(){
     $('result').innerHTML=`${medal?`<svg class="medal" viewBox="0 0 104 118" role="img" aria-label="${medal}"><path d="M24 0h22l14 46-20 8zM80 0H58L44 46l20 8z" fill="#d8232a"/><path d="M31 0h8l14 48-7 3zM73 0h-8L51 48l7 3z" fill="#fff"/><circle cx="52" cy="78" r="38" fill="${col[2]}"/><circle cx="52" cy="76" r="37" fill="${col[1]}"/><circle cx="52" cy="76" r="29" fill="${col[0]}"/>${got?`<path d="M27 88 45 60l9 13 6-8 17 23z" fill="${col[2]}"/><path d="M45 60 38 71l6 2 3-3 4 3 1-2z" fill="#fff"/>`:`<path d="M39 60h26l10 12-23 26-23-26z" fill="#1b9fd6"/><path d="M39 60h26l-6 12H45z" fill="#d9f8ff"/><path d="M45 72h14l-7 26z" fill="#6fd6fb"/><path d="M39 60l6 12H29z" fill="#8fe3ff"/><path d="M59 72h16l-23 26z" fill="#1583b5"/>`}</svg>`:''}
       <div class="t">${big(S.t)}</div>${rec?`<div class="new">${old?'신기록! '+(old-S.t).toFixed(1)+'초 단축':'첫 기록'}</div>${S.key>0?`<div class="new">${MAPS[S.key].name} 열림!</div>`:''}`:`<p>최고 기록<b class="n">${fmt(best)}</b></p>`}
       ${next?`<p>${next[0]}까지<b class="n">${(S.t-next[1]+.05).toFixed(1)}</b>초</p>`:''}
-      ${gd!==null?`<p class="gd">고스트보다<b class="n">${abs(gd).toFixed(1)}</b>초 ${gd<0?'빨랐어요':'늦었어요'}</p>`:saved==1?'<p class="gd">이 주행이 고스트로 저장됐어요</p>':''}
+      ${gd!==null?`<p class="gd">${foe}보다<b class="n">${abs(gd).toFixed(1)}</b>초 ${gd<0?'빨랐어요':'늦었어요'}</p>`:saved==1?'<p class="gd">이 주행이 고스트로 저장됐어요</p>':''}
       <dl><div><dt>넘어짐</dt><dd>${S.crashes}<small>번</small></dd></div><div><dt>공중</dt><dd>${S.airTot.toFixed(1)}<small>초</small></dd></div><div><dt>${MAP.flower}</dt><dd>${S.pick}<small>개</small></dd></div></dl>`;
     const nb=$('next');nb.hidden=!(nx<MAPS.length&&opened(nx)&&(S.key==nx||!record(MAPS[nx])));if(!nb.hidden){nb.textContent=MAPS[nx].name+' 달리기';nb.onclick=()=>{here=nx;STORE.set('downhill-map',MAPS[nx].id);depart()}}
     panel('result','한 번 더');standing(MAP,rec)},2300);
@@ -1755,19 +1761,24 @@ function loop(t){
 }
 window.game={petals,get ghost(){return [!!phantom,!!ghostBody,ghostG.visible,ghostU.k.value,ghostG.position.toArray(),ghostTag.visible,ghostTag.position.toArray(),ghostTag.position.clone().project(cam).toArray(),new T.Vector3(S.x,S.y+1.9,-S.s).project(cam).toArray(),ghostTag.scale.x]},tapeAt:t=>tapeAt(t),get tape(){return tape},get phantom(){return phantom},summon,keepRide,note,camera(h,b,l){HI=h;BK=b;LK=l},MAP,COURSE,movers,ground,floorAt,snowAt,crash,home,SHOTS,TYPES,BUILD,homeOf,housePaint,flues,film(i,t){shot=i-1;nextShot();const q=SHOTS[i];for(let x=0;x<t;x+=1/60){const k=q.slow.call?q.slow(S.s):q.slow;for(let y=0;y<k*2;y+=1)step(1/120*min(1,k*2-y));shotT+=1/60;if(floor(x*60)%24==0||x>t-.05)draw(k/60)}},set intro(v){intro=v},set endT(v){endT=v},mix:()=>mix_(),get sound(){return {AC,mus,noFx,noMusic,mixed}},hook:null,trees,cam,scene,get S(){return S},set level(l){level=l;size()},R,key,step,draw,hud,trail,slope,near,play,stop(){live=false},LEN};
 requestAnimationFrame(loop);
-return {id:MAP.id,hold(v){held=v},start(sky){play(true,sky)},close(){live=false;undo.forEach(f=>{try{f()}catch(e){}})}};
+return {id:MAP.id,ghost:summon,hold(v){held=v},start(sky){play(true,sky)},close(){live=false;undo.forEach(f=>{try{f()}catch(e){}})}};
 };
 /* ---------- choosing a map ---------- */
-function ghostChip(kind){                      // shown once there is a ride to race against
-  const b=el('gh'),g=ghostOf(MAPS[here]);b.hidden=!g||kind=='result'||kind=='home'&&!el('how').hidden;if(!g)return;const on=ghostOn();b.setAttribute('aria-pressed',on);b.className=on?'':'off';
-  b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.300-2-2.400 2-2.300-2-2.300 2-2.400-2z"/><path d="M9.500 11h.01M14.500 11h.01"/></svg><span>고스트 <b>${clockText(g.t)}</b></span><i>${on?'켜짐':'꺼짐'}</i>`;
+const CROWN='<svg class="crown" viewBox="0 0 20 16" aria-label="1위"><path d="M1 15V3l5 5 4-7 4 7 5-5v12z"/></svg>';
+function foeOf(m){                               // the ghosts to choose from on this map, and the one chosen
+  const g=ghostOf(m),top=TOPS[m.id]||null,first=!!top&&!!g&&top.id==ME.id,can=[...(g?['me']:[]),...(top&&!first?['top']:[]),'off'],v=STORE.get('alps-ghost');
+  return {g,top,first,can,kind:v=='0'?'off':v=='2'&&can.includes('top')?'top':g?'me':'off'};
 }
-el('gh').onclick=()=>{STORE.set('alps-ghost',ghostOn()?'0':'1');ghostChip(el('menu').className)};
+function ghostChip(kind){                      // shown once there is a ride to race against
+  const b=el('gh'),f=foeOf(MAPS[here]);b.hidden=f.can.length<2||!['home','pause'].includes(kind)||kind=='home'&&!el('how').hidden;if(b.hidden)return;b.className=f.kind;
+  b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.300-2-2.400 2-2.300-2-2.300 2-2.400-2z"/><path d="M9.500 11h.01M14.500 11h.01"/></svg><span>고스트</span><i>${f.kind=='off'?'끔':f.kind=='top'?`${f.top.r==1?CROWN:''}${f.top.r}위 <b>${clockText(f.top.t)}</b>`:`${f.first&&f.top.r==1?CROWN:''}내 기록 <b>${clockText(f.g.t)}</b>`}</i>`;
+}
+el('gh').onclick=()=>{const f=foeOf(MAPS[here]),k=f.can[(f.can.indexOf(f.kind)+1)%f.can.length];STORE.set('alps-ghost',{me:'1',top:'2',off:'0'}[k]);ghostChip(el('menu').className);if(world&&loaded())world.ghost()};
 /* ---------- the shared ranking: kept in Firestore, spoken to directly; only the copy that names a project in <meta name="ranks"> has it ---------- */
 const RANKS=(document.querySelector('meta[name=ranks]')||{}).content||'', RDOC=`projects/${RANKS}/databases/(default)/documents`, SHOWN=50;
 if(RANKS)document.documentElement.classList.add('ranked');
 const ME=(()=>{let q={};try{q=JSON.parse(STORE.get('downhill-rank'))||{}}catch(e){}const hex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
-  if(!/^[0-9a-f]{20}$/.test(q.id)||!/^[0-9a-f]{40}$/.test(q.k))q={id:hex(10),k:hex(20)};q.up=q.up||{};return q})();      // id is public, k proves that a record is mine
+  if(!/^[0-9a-f]{20}$/.test(q.id)||!/^[0-9a-f]{40}$/.test(q.k))q={id:hex(10),k:hex(20)};q.up=q.up||{};q.rd=q.rd||{};return q})();      // id is public, k proves that a record is mine
 const keepMe=()=>STORE.set('downhill-rank',JSON.stringify(ME)), exact=t=>Math.floor(t*1e4+.01)/1e4;
 const bestOf=m=>{const b=record(m);return b?exact(b.t):null};
 async function ask(verb,body){
@@ -1775,13 +1786,38 @@ async function ask(verb,body){
   try{const r=await fetch(`https://firestore.googleapis.com/v1/${RDOC}:${verb}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});if(!r.ok)throw Object.assign(new Error('rank '+r.status),{code:r.status});return await r.json()}finally{clearTimeout(w)}
 }
 const from=m=>[{collectionId:'rank_'+m.id}], num=v=>v?+(v.doubleValue??v.integerValue):NaN;
-const listOf=async m=>(await ask('runQuery',{structuredQuery:{from:from(m),orderBy:[{field:{fieldPath:'t'}}],limit:SHOWN}})).filter(r=>r.document).map(({document:d})=>({id:d.name.split('/').pop(),n:String(d.fields.n&&d.fields.n.stringValue||''),t:num(d.fields.t)})).filter(r=>r.t>0);
+const listOf=async (m,limit=SHOWN)=>(await ask('runQuery',{structuredQuery:{from:from(m),orderBy:[{field:{fieldPath:'t'}}],limit}})).filter(r=>r.document).map(({document:d})=>({id:d.name.split('/').pop(),n:String(d.fields.n&&d.fields.n.stringValue||''),t:num(d.fields.t)})).filter(r=>r.t>0);
 const count=async(m,t)=>+(await ask('runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:from(m),...(t?{where:{fieldFilter:{field:{fieldPath:'t'},op:'LESS_THAN',value:{doubleValue:t}}}}:{})},aggregations:[{alias:'c',count:{}}]}}))[0].result.aggregateFields.c.integerValue;
 const now_=[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}], proof=()=>({update:{name:`${RDOC}/keys/${ME.id}`,fields:{k:{stringValue:ME.k}}},updateTransforms:now_});
 const line_=(id,t,n)=>({update:{name:`${RDOC}/rank_${id}/${ME.id}`,fields:{n:{stringValue:n},t:{doubleValue:t}}},updateTransforms:now_});
-// every record goes up under one name; changing the name rewrites them all
-async function put(n,add={}){const up={...ME.up,...add};await ask('commit',{writes:[proof(),...Object.entries(up).filter(([id])=>id in add||n!=ME.n).map(([id,t])=>line_(id,t,n))]});ME.n=n;ME.up=up;keepMe()}
-async function wipe(){await ask('commit',{writes:[proof(),...Object.keys(ME.up).map(id=>({delete:`${RDOC}/rank_${id}/${ME.id}`}))]});ME.up={};delete ME.n;keepMe()}
+const path_=(id,t,d)=>({update:{name:`${RDOC}/ride_${id}/${ME.id}`,fields:{t:{doubleValue:t},d:{stringValue:d}}},updateTransforms:now_});
+const rideAt=(id,t)=>{const m=MAPS.find(q=>q.id==id),g=m&&ghostOf(m);return g&&g.d.length<120000&&Math.abs(exact(g.t)-t)<.001?g.d:null};      // the ride that made this very record, if it was kept
+// every record goes up under one name; changing the name rewrites them all. the ride goes along so that others can race it
+async function put(n,add={}){
+  const up={...ME.up,...add},rd={...ME.rd},rows=Object.entries(up).filter(([id])=>id in add||n!=ME.n).map(([id,t])=>line_(id,t,n)),rides=[];
+  for(const [id,t] of Object.entries(add)){const d=rideAt(id,t);if(d){rides.push(path_(id,t,d));rd[id]=t}else if(rd[id]){rides.push({delete:`${RDOC}/ride_${id}/${ME.id}`});delete rd[id]}}
+  try{await ask('commit',{writes:[proof(),...rows,...rides]});ME.rd=rd}catch(e){if(e.code!=403||!rides.length)throw e;await ask('commit',{writes:[proof(),...rows]})}
+  ME.n=n;ME.up=up;keepMe();stale();
+}
+async function wipe(){await ask('commit',{writes:[proof(),...Object.keys(ME.up).map(id=>({delete:`${RDOC}/rank_${id}/${ME.id}`})),...Object.keys(ME.rd).map(id=>({delete:`${RDOC}/ride_${id}/${ME.id}`}))]});ME.up={};ME.rd={};delete ME.n;keepMe();stale()}
+// records sent before rides were kept: add the ride once
+async function sendRides(){
+  if(!RANKS||!ME.n)return;const W=Object.entries(ME.up).filter(([id,t])=>ME.rd[id]!==t).map(([id,t])=>[id,t,rideAt(id,t)]).filter(q=>q[2]);if(!W.length)return;
+  try{await ask('commit',{writes:[proof(),...W.map(q=>path_(...q))]});for(const [id,t] of W)ME.rd[id]=t;keepMe();stale();leader(MAPS[here])}catch(e){}
+}
+/* the leader's ride of each map */
+const TOPS={},asking={};
+const stale=()=>{for(const k in asking)delete asking[k]};
+const whole=(d,t,m)=>{try{const a=new Uint16Array(Uint8Array.from(atob(d),c=>c.charCodeAt(0)).buffer),n=a.length/6;return n%1==0&&n>20&&Math.abs(n/10-t)<1.5&&a[(n-1)*6]/20>m.len-6}catch(e){return false}};
+function leader(m){
+  if(!RANKS)return Promise.resolve(null);const old=asking[m.id];if(old&&performance.now()-old.at<300000)return old.job;
+  const job=(async()=>{let found=null;const near=lists[m.id],rows=near&&performance.now()-near.at<30000?near.rows:await listOf(m,5);
+    for(let i=0;i<Math.min(5,rows.length)&&!found;i++){const q=rows[i];let d=q.id==ME.id?rideAt(m.id,q.t):null;
+      if(!d){const a=await fetch(`https://firestore.googleapis.com/v1/${RDOC}/ride_${m.id}/${q.id}`);if(a.status==404)continue;if(!a.ok)throw new Error('ride '+a.status);const f=(await a.json()).fields||{};d=Math.abs(num(f.t)-q.t)<.001&&f.d?f.d.stringValue:null}
+      if(d&&whole(d,q.t,m))found={id:q.id,n:tidy(q.n)||'이름 없음',t:q.t,d,r:i+1}}
+    TOPS[m.id]=found;if(m==MAPS[here])ghostChip(el('menu').hidden?'':el('menu').className);return found})().catch(()=>{delete asking[m.id];return TOPS[m.id]||null});
+  asking[m.id]={job,at:performance.now()};return job;
+}
 const tidy=s=>[...String(s).normalize('NFC').replace(/[\p{C}<>]/gu,'').replace(/\s+/g,' ').trim()].slice(0,8).join('');
 const trouble=e=>e.code==403?'이 기록은 올릴 수 없어요':e.code==429?'오늘은 순위가 꽉 찼어요. 내일 다시 해 주세요':'인터넷 연결을 확인하고 다시 눌러 주세요';
 const nameForm=(label,value='')=>`<form class="up"><input name="n" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="닉네임 (8자까지)" aria-label="닉네임"><button>${label}</button></form><p class="tip" role="status">닉네임은 모두에게 보여요. 본명은 쓰지 마세요.</p>`;
@@ -1808,7 +1844,7 @@ let lists={},tabOn=null,renaming=false;
 const badge=(m,t)=>{const q=MEDALS[medalOf(m,t)];return q?`<svg viewBox="0 0 17 20" role="img" aria-label="${q[0]}"><path d="M3 0h4l2 7-4 1zM14 0h-4L8 7l4 1z" fill="#d8232a"/><circle cx="8.500" cy="13" r="6.500" fill="${q[2]}"/><circle cx="8.500" cy="13" r="4.200" fill="${q[1]}"/></svg>`:'<s></s>'};
 const rowOf=(m,i,r)=>{const li=document.createElement('li');li.className=(r.id==ME.id?'me ':'')+(i<4?'top':'');li.innerHTML=`<i>${i}</i>${badge(m,r.t)}<span></span><u>${clockText(r.t)}</u>`;li.querySelector('span').textContent=r.n;return li};
 async function ranks(m){
-  tabOn=m;const box=el('ranks'),ol=el('rows'),foot=el('foot'),first=box.hidden;box.hidden=false;if(first)el('shut').focus({preventScroll:true});
+  tabOn=m;el('duel').hidden=true;const box=el('ranks'),ol=el('rows'),foot=el('foot'),first=box.hidden;box.hidden=false;if(first)el('shut').focus({preventScroll:true});
   el('tabs').innerHTML=MAPS.map(q=>`<button data-id="${q.id}" aria-pressed="${q==m}">${q.name}</button>`).join('');foot.innerHTML='';
   const say_=(t,again)=>{ol.innerHTML='<li class="say"></li>';ol.firstChild.textContent=t;if(again){const b=document.createElement('button');b.textContent='다시 시도';b.onclick=()=>ranks(m);ol.firstChild.append(b)}};
   const old=lists[m.id];let q=old&&performance.now()-old.at<30000?old:null;
@@ -1817,6 +1853,8 @@ async function ranks(m){
   el('total').textContent=q.all?`전체 ${q.all}명`:'';ol.innerHTML='';ol.scrollTop=0;
   if(q.rows.length)q.rows.forEach((r,i)=>ol.append(rowOf(m,i+1,r)));else say_('아직 기록이 없어요. 첫 1위를 남겨 보세요!');
   const me=ol.querySelector('.me');if(me)me.scrollIntoView({block:'nearest'});
+  const at=MAPS.indexOf(m);if(opened(at))leader(m).then(p=>{if(tabOn!=m||!p||p.id==ME.id)return;const b=el('duel');b.hidden=false;b.innerHTML=`${p.r==1?CROWN:''}${p.r}위 고스트와 달리기`;
+    b.onclick=()=>{if(busy)return;STORE.set('alps-ghost','2');shutRanks();const again=el('menu').className.includes('result');here=at;STORE.set('downhill-map',m.id);if(again&&loaded())el('go').click();else depart()}});
   const t=bestOf(m),up=ME.up[m.id];
   if(q.up!==undefined&&up){const l=document.createElement('ol');l.append(rowOf(m,q.up+1,{id:ME.id,n:ME.n,t:up}));foot.append(l)}
   const part=document.createElement('div');foot.append(part);const again=async()=>{lists={};renaming=false;if(tabOn==m&&!box.hidden)await ranks(m)};
@@ -1837,7 +1875,7 @@ function shelf(note){
     return `<button class="map${ok?'':' shut'}" data-i="${i}" aria-pressed="${i==here}" style="background-image:url(${m.thumb})" ${busy?'disabled':''}><i></i>${ok?'':'<svg class="key" viewBox="0 0 24 28" aria-hidden="true"><path d="M4 12h16v13H4zM8 12V8a4 4 0 0 1 8 0v4M12 17v4"/></svg>'}<span><b>${m.name}</b>${ok?`<em>${q?`<svg viewBox="0 0 17 20" role="img" aria-label="${q[0]}"><path d="M3 0h4l2 7-4 1zM14 0h-4L8 7l4 1z" fill="#d8232a"/><circle cx="8.500" cy="13" r="6.500" fill="${q[2]}"/><circle cx="8.500" cy="13" r="4.200" fill="${q[1]}"/></svg>`:''}${b?clockText(b.t):'첫 도전'}</em>`:`<em class="say">${p.name}를 ${clockText(p.medal[3]).slice(0,-2)} 안에<br>완주하면 열려요</em>`}</span></button>`}).join('');
   el('line').textContent=note||m.line;el('line').className=note?'no':'';
   const mine=record(m),keys=helpOn??(here==0&&!mine),tips=keys?KEYS:!mine&&m.tips;el('how').hidden=!tips;
-  el('how').innerHTML=(tips||[]).map(([d,b,t],i)=>`<li><svg viewBox="0 0 24 24"${keys?'':' style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"'}><path fill-rule="evenodd" d="${d}"/></svg><b>${b}</b>${t}</li>`).join('');el('help').setAttribute('aria-pressed',!!keys);ghostChip('home');
+  el('how').innerHTML=(tips||[]).map(([d,b,t],i)=>`<li><svg viewBox="0 0 24 24"${keys?'':' style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"'}><path fill-rule="evenodd" d="${d}"/></svg><b>${b}</b>${t}</li>`).join('');el('help').setAttribute('aria-pressed',!!keys);ghostChip('home');if(opened(here))leader(m);
 }
 const loaded=()=>!!world&&world.id==MAPS[here].id;
 function scenery(){
@@ -1918,6 +1956,7 @@ async function depart(){
   world.hold(false);const w=world,go=()=>{if(world===w)w.start(trip?trip.quick()?1.6:2.8:0)};if(trip)await trip.land(go);else go();
 }
 {const i=MAPS.findIndex(m=>m.id==STORE.get('downhill-map'));visit(i>0&&opened(i)?i:0)}
+setTimeout(sendRides,5000);
 </script>
 </body>
 </html>
