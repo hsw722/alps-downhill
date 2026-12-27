@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>다운힐</title>
+<meta name="ranks" content="downhill-rank">
 <meta name="claude:search" content="폰에서 바로 하는 3D 산악자전거 다운힐 타임어택 게임. 맵은 두 가지, 눈 덮인 알프스와 노을 진 그랜드 캐니언이다. 알프스에서 동메달을 따면 그랜드 캐니언이 열리고, 맵마다 최고 기록과 메달이 따로 남는다. 좌우 버튼으로 조향하고 브레이크와 부스트를 쓰며 바위, 젖소, 노새, 낙석을 피하고 끊긴 절벽 길을 뛰어넘는다. 한 번 완주하면 내 최고 주행이 고스트로 나와 함께 달린다. 빠른 록 음악이 흐른다. mountain bike downhill racing game, three.js, Swiss Alps, Grand Canyon, map select.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Black+Han+Sans&family=Gothic+A1:wght@600;800&display=swap">
@@ -144,11 +145,47 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(max-height:520px){#spot{top:calc(50% + 44px)}#spot b{font-size:32px}#spot span{font-size:17px}#ring{width:56px;height:56px;margin:-28px 0 0 -28px}}
 body{background-size:max(100vw,140vh) auto;background-position:center top;background-repeat:no-repeat}
 #brk{display:none}.pause #brk{display:block;flex-basis:100%;height:0}
-#gh{display:flex;align-items:center;gap:7px;height:44px;margin:4px auto -6px;padding:0 6px;background:none;color:#c9f4ff;font-weight:800;font-size:15px;text-shadow:0 1px 4px #08142a}
-#gh[hidden]{display:none}#gh svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+#chips{display:flex;justify-content:center;gap:10px;margin:4px 0 -6px}#rk{display:none}.ranked .home #rk{display:flex}.ranked .home #chips{margin-top:8px}
+#gh,#rk{align-items:center;gap:7px;height:44px;margin:0;padding:0 6px;white-space:nowrap;background:none;color:#c9f4ff;font-weight:800;font-size:15px;text-shadow:0 1px 4px #08142a}
+#gh{display:flex}#rk{color:#ffe27a}#gh[hidden]{display:none}#gh svg,#rk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 #gh b{font:italic 800 21px/1 "Barlow Condensed",sans-serif;margin-left:2px}#gh i{padding:4px 9px;border-radius:4px;background:#5fd4f5;color:#08142a;font-style:normal;font-size:13px;line-height:1.2;text-shadow:none}
 #gh.off{color:#a9bccd}#gh.off i{background:#08142acc;color:#a9bccd;box-shadow:inset 0 0 0 1px #a9bccd80}
 #result .gd,#result .gd .n{color:#a5ecff}
+#rank{display:none}.ranked .result #rank{display:block}
+#rank{position:relative;min-height:52px;margin:12px 7px 0;text-align:center}
+#rank>p:first-child{margin:0;min-height:44px;font-weight:800;font-size:16px;line-height:44px;text-shadow:0 1px 4px #08142a}
+#rank>p b{font:italic 800 28px/1 "Barlow Condensed","Black Han Sans",sans-serif;color:var(--sign);vertical-align:-2px}
+#rank small{display:block;margin-top:2px;font-size:13px;line-height:16px;color:#c3d3e2}
+.ranked .result #rank:has(.see){display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px 0 14px;background:#0b1c38cc;border-radius:5px;text-align:left}
+#rank:has(.see)>p{line-height:1.25;padding:6px 0;white-space:nowrap}
+#menu:not(.result) #rank,html:not(.ranked) #rank{display:none!important}
+.see{flex:none;height:38px;padding:0 14px;border-radius:5px;background:#5fd4f5;color:#08142a;font:400 16px/38px "Black Han Sans",sans-serif;transform:skewX(-10deg)}
+.ask #result dl,.ask #result .gd{display:none}
+.up{display:flex;gap:8px;margin:0}
+.up input{flex:1;height:50px;padding:0 14px;border:0;border-radius:5px;background:#f4f8fc;color:#08142a;font:800 18px/1.2 "Gothic A1","Apple SD Gothic Neo",sans-serif;user-select:text;-webkit-user-select:text;outline:0}
+.up input:focus{box-shadow:0 0 0 3px #5fd4f5}.up input::placeholder{color:#5b6b80;font-weight:600;font-size:16px}
+.up button,.wide{flex:none;height:50px;padding:0 18px;border-radius:5px;background:#5fd4f5;color:#08142a;font:400 19px/50px "Black Han Sans",sans-serif;transform:skewX(-10deg);white-space:nowrap}
+.up button:disabled,.wide:disabled{opacity:.6}.wide{display:block;width:calc(100% - 12px);margin:0 auto}
+.tip{margin:7px 0 0;font-weight:700;font-size:13.5px;line-height:1.4;text-align:center;color:#d5e2ee}.tip.bad,.more .bad{color:#ff9a6e}
+#ranks{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(2.4vh,14px) 16px max(2vh,12px);color:#fff;background:linear-gradient(#0b1b38fb,#08142afd);word-break:keep-all}
+#ranks>*{width:min(100%,440px)}
+#ranks header{display:flex;align-items:baseline;gap:10px;padding:0 4px}
+#ranks h2{font:400 32px/44px "Black Han Sans",sans-serif;transform:skewX(-8deg)}#total{flex:1;font-weight:800;font-size:15px;color:#c3d3e2}
+#shut{align-self:center;width:46px;height:44px;margin-right:-4px;border-radius:8px;background:#ffffff1a;display:grid;place-items:center}#shut svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+#tabs{display:flex;gap:8px;padding:0 5px;overflow-x:auto;scrollbar-width:none;flex:none}
+#tabs button{flex:1 0 auto;height:44px;padding:0 12px;border-radius:5px;background:#ffffff14;color:#c3d3e2;font:400 17px/44px "Black Han Sans",sans-serif;transform:skewX(-10deg);white-space:nowrap}
+#tabs button[aria-pressed=true]{background:var(--sign);color:#08142a}
+#ranks ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+#rows{flex:1;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+#ranks li{flex:none;display:grid;grid-template-columns:42px 20px minmax(0,1fr) auto;align-items:center;gap:9px;height:44px;padding:0 14px 0 4px;background:#ffffff12;border-radius:5px;font-weight:800;font-size:17px}
+#ranks li>i{font:italic 800 25px/1 "Barlow Condensed",sans-serif;text-align:center;color:#c3d3e2}#ranks li.top>i{font-size:32px;color:var(--sign)}
+#ranks li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ranks li>svg{width:19px;height:22px}
+#ranks li>u{font:italic 800 27px/1 "Barlow Condensed",sans-serif;text-decoration:none;font-variant-numeric:tabular-nums}
+#ranks li.me{background:linear-gradient(90deg,#ffd400,#ffb000);color:#08142a}#ranks li.me>i{color:#08142a}
+#ranks li.say{display:block;height:auto;padding:44px 12px;background:none;text-align:center;font-size:16px}.say button{display:block;margin:14px auto 0;height:44px;padding:0 20px;border-radius:5px;background:#5fd4f5;color:#08142a;font:400 17px/44px "Black Han Sans",sans-serif}
+#foot{flex:none;display:grid;gap:8px}.my{margin:0 0 6px;text-align:center;font-weight:800;font-size:15px}.my b{font:italic 800 25px/1 "Barlow Condensed",sans-serif;color:var(--sign);vertical-align:-2px}
+.more{display:flex;justify-content:center;gap:6px;margin:0}.more button{height:44px;padding:0 10px;background:none;color:#c3d3e2;font-weight:800;font-size:14px}
+@media(max-height:520px){#ranks{padding:8px 16px;gap:6px}#ranks h2{font-size:24px;line-height:40px}#tabs button{height:36px;line-height:36px;font-size:15px}#ranks li{height:38px}#menu{align-items:flex-start}#card{margin:auto 0}.ranked .result dl{display:none!important}.ranked .home #chips{margin-top:2px}#gh,#rk{height:38px}}
 #next{display:block;width:calc(100% - 14px);height:54px;margin:14px auto 0;border-radius:6px;background:linear-gradient(#ff8a4a,#d8322a);color:#fff;font:400 22px/54px "Black Han Sans",sans-serif;transform:skewX(-12deg);box-shadow:0 5px 0 #6d1210;white-space:nowrap}
 #next[hidden],#how[hidden]{display:none}
 #how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -196,7 +233,8 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
       <ul id="how"></ul>
     </div>
     <div id="result" hidden></div>
-    <button id="gh" hidden></button>
+    <div id="rank"></div>
+    <div id="chips"><button id="gh" hidden></button><button id="rk"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3.500 1.500 5 3.800 5.200M17 6h3.500c0 3.500-1.500 5-3.800 5.200M12 15v4M8 20h8"/></svg><span>순위 보기</span></button></div>
     <button id="next" hidden></button>
     <button id="go" disabled>불러오는 중</button>
     <div id="row">
@@ -210,6 +248,12 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
     </div>
   </section>
 </main>
+<section id="ranks" role="dialog" aria-label="순위" hidden>
+  <header><h2>순위</h2><span id="total"></span><button id="shut" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
+  <div id="tabs" role="group" aria-label="맵"></div>
+  <ol id="rows"></ol>
+  <div id="foot"></div>
+</section>
 <script>
 // title letters as outlines (Black Han Sans, SIL Open Font License), so they look the same on every phone: [width, shape]
 const GLYPH={"결":[840,"M488 637Q470 537 416 490Q362 443 284 432Q206 420 70 420L50 540Q156 540 224 560Q292 580 292 622H70V750H497Q497 725 496 713H583V760H770V420H588V460H488V567H583V606H488ZM278 110H780V0H90V250H583V280H90V390H770V140H278Z"],"프":[840,"M760 752H80V601H760ZM673 564H485L477 426H363L355 564H167L175 426H80V276H760V426H665ZM60 180V30H780V180Z"],"운":[840,"M247 426Q172 426 126 471Q80 516 80 590Q80 664 126 709Q172 754 247 754H593Q668 754 714 709Q760 664 760 590Q760 516 714 471Q668 426 593 426ZM292 614Q281 614 274 608Q268 601 268 591Q268 581 275 574Q282 567 292 567H548Q559 567 566 574Q572 581 572 591Q572 601 566 608Q559 614 548 614ZM60 389H780V248H514V190H326V248H60ZM268 208V150H760V0H80V208Z"],"일":[830,"M325 762H248V761Q159 761 110 716Q60 671 60 591Q60 511 110 466Q159 421 248 421H325Q414 421 464 466Q513 511 513 591Q513 671 464 716Q414 761 325 761ZM760 760H573V418H760ZM271 557Q255 557 246 566Q236 576 236 592Q236 609 246 618Q255 627 271 627H302Q319 627 328 618Q337 609 337 592Q337 576 328 566Q319 557 302 557ZM760 140V390H80V280H573V250H80V0H770V110H268V140Z"],"정":[815,"M567 760H755V340H567V490H501V630H567ZM467 340Q410 340 359 361Q308 382 269 421Q230 382 178 361Q127 340 70 340L40 480Q87 480 121 510Q155 539 168 602H55V752H481V602H369Q382 539 416 510Q450 480 497 480ZM598 308Q666 308 710 264Q755 221 755 154Q755 87 710 44Q666 0 598 0H232Q164 0 120 44Q75 87 75 154Q75 221 120 264Q164 308 232 308ZM548 135Q556 135 562 140Q567 146 567 154Q567 162 562 168Q556 173 548 173H282Q274 173 268 168Q263 162 263 154Q263 146 268 140Q274 135 282 135Z"],"스":[840,"M420 473Q365 399 282 354Q200 309 100 301L60 441Q136 446 195 488Q254 530 288 600Q323 671 326 760H514Q517 671 552 600Q586 530 645 488Q704 446 780 441L740 301Q640 309 558 354Q475 399 420 473ZM60 30V180H780V30Z"],"다":[835,"M760 760H572V0H760V321H835V471H760ZM60 750V30H505V180H248V600H485V750Z"],"시":[820,"M572 760H760V0H572ZM372 571Q372 463 392 378Q412 293 448 244Q483 195 527 190L487 30Q433 34 379 70Q325 105 284 173Q242 105 188 70Q134 34 80 30L40 190Q119 197 157 298Q195 399 195 571V750H372Z"],"지":[820,"M572 762H760V0H572ZM372 571Q372 452 392 366Q412 281 447 236Q482 190 527 185L487 30Q433 34 379 69Q325 104 284 172Q242 104 188 69Q134 34 80 30L40 185Q120 192 158 288Q195 384 195 571V600H60V750H506V600H372Z"],"!":[308,"M65 400 60 750H248L243 400L233 228H75ZM154 178Q194 178 220 152Q247 126 247 84Q247 42 220 16Q194 -10 154 -10Q114 -10 87 17Q60 44 60 84Q60 126 87 152Q114 178 154 178Z"],"승":[839,"M420 575Q365 529 282 504Q200 479 100 479L70 599Q142 599 198 619Q255 639 288 676Q322 712 326 759H514Q518 712 552 676Q585 639 642 619Q698 599 770 599L740 479Q640 479 558 504Q475 529 420 575ZM60 449H779V319H60ZM603 288Q672 288 716 249Q760 210 760 144Q760 78 716 39Q672 0 603 0H237Q168 0 124 39Q80 78 80 144Q80 210 124 249Q168 288 237 288ZM553 125Q561 125 566 130Q572 136 572 144Q572 152 566 158Q561 163 553 163H287Q279 163 274 158Q268 152 268 144Q268 136 274 130Q279 125 287 125Z"],"힐":[830,"M379 740V780H191V740H60V640H510V740ZM760 760H573V418H760ZM198 630Q140 630 105 600Q70 570 70 521Q70 471 105 440Q140 410 198 410H372Q430 410 465 440Q500 471 500 521Q500 570 465 600Q430 630 372 630ZM242 507Q235 507 231 511Q227 515 227 522Q227 529 231 533Q235 537 242 537H329Q336 537 340 533Q344 529 344 522Q344 515 340 511Q336 507 329 507ZM760 140V390H80V280H573V250H80V0H770V110H268V140Z"],"알":[835,"M325 762H248V761Q159 761 110 716Q60 671 60 591Q60 511 110 466Q159 421 248 421H325Q414 421 464 466Q513 511 513 591Q513 671 464 716Q414 761 325 761ZM760 760H573V418H760V528H835V655H760ZM271 557Q255 557 246 566Q236 576 236 592Q236 609 246 618Q255 627 271 627H302Q319 627 328 618Q337 609 337 592Q337 576 328 566Q319 557 302 557ZM760 140V390H80V280H573V250H80V0H770V110H268V140Z"]};
@@ -234,6 +278,7 @@ const MAPS=[
   {id:'canyon',name:'그랜드 캐니언',where:'미국 애리조나',at:[36.10,-112.10],key:'downhill-canyon-1',len:2000,medal:[90,110,126,146],thumb:'c/canyon.webp',view:'c/view',flower:'선인장꽃',line:'끊긴 절벽 길을 넘어 강변 야영지까지 2.0km',
     tips:[['M2 18 9 9l3 3M15 9l7 9M10 5l4 0M12 2l3 3-3 3','끊긴 길','부스트로 뛰거나<br>옆 다리로'],['M2 8c3-3 5-3 8 0s5 3 8 0 3-2 4-1M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-1','모래','단단한 흙길을<br>골라 밟기'],['M4 3h9v8l-2 4v6M17 9l2 3-2 3M20 16l1 3','낭떠러지','떨어지면<br>시간 손해']]}];
 const KEYS=[['M10 4v16L1 12zM14 4v16l9-8z','조향','누른 채로<br>방향 전환'],['M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 6.500a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z','브레이크','급코너를<br>날카롭게'],['M14 1 4 14h6l-2 9L20 9h-7z','부스트','꽃, 점프,<br>회피로 충전']];
+const el=i=>document.getElementById(i);
 const STORE={mem:{},get(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return this.mem[k]??null},set(k,v){this.mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}};
 const record=m=>{try{const b=JSON.parse(STORE.get(m.key));return b&&b.t>0?b:null}catch(e){return null}};
 const opened=i=>{if(!i)return true;const b=record(MAPS[i-1]);return !!b&&b.t<MAPS[i-1].medal[3]};
@@ -1560,10 +1605,10 @@ function finish(){
       ${gd!==null?`<p class="gd">고스트보다<b class="n">${abs(gd).toFixed(1)}</b>초 ${gd<0?'빨랐어요':'늦었어요'}</p>`:saved==1?'<p class="gd">이 주행이 고스트로 저장됐어요</p>':''}
       <dl><div><dt>넘어짐</dt><dd>${S.crashes}<small>번</small></dd></div><div><dt>공중</dt><dd>${S.airTot.toFixed(1)}<small>초</small></dd></div><div><dt>${MAP.flower}</dt><dd>${S.pick}<small>개</small></dd></div></dl>`;
     const nb=$('next');nb.hidden=!(nx<MAPS.length&&opened(nx)&&(S.key==nx||!record(MAPS[nx])));if(!nb.hidden){nb.textContent=MAPS[nx].name+' 달리기';nb.onclick=()=>{here=nx;STORE.set('downhill-map',MAPS[nx].id);depart()}}
-    panel('result','한 번 더')},2300);
+    panel('result','한 번 더');standing(MAP,rec)},2300);
 }
 function panel(kind,label){
-  const m=$('menu');m.hidden=false;m.className=kind;$('hud').hidden=true;$('home').hidden=kind!='home';$('result').hidden=kind!='result';if(kind!='result')$('next').hidden=true;
+  const m=$('menu');m.hidden=false;m.className=kind;asked++;$('rank').textContent='';$('hud').hidden=true;$('home').hidden=kind!='home';$('result').hidden=kind!='result';if(kind!='result')$('next').hidden=true;
   $('title').textContent={home:'다운힐',pause:'일시정지',result:'결승'}[kind];$('logo').innerHTML=lettering(kind=='home'?[['다운힐',224]]:kind=='pause'?[['일시정지',160]]:[['결승!',176]],CAN);
   $('re').hidden=kind!='pause';$('list').hidden=kind=='home';$('help').hidden=kind!='home';$('go').textContent=label;$('go').disabled=false;m.scrollTop=0;if(kind=='home')shelf();ghostChip(kind);
 }
@@ -1713,12 +1758,79 @@ requestAnimationFrame(loop);
 return {id:MAP.id,hold(v){held=v},start(sky){play(true,sky)},close(){live=false;undo.forEach(f=>{try{f()}catch(e){}})}};
 };
 /* ---------- choosing a map ---------- */
-const el=i=>document.getElementById(i);
 function ghostChip(kind){                      // shown once there is a ride to race against
   const b=el('gh'),g=ghostOf(MAPS[here]);b.hidden=!g||kind=='result'||kind=='home'&&!el('how').hidden;if(!g)return;const on=ghostOn();b.setAttribute('aria-pressed',on);b.className=on?'':'off';
   b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.300-2-2.400 2-2.300-2-2.300 2-2.400-2z"/><path d="M9.500 11h.01M14.500 11h.01"/></svg><span>고스트 <b>${clockText(g.t)}</b></span><i>${on?'켜짐':'꺼짐'}</i>`;
 }
 el('gh').onclick=()=>{STORE.set('alps-ghost',ghostOn()?'0':'1');ghostChip(el('menu').className)};
+/* ---------- the shared ranking: kept in Firestore, spoken to directly; only the copy that names a project in <meta name="ranks"> has it ---------- */
+const RANKS=(document.querySelector('meta[name=ranks]')||{}).content||'', RDOC=`projects/${RANKS}/databases/(default)/documents`, SHOWN=50;
+if(RANKS)document.documentElement.classList.add('ranked');
+const ME=(()=>{let q={};try{q=JSON.parse(STORE.get('downhill-rank'))||{}}catch(e){}const hex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(!/^[0-9a-f]{20}$/.test(q.id)||!/^[0-9a-f]{40}$/.test(q.k))q={id:hex(10),k:hex(20)};q.up=q.up||{};return q})();      // id is public, k proves that a record is mine
+const keepMe=()=>STORE.set('downhill-rank',JSON.stringify(ME)), exact=t=>Math.floor(t*1e4+.01)/1e4;
+const bestOf=m=>{const b=record(m);return b?exact(b.t):null};
+async function ask(verb,body){
+  const c=new AbortController(),w=setTimeout(()=>c.abort(),9000);
+  try{const r=await fetch(`https://firestore.googleapis.com/v1/${RDOC}:${verb}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});if(!r.ok)throw Object.assign(new Error('rank '+r.status),{code:r.status});return await r.json()}finally{clearTimeout(w)}
+}
+const from=m=>[{collectionId:'rank_'+m.id}], num=v=>v?+(v.doubleValue??v.integerValue):NaN;
+const listOf=async m=>(await ask('runQuery',{structuredQuery:{from:from(m),orderBy:[{field:{fieldPath:'t'}}],limit:SHOWN}})).filter(r=>r.document).map(({document:d})=>({id:d.name.split('/').pop(),n:String(d.fields.n&&d.fields.n.stringValue||''),t:num(d.fields.t)})).filter(r=>r.t>0);
+const count=async(m,t)=>+(await ask('runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:from(m),...(t?{where:{fieldFilter:{field:{fieldPath:'t'},op:'LESS_THAN',value:{doubleValue:t}}}}:{})},aggregations:[{alias:'c',count:{}}]}}))[0].result.aggregateFields.c.integerValue;
+const now_=[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}], proof=()=>({update:{name:`${RDOC}/keys/${ME.id}`,fields:{k:{stringValue:ME.k}}},updateTransforms:now_});
+const line_=(id,t,n)=>({update:{name:`${RDOC}/rank_${id}/${ME.id}`,fields:{n:{stringValue:n},t:{doubleValue:t}}},updateTransforms:now_});
+// every record goes up under one name; changing the name rewrites them all
+async function put(n,add={}){const up={...ME.up,...add};await ask('commit',{writes:[proof(),...Object.entries(up).filter(([id])=>id in add||n!=ME.n).map(([id,t])=>line_(id,t,n))]});ME.n=n;ME.up=up;keepMe()}
+async function wipe(){await ask('commit',{writes:[proof(),...Object.keys(ME.up).map(id=>({delete:`${RDOC}/rank_${id}/${ME.id}`}))]});ME.up={};delete ME.n;keepMe()}
+const tidy=s=>[...String(s).normalize('NFC').replace(/[\p{C}<>]/gu,'').replace(/\s+/g,' ').trim()].slice(0,8).join('');
+const trouble=e=>e.code==403?'이 기록은 올릴 수 없어요':e.code==429?'오늘은 순위가 꽉 찼어요. 내일 다시 해 주세요':'인터넷 연결을 확인하고 다시 눌러 주세요';
+const nameForm=(label,value='')=>`<form class="up"><input name="n" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="닉네임 (8자까지)" aria-label="닉네임"><button>${label}</button></form><p class="tip" role="status">닉네임은 모두에게 보여요. 본명은 쓰지 마세요.</p>`;
+function onName(box,go,value=''){
+  const f=box.querySelector('form'),i=f.elements.n,b=f.querySelector('button'),tip=box.querySelector('.tip');i.value=value;
+  f.onsubmit=async e=>{e.preventDefault();const n=tidy(i.value);if(!n){tip.textContent='닉네임을 써 주세요.';tip.className='tip bad';i.focus();return}
+    i.value=n;i.blur();b.disabled=true;tip.className='tip';tip.textContent='올리는 중';try{await go(n)}catch(x){b.disabled=false;tip.className='tip bad';tip.textContent=trouble(x)}};
+}
+// after the finish: where does this ride stand?
+let asked=0;
+async function standing(m,rec,sent=false){
+  if(!RANKS)return;const box=el('rank'),k=++asked,mine=()=>k==asked,see='<button class="see">순위 보기</button>',open=()=>{const b=box.querySelector('.see');if(b)b.onclick=()=>ranks(m)};
+  el('menu').classList.remove('ask');box.innerHTML='<p>순위를 확인하는 중</p>';const t=bestOf(m);if(t===null)return;
+  try{
+    if(ME.n&&!(ME.up[m.id]<=t)){await put(ME.n,{[m.id]:t});sent=true;lists={}}
+    const [all,up]=await Promise.all([count(m),count(m,t)]);if(!mine())return;
+    if(ME.n){box.innerHTML=`<p>${sent?`<b>${up+1}위</b>에 올랐어요`:`내 순위 <b>${up+1}위</b>`}<small>전체 ${Math.max(all,up+1)}명</small></p>${see}`;open();return}
+    el('menu').classList.add('ask');box.innerHTML=`<p>${all?`${rec?'이 기록은':'내 최고 기록은'} ${all+1}명 중 <b>${up+1}위</b>예요`:'아직 아무도 없어요. 첫 <b>1위</b>를 남겨 보세요'}</p>${nameForm('순위 올리기')}`;
+    onName(box,async n=>{await put(n,{[m.id]:t});lists={};if(mine())await standing(m,rec,true)});
+  }catch(e){if(mine()){box.innerHTML=`<p>지금은 순위를 볼 수 없어요</p><button class="see">다시 시도</button>`;box.querySelector('.see').onclick=()=>standing(m,rec)}}
+}
+// the full list
+let lists={},tabOn=null,renaming=false;
+const badge=(m,t)=>{const q=MEDALS[medalOf(m,t)];return q?`<svg viewBox="0 0 17 20" role="img" aria-label="${q[0]}"><path d="M3 0h4l2 7-4 1zM14 0h-4L8 7l4 1z" fill="#d8232a"/><circle cx="8.500" cy="13" r="6.500" fill="${q[2]}"/><circle cx="8.500" cy="13" r="4.200" fill="${q[1]}"/></svg>`:'<s></s>'};
+const rowOf=(m,i,r)=>{const li=document.createElement('li');li.className=(r.id==ME.id?'me ':'')+(i<4?'top':'');li.innerHTML=`<i>${i}</i>${badge(m,r.t)}<span></span><u>${clockText(r.t)}</u>`;li.querySelector('span').textContent=r.n;return li};
+async function ranks(m){
+  tabOn=m;const box=el('ranks'),ol=el('rows'),foot=el('foot'),first=box.hidden;box.hidden=false;if(first)el('shut').focus({preventScroll:true});
+  el('tabs').innerHTML=MAPS.map(q=>`<button data-id="${q.id}" aria-pressed="${q==m}">${q.name}</button>`).join('');foot.innerHTML='';
+  const say_=(t,again)=>{ol.innerHTML='<li class="say"></li>';ol.firstChild.textContent=t;if(again){const b=document.createElement('button');b.textContent='다시 시도';b.onclick=()=>ranks(m);ol.firstChild.append(b)}};
+  const old=lists[m.id];let q=old&&performance.now()-old.at<30000?old:null;
+  if(!q){say_('순위를 불러오는 중');try{const [rows,all]=await Promise.all([listOf(m),count(m)]);q=lists[m.id]={rows,all,at:performance.now()};if(ME.up[m.id]&&!rows.some(r=>r.id==ME.id))q.up=await count(m,ME.up[m.id])}catch(e){if(tabOn==m)say_('지금은 순위를 볼 수 없어요.',true);return}}
+  if(tabOn!=m||box.hidden)return;
+  el('total').textContent=q.all?`전체 ${q.all}명`:'';ol.innerHTML='';ol.scrollTop=0;
+  if(q.rows.length)q.rows.forEach((r,i)=>ol.append(rowOf(m,i+1,r)));else say_('아직 기록이 없어요. 첫 1위를 남겨 보세요!');
+  const me=ol.querySelector('.me');if(me)me.scrollIntoView({block:'nearest'});
+  const t=bestOf(m),up=ME.up[m.id];
+  if(q.up!==undefined&&up){const l=document.createElement('ol');l.append(rowOf(m,q.up+1,{id:ME.id,n:ME.n,t:up}));foot.append(l)}
+  const part=document.createElement('div');foot.append(part);const again=async()=>{lists={};renaming=false;if(tabOn==m&&!box.hidden)await ranks(m)};
+  if(renaming&&ME.n){part.innerHTML=nameForm('바꾸기');onName(part,async n=>{await put(n);await again()},ME.n);part.querySelector('input').focus();return}
+  if(!ME.n){if(t===null)part.innerHTML='<p class="tip">이 맵을 완주하면 순위에 올릴 수 있어요.</p>';else{part.innerHTML=`<p class="my">내 최고 기록 <b>${clockText(t)}</b></p>`+nameForm('순위 올리기');onName(part,async n=>{await put(n,{[m.id]:t});await again()})}return}
+  if(t!==null&&!(up<=t)){part.innerHTML=`<button class="wide">내 기록 ${clockText(t)} 올리기</button><p class="tip" role="status"></p>`;const b=part.firstChild;b.onclick=async()=>{b.disabled=true;try{await put(ME.n,{[m.id]:t});await again()}catch(e){b.disabled=false;part.querySelector('.tip').className='tip bad';part.querySelector('.tip').textContent=trouble(e)}}}
+  if(t===null)part.innerHTML='<p class="tip">이 맵을 완주하면 순위에 올릴 수 있어요.</p>';
+  const more=document.createElement('p');more.className='more';more.innerHTML='<button>이름 바꾸기</button><button>내 기록 지우기</button>';part.append(more);const [a,b]=more.children;let sure=0;
+  a.onclick=()=>{renaming=true;ranks(m)};b.onclick=async()=>{if(!sure){sure=1;b.className='bad';b.textContent='한 번 더 누르면 순위에서 지워요';return}b.disabled=true;try{await wipe();await again()}catch(e){b.disabled=false;b.textContent='지우지 못했어요. 다시 눌러 주세요'}};
+}
+const shutRanks=()=>{el('ranks').hidden=true;tabOn=null;renaming=false};
+el('rk').onclick=()=>ranks(MAPS[here]);el('shut').onclick=()=>{shutRanks();if(el('menu').className.includes('result'))standing(MAPS[here],false)};
+el('tabs').onclick=e=>{const b=e.target.closest('button');if(b){renaming=false;ranks(MAPS.find(m=>m.id==b.dataset.id))}};
+for(const n of ['keydown','keyup'])addEventListener(n,e=>{const open=!el('ranks').hidden;if(!open&&!el('rank').contains(e.target))return;e.stopImmediatePropagation();if(open&&n=='keydown'&&e.key=='Escape')el('shut').click()},true);   // typing a name must not steer the bike
 function shelf(note){
   const m=MAPS[here],i=medalOf(m,(record(m)||{t:1e9}).t);
   el('maps').innerHTML=MAPS.map((m,i)=>{const b=record(m),k=b?medalOf(m,b.t):-1,ok=opened(i),q=MEDALS[k],p=MAPS[i-1];
