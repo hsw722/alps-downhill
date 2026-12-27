@@ -363,6 +363,7 @@ function pbr(kind,o={}){
       GL=max(vM.z,0.);float mud=clamp(smoothstep(.75,.15,vO.y+uY)*smoothstep(.45,.75,n.r*.7+n.b*.45)*.75,0.,1.)*step(0.,vM.w);
       vec3 mc=triC(dirt,vO*2.3,ww)*.62;diffuseColor.rgb=mix(diffuseColor.rgb,mc,mud);RG=mix(RG,.95,mud);MT*=1.-mud;GL*=1.-mud;}
       #endif`)
+    .replace('#include <output_fragment>','outgoingLight=clamp(outgoingLight,vec3(0.),vec3(48.));\n#include <output_fragment>')
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(RG,.04,1.);')
     .replace('#include <metalnessmap_fragment>','float metalnessFactor=MT;')
     .replace('#include <normal_fragment_maps>',`
@@ -1069,6 +1070,17 @@ function pilot(){                                 // looks for the clearest line
   if(!rp){let b=1e9;for(let c=-2.7;c<=2.7;c+=.45){let k=abs(c)*.25+abs(c-(S.x-trail(S.s)))*.5;for(let d=2;d<32;d+=6)for(const q of near(S.s+d))if(q.low&&q.s>S.s&&abs(q.x-trail(q.s)-c)<q.r+.85)k+=8;if(k<b){b=k;o=c}}}
   const la=5+S.v*.5;return clamp((Math.atan2(trail(S.s+la)+o-S.x,la)-S.yaw)*7,-1,1);
 }
+/* a golden halo behind every edelweiss, so that a white flower stands out on snow, soil and in the shade */
+const halo=(()=>{const n=petals.length,g=new T.BufferGeometry(),a=new Float32Array(n*4).fill(1);g.setAttribute('position',new T.BufferAttribute(new Float32Array(petals.flatMap(p=>[p.x,p.y,-p.s])),3));petals.forEach((p,i)=>a[i*2+1]=hash(i,55));
+  g.setAttribute('aP',new T.BufferAttribute(a.slice(0,n*2),2));const m=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:TIMEU,px:{value:800}},
+  vertexShader:`uniform float t,px;attribute vec2 aP;varying float s,far;void main(){s=aP.y;vec4 q=viewMatrix*vec4(position,1.);float d=length(q.xyz);far=smoothstep(14.,70.,d);q.xyz*=1.+.45/max(d,1.);gl_Position=aP.x>.0?projectionMatrix*q:vec4(2.,2.,2.,1.);gl_PointSize=aP.x*px*(1.6+1.75*far)*(1.+.05*sin(t*4.5+s*6.))/max(.8,-q.z);}`,
+  fragmentShader:`uniform float t;varying float s,far;void main(){vec2 p=gl_PointCoord*2.-1.;float r=length(p);if(r>1.)discard;
+  float glow=pow(1.-r,.85),edge=1.-smoothstep(0.,.075,abs(r-.80));
+  // two tiny stars circle the flower and twinkle
+  float st=0.;for(int i=0;i<2;i++){float f=float(i)*3.14+t*1.3+s*6.28;vec2 q=abs(p-vec2(cos(f),sin(f))*.70);st+=(.0035/(q.x*q.y+.0045))*(1.-smoothstep(.10,.24,max(q.x,q.y)))*(.55+.45*sin(t*7.+f*3.+s*9.));}
+  st=clamp(st,0.,1.);float k=clamp(glow*1.15+edge*.30+st,0.,1.);
+  gl_FragColor=vec4(mix(mix(vec3(1.25,.30,.0),vec3(1.7,.72,.05),glow),vec3(2.6,2.2,1.3),st),k*mix(.74,1.,far)*(1.-smoothstep(.90,1.,r)));}`}));
+  m.frustumCulled=false;m.renderOrder=3;scene.add(m);return m})();
 function step(dt){
   clock+=dt;staged=mode=='menu';
   for(const w of walkers){const o=sin(clock*.35+w.p)*4.6,dir=cos(clock*.35+w.p);w.x=trail(w.s)+o;w.m.position.set(w.x,ground(w.x,w.s)+abs(sin(clock*5))*.04,-w.s);w.m.rotation.y=dir>0?-PI/2:PI/2;const k=abs(dir);w.m.material.my.uW.value=.02+.32*smooth(0,.4,k);w.m.material.my.uT.value+=dt*(.25+.75*k)*.75}
@@ -1116,7 +1128,7 @@ function step(dt){
     if(q<o.r+.32){if(!(o.low&&S.y-gy>o.low)){crash(o.kind);return}}
     else if(o.low&&!o.near&&q<o.r+1.05&&S.s>o.s&&S.v>10&&!S.safe){near(o.s).forEach(e=>{if(abs(e.s-o.s)<.5)e.near=1});S.boost=min(100,S.boost+9);say('아슬아슬!',750,'hot');if(o.kind=='젖소')cowbell();else tone(659.3,.14,.07,'triangle',1318.5)}
   }
-  for(const p of petals)if(!p.got&&abs(p.s-S.s)<1.1&&abs(p.x-S.x)<1.05&&abs(p.y-S.y-.9)<1.7){p.got=1;p.m.visible=false;S.pick++;S.boost=min(100,S.boost+9);bell()}
+  for(const p of petals)if(!p.got&&abs(p.s-S.s)<1.1&&abs(p.x-S.x)<1.2&&abs(p.y-S.y-.9)<1.7){p.got=1;p.m.visible=false;S.pick++;spray(12,5.5,true);S.boost=min(100,S.boost+9);bell()}
   while(S.cp<3&&S.s>=LEN*(S.cp+1)/4){const i=S.cp++;S.splits[i]=S.t;const e=bestSplits&&bestSplits[i]?S.t-bestSplits[i]:null;say(e===null?'구간 '+(i+1)+'  '+fmt(S.t):(e<=0?'최고보다 '+abs(e).toFixed(1)+'초 빨라요':'최고보다 '+e.toFixed(1)+'초 늦어요'),1700,e===null?'line gold':e<=0?'line ice':'line hot');tone(987.8,.16,.08,'triangle');tone(1318.5,.35,.09,'triangle',1318.5,.1)}
   if(S.s>=LEN&&!staged)finish();
 }
@@ -1181,13 +1193,13 @@ const fogMat=film({tZ:{value:null},tN:{value:noiseTex},tS:{value:blank},sm:{valu
     float f=1.-exp(-k*dt);c+=a*f*(sunny*lit+sky);a*=1.-f;}
   gl_FragColor=vec4(c,a);}`);
 /* 9. bloom: only what is brighter than white spreads */
-const brightMat=film({a:{value:null},px:{value:new T.Vector2()}},'uniform sampler2D a;uniform vec2 px;vec3 g(vec2 o){vec3 c=min(texture2D(a,u+o*px).rgb,vec3(14.));float l=max(c.r,max(c.g,c.b));return c*smoothstep(1.7,3.6,l);}void main(){gl_FragColor=vec4((g(vec2(1.,1.))+g(vec2(-1.,1.))+g(vec2(1.,-1.))+g(vec2(-1.,-1.)))*.25,1.);}');
+const brightMat=film({a:{value:null},px:{value:new T.Vector2()}},'uniform sampler2D a;uniform vec2 px;vec3 g(vec2 o){vec3 c=clamp(texture2D(a,u+o*px).rgb,vec3(0.),vec3(14.));float l=max(c.r,max(c.g,c.b));return c*smoothstep(1.7,3.6,l);}void main(){gl_FragColor=vec4((g(vec2(1.,1.))+g(vec2(-1.,1.))+g(vec2(1.,-1.))+g(vec2(-1.,-1.)))*.25,1.);}');
 const blurMat=film({a:{value:null},d:{value:new T.Vector2()}},'uniform sampler2D a;uniform vec2 d;void main(){vec3 c=texture2D(a,u).rgb*.227;c+=(texture2D(a,u+d*1.385).rgb+texture2D(a,u-d*1.385).rgb)*.316;c+=(texture2D(a,u+d*3.231).rgb+texture2D(a,u-d*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}');
 /* 10. tone mapping: film-like curve (ACES), light grading, soft vignette */
 const toneMat=film({tZ:{value:null},ip:{value:cam.projectionMatrixInverse},cw:{value:cam.matrixWorld},pv:{value:new T.Matrix4()},mb:{value:0},dof:{value:0},asp:{value:1},foc:{value:5.6},a:{value:null},f:{value:blank},b1:{value:null},b2:{value:null},b3:{value:null},px:{value:new T.Vector2()},useF:{value:0},ex:{value:.95},fade:{value:1},rush:{value:0},t:TIMEU,tN:{value:noiseTex}},`uniform sampler2D a,f,b1,b2,b3,tZ;uniform mat4 ip,cw,pv;uniform vec2 px;uniform sampler2D tN;uniform float useF,ex,mb,dof,asp,fade,rush,t,foc;
   float lz(vec2 p){float z=texture2D(tZ,p).x;return .2*2600./(2600.-z*2599.8);}
   vec3 aces(vec3 c){c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);}
-  void main(){vec3 c=texture2D(a,u).rgb;
+  void main(){vec3 c=clamp(texture2D(a,u).rgb,0.,60.);
   if(mb+dof>0.){                                                     // film camera: the background streaks with speed, or falls out of focus
     vec4 v=ip*vec4(vec3(u,texture2D(tZ,u).x)*2.-1.,1.);v.xyz/=v.w;float z=-v.z;vec4 q=pv*(cw*vec4(v.xyz,1.));vec2 m=(u-(q.xy/q.w*.5+.5))*mb*smoothstep(foc+.7,foc+4.2,z);m*=min(1.,.03/max(length(m),1e-5));float k=dof*smoothstep(foc+.2,foc+25.,z);
     if(length(m)+k>.0006){float j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))),s=1.;for(int i=0;i<9;i++){float t=(float(i)+j)/9.,g=float(i)*2.4+j*6.28;vec2 o=u+m*(t-.5)+k*sqrt(t)*vec2(cos(g),sin(g)*asp);float w=smoothstep(foc-.6,foc+1.6,lz(o));c+=texture2D(a,o).rgb*w;s+=w;}c/=s;}}
@@ -1202,7 +1214,7 @@ function targets(){
   const q=LEVELS[level],k=min(devicePixelRatio||1,q.px),W=max(2,floor(innerWidth*k)),H=max(2,floor(innerHeight*k)),rt=(w,h,o={})=>new T.WebGLRenderTarget(max(1,floor(w)),max(1,floor(h)),{type:HDR,depthBuffer:false,...o});
   [main,fogRT,mirRT,...glow.flat()].forEach(t=>{if(t){t.depthTexture&&t.depthTexture.dispose();t.dispose()}});
   R.setPixelRatio(1);R.setSize(W,H,false);main=rt(W,H,{depthBuffer:true,samples:g2?q.aa:0});if(g2&&q.fog){main.depthTexture=new T.DepthTexture(W,H,T.UnsignedIntType)}
-  fogRT=rt(W/3,H/3);mirRT=rt(W*q.mir,H*q.mir,{depthBuffer:true});glow=[4,8,18].map(d=>[rt(W/d,H/d),rt(W/d,H/d)]);dotMat.uniforms.px.value=flakes.material.uniforms.px.value=smoke.material.uniforms.px.value=H;pickedAt=null;lawns.forEach(m=>m.count=floor(m.full*[1,.8,.5,.3][level]));sun.castShadow=level<3;
+  fogRT=rt(W/3,H/3);mirRT=rt(W*q.mir,H*q.mir,{depthBuffer:true});glow=[4,8,18].map(d=>[rt(W/d,H/d),rt(W/d,H/d)]);dotMat.uniforms.px.value=flakes.material.uniforms.px.value=halo.material.uniforms.px.value=smoke.material.uniforms.px.value=H;pickedAt=null;lawns.forEach(m=>m.count=floor(m.full*[1,.8,.5,.3][level]));sun.castShadow=level<3;
   iceMat.uniforms.tM.value=mirRT.texture;
 }
 function render(){
@@ -1250,7 +1262,9 @@ function draw(dt){
   for(const c of chunks){const on=c.G.visible&&c.s0<S.s+52&&c.s0+CH>S.s-30;if(on!==c.on){c.on=on;c.G.traverse(o=>{if(o.isMesh){o.userData.c??=o.castShadow;o.castShadow=on&&o.userData.c}})}}
   for(const m of grazing)m.visible=abs(-m.position.z-S.s)<170;
   for(const c of cabins){c.p=(c.p+dt*.012)%1;const x=mix(-260,260,c.p);c.m.position.set(x,mix(c.mid+75,c.mid-20,c.p),mix(-c.s-90,-c.s+40,c.p));c.m.visible=abs(c.s-S.s)<420}
-  for(const p of petals)if(!p.got&&abs(p.s-S.s)<120){p.m.rotation.y=clock*2.2;p.m.position.y=p.y+sin(clock*3+p.s)*.08}
+  {const g=halo.geometry.attributes,P=g.position.array,a=g.aP.array;petals.forEach((p,i)=>{const near_=!p.got&&abs(p.s-S.s)<150;a[i*2]=near_?1:0;if(!near_)return;
+    // the flower always turns its face to the rider and grows a little with distance
+    const dx=cam.position.x-p.x,dz=cam.position.z+p.s,d=hypot(dx,dz);p.m.rotation.set(0,Math.atan2(dx,dz)+sin(clock*2+p.s)*.30,clock*.7+p.s);p.m.scale.setScalar(1.6*(1+.85*smooth(14,70,d)));p.m.position.y=P[i*3+1]=p.y+sin(clock*3+p.s)*.08});g.position.needsUpdate=g.aP.needsUpdate=true}
   dust.forEach((q,k)=>{if(q.t>0){q.t-=dt;for(let i=0;i<3;i++){dP[k*3+i]+=q.v[i]*dt;q.v[i]*=1-dt*1.8}dL[k*2]=max(0,q.t/q.n);if(q.t<=0)dP[k*3+1]=-9999}});dg.attributes.position.needsUpdate=dg.attributes.aC.needsUpdate=dg.attributes.aL.needsUpdate=true;
   if(game.hook)game.hook();
   smokeFrom();pickTrees(cam.position.x+(S.x-cam.position.x)*3.6,cam.position.z+(-S.s-cam.position.z)*3.6);flakes.material.uniforms.k.value=1-smooth(170,400,S.s);
