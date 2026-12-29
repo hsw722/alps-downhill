@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>다운힐</title>
 <meta name="ranks" content="downhill-rank">
+<meta name="live" content="https://downhill-rank-default-rtdb.asia-southeast1.firebasedatabase.app">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="i/icon-192.png">
 <link rel="apple-touch-icon" href="i/icon-180.png">
@@ -233,6 +234,36 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
 #result dd small{font:400 14px "Black Han Sans",sans-serif;margin-left:2px}
 @media(max-height:700px){#maps{height:118px}.map{height:96px;width:176px;margin-left:-88px}#how li{padding:6px 4px 5px;font-size:12px}#how svg{width:20px;height:20px;margin-bottom:3px}}
 @media(max-height:520px){#maps{height:98px;margin:0 -8px}.map{height:80px;top:6px}.home #chips{min-height:0}#line{margin-bottom:4px}#menu header{align-self:flex-start}#menu{flex-direction:row;align-items:center;justify-content:center;gap:4vw;background:linear-gradient(90deg,#08142a66,#08142a99 50%,#08142ae0)}#menu header{width:42vw}#result .medal{display:none}#result .t{font-size:60px}#go{height:54px;line-height:54px;font-size:25px}}
+#start{display:flex;align-items:flex-end;gap:12px;padding:0 7px}#start #go{flex:1;width:auto;margin:14px 0 0;min-width:0}
+#vs{display:none}.live .home #vs{display:block;position:relative;flex:none;width:92px;height:66px;padding:0;border-radius:6px;background:linear-gradient(#58b6ff,#1766d6);color:#fff;transform:skewX(-12deg);box-shadow:0 6px 0 #0b3270,0 12px 26px #1766d640;font:400 17px/1 "Black Han Sans",sans-serif;white-space:nowrap}
+.live .home #vs:active{transform:skewX(-12deg) translateY(5px);box-shadow:0 1px 0 #0b3270}#vs svg{display:block;width:44px;height:28px;margin:0 auto 3px;transform:skewX(12deg)}
+#calm{display:none;margin:0 0 2px;text-align:center;font-weight:800;font-size:15px;color:#ffe27a;text-shadow:0 1px 4px #08142a}.racing .pause #calm{display:block}.racing #again,.racing #re,.racing #gh{display:none!important}
+@media(max-height:520px){.live .home #vs{height:54px;width:84px;font-size:15px}#vs svg{height:22px;margin-bottom:2px}}
+#room{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;gap:14px;overflow-y:auto;padding:calc(max(2.4vh,14px) + var(--st)) calc(18px + var(--sr)) calc(max(3vh,18px) + var(--sb)) calc(18px + var(--sl));color:#fff;background:linear-gradient(#0b1b38,#08142a);word-break:keep-all;touch-action:pan-y}
+#room[hidden]{display:none}#room>*{width:min(100%,440px)}#room header{display:flex;align-items:center;gap:10px;flex:none}
+#room h2{flex:1;font:400 32px/44px "Black Han Sans",sans-serif;transform:skewX(-8deg);margin:0}
+#vsx{width:46px;height:44px;margin-right:-4px;border-radius:8px;background:#ffffff1a;display:grid;place-items:center}#vsx svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+#vsb{flex:1;display:flex;flex-direction:column;gap:14px}
+#vsb p{margin:0;font-weight:700;font-size:16px;line-height:1.45;color:#d5e2ee}#vsb .lead{font-size:18px;font-weight:800;color:#fff}#vsb .lead b{font-weight:400;font-family:"Black Han Sans",sans-serif;color:var(--sign);font-size:1.2em}
+#vsb label{display:block;font-weight:800;font-size:15px;color:#c3d3e2}#vsb input{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;border:0;border-radius:5px;background:#f4f8fc;color:#08142a;font:800 19px/1.2 "Gothic A1","Apple SD Gothic Neo",sans-serif;user-select:text;-webkit-user-select:text;outline:0}
+#vsb input:focus{box-shadow:0 0 0 3px #5fd4f5}#vsb input::placeholder{color:#5b6b80;font-weight:600;font-size:16px;letter-spacing:0;text-transform:none}
+#vsb form{margin:0}#vsb .row{display:flex;gap:10px;align-items:stretch}#vsb .row input{margin:0;flex:1;min-width:0}#vsc{text-transform:uppercase;letter-spacing:.12em}
+.big{display:block;width:calc(100% - 12px);height:64px;margin:2px auto 6px;border-radius:6px;background:linear-gradient(#ffe24a,#ffc400 55%,#ff9d00);color:#08142a;font:400 27px/64px "Black Han Sans",sans-serif;transform:skewX(-10deg);box-shadow:0 6px 0 #a34a00;white-space:nowrap;flex:none}
+.big:active{transform:skewX(-10deg) translateY(5px);box-shadow:0 1px 0 #a34a00}.big:disabled{background:linear-gradient(90deg,#3b6796 var(--p,0%),#22395c 0);color:#d5e2ee;font-size:21px;box-shadow:0 6px 0 #050d1c}.big.on{background:linear-gradient(#6fe08c,#23a552);box-shadow:0 6px 0 #0d5528}
+.sky{flex:none;height:52px;padding:0 18px;border-radius:5px;background:#5fd4f5;color:#08142a;font:400 19px/52px "Black Han Sans",sans-serif;transform:skewX(-10deg);white-space:nowrap}
+#vsb hr{width:100%;height:1px;margin:6px 0;border:0;background:#ffffff24}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 10px 12px 16px;border-radius:6px;background:#ffffff12}.code small{display:block;font-weight:800;font-size:13px;color:#c3d3e2}.code b{font:italic 800 clamp(27px,9.6vw,38px)/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;color:var(--sign)}@media(max-width:345px){.code .sky{padding:0 11px;font-size:16px}}
+.duo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.duo>i{font:900 25px/1 Race,sans-serif;font-style:normal;color:#ffe27a;text-align:center;min-width:52px}.duo>i u{display:block;text-decoration:none;font:italic 800 31px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.rd{min-width:0;padding:12px 6px 11px;border-radius:6px;text-align:center;background:linear-gradient(#d8322a59,#d8322a1f);box-shadow:inset 0 -4px 0 #ff5a36}.rd.he{background:linear-gradient(#1766d673,#1766d626);box-shadow:inset 0 -4px 0 #3aa0ff}.rd.no{background:#ffffff0d;box-shadow:inset 0 0 0 2px #ffffff26}
+.rd svg{width:58px;height:52px}.rd.no svg{opacity:.28}.rd b{display:block;margin-top:4px;font:400 20px/1.2 "Black Han Sans",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rd em{display:block;margin-top:3px;font-style:normal;font-weight:800;font-size:14px;color:#c3d3e2}.rd.ok em{color:#8df0a6}.rd.bad em{color:#ff9a6e}
+.where{position:relative;flex:1 1 120px;min-height:104px;max-height:320px;border-radius:8px;overflow:hidden;background:#14304f center/cover;box-shadow:inset 0 0 0 2px #ffffff40;display:flex;align-items:center;justify-content:space-between}
+.where::before{content:"";position:absolute;inset:0;background:linear-gradient(#08142a26,#08142ab3)}.where button{position:relative;width:54px;height:100%;min-height:104px;background:none;color:#fff}.where button svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #08142a)}
+.where span{position:relative;flex:1;text-align:center;font:400 27px/1.15 "Black Han Sans",sans-serif;text-shadow:0 2px 6px #08142a}.where small{display:block;margin-top:4px;font:700 13.5px/1.3 "Gothic A1",sans-serif}
+#vsb .tip{text-align:center;font-size:14.5px}#vsb .tip.bad{color:#ff9a6e}
+.vsr{margin:2px 0 0}.vsr h3{margin:0 0 10px;font:400 58px/1 "Black Han Sans",sans-serif;transform:skewX(-8deg);-webkit-text-stroke:8px #08142a;paint-order:stroke fill}.vsr.win h3{color:#ffd400}.vsr.lose h3{color:#8fd0ff}.vsr.wait h3,.vsr.off h3{color:#fff;font-size:34px;line-height:1.2}
+#result .vsr p{display:grid;grid-template-columns:1fr auto;align-items:center;margin:0 7px 6px;padding:0 14px;height:48px;border-radius:5px;background:linear-gradient(90deg,#d8322ad9,#8d1f1ab3);text-align:left;font:400 21px/1 "Black Han Sans",sans-serif;transform:skewX(-8deg)}#result .vsr p+p{background:linear-gradient(90deg,#1c6fe0d9,#123f86b3)}
+.vsr p u{text-decoration:none;font:italic 800 33px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.vsr p.first u{color:#ffe24a}.vsr small{display:block;margin-top:8px;font-weight:800;font-size:16px}.vsr small b{font:italic 800 25px/1 "Barlow Condensed",sans-serif;color:var(--sign);vertical-align:-2px;margin:0 3px}
+@media(max-height:520px){#room{gap:8px}#room h2{font-size:24px;line-height:38px}#vsb{gap:8px}.where{min-height:70px;max-height:84px}.where button{min-height:70px}.rd svg{display:none}.big{height:50px;line-height:50px;font-size:22px}.vsr h3{font-size:38px;margin-bottom:6px}}
 </style>
 <div id="views" aria-hidden="true"></div>
 <div id="trip" hidden>
@@ -253,7 +284,8 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
     <div id="rank"></div>
     <div id="chips"><button id="gh" hidden></button><button id="rk"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3.500 1.500 5 3.800 5.200M17 6h3.500c0 3.500-1.500 5-3.800 5.200M12 15v4M8 20h8"/></svg><span>순위 보기</span></button></div>
     <button id="next" hidden></button>
-    <button id="go" disabled>불러오는 중</button>
+    <p id="calm">대결 중에는 멈춰도 시간이 흘러요</p>
+    <div id="start"><button id="go" disabled>불러오는 중</button><button id="vs"><svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="7" cy="20" r="5.500" fill="none" stroke="#fff" stroke-width="2.600"/><circle cx="19" cy="20" r="5.500" fill="none" stroke="#fff" stroke-width="2.600"/><path d="M7 20l5-9h6l1 9M12 11l3 9" fill="none" stroke="#fff" stroke-width="2.400" stroke-linejoin="round"/><circle cx="14" cy="5" r="3.600" fill="#fff"/><g opacity=".72"><path d="M30 20l4-7h5l1 7" fill="none" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/><circle cx="29.500" cy="21" r="4.500" fill="none" stroke="#fff" stroke-width="2.200"/><circle cx="39.500" cy="21" r="4.500" fill="none" stroke="#fff" stroke-width="2.200"/><circle cx="35.500" cy="7.500" r="3" fill="#fff"/></g></svg>친구 대결</button></div>
     <div id="row">
       <button id="re" hidden><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.900M4 4v5h5"/></svg><span>처음부터</span></button>
       <button id="list" hidden><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><span>맵 선택</span></button>
@@ -272,6 +304,10 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
   <button id="duel" hidden></button>
   <ol id="rows"></ol>
   <div id="foot"></div>
+</section>
+<section id="room" role="dialog" aria-label="친구와 대결" hidden>
+  <header><h2>친구와 대결</h2><button id="vsx" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
+  <div id="vsb"></div>
 </section>
 <script>
 // title letters as outlines (Black Han Sans, SIL Open Font License), so they look the same on every phone: [width, shape]
@@ -961,7 +997,7 @@ const CAML={value:new T.Vector3()},HKQ={value:new T.Vector2(7,.8)},PATHT=HK?(()=
 function pbr(kind,o={}){
   const phys=o.phys;delete o.phys;const m=new (phys?T.MeshPhysicalMaterial:T.MeshStandardMaterial)({vertexColors:true,roughness:1,metalness:1,envMapIntensity:.6,...o});
   m.defines={...m.defines,[kind]:1,...(CAN?{DRY:1}:{}),...(CITY?{CITYD:1}:{}),...(KYO?{KYOD:1}:{}),...(HK?{HKD:1,HKN:7}:{}),...(KIL?{KILD:1,SUNDIR:SUN}:{}),...(AND?{ANDD:1,SUNDIR:SUN}:CAP?{CAPD:1,SUNDIR:SUN}:{}),...(VOL?{VOLC:1}:{}),FLAT:R.capabilities.isWebGL2?'flat':''};
-  m.my={tN:{value:noiseTex},uGlow:{value:1},uB:{value:new T.Vector3()},uT:TIMEU,uF:{value:0},uW:{value:0},uS:{value:0},uY:{value:0},uL:{value:.95},uR:{value:0},pk:{value:[0,0,0,0,0,0].map(()=>new T.Vector3())}};
+  m.my={tN:{value:noiseTex},uGlow:{value:1},uB:{value:new T.Vector3()},uT:TIMEU,uF:{value:0},uW:{value:0},uS:{value:0},uY:{value:0},uL:{value:.95},uR:{value:0},uFd:{value:1},pk:{value:[0,0,0,0,0,0].map(()=>new T.Vector3())}};
   if(AND){m.my.uWd=WD;m.my.uVe=VEIL;m.my.uMi=MISTY;m.my.uFY=FYU;if(kind=='LAND'){m.my.panoT=PANO;m.my.skyT=SKYU}}
   if(CAP)m.my.uD=DAWN;if(CAP&&kind=='LAND')m.my.dawnT={value:dawnT};if((KIL||CAP)&&kind=='LAND')Object.assign(m.my,{panoT:{value:panoT},skyT:{value:skyT}});else if(HK)Object.assign(m.my,{neonV:{value:HKT},pathT:{value:PATHT},uTn:TIMEU,uCamL:CAML,uWet:{value:1},uHQ:HKQ});if(HK&&kind=='LAND')Object.assign(m.my,{panoT:{value:panoT},skyT:{value:skyT}});else if(KYO&&kind=='LAND')Object.assign(m.my,{panoT:{value:panoT},skyT:{value:skyT},uZ:{value:STONES}});else if(CAN&&!URB&&kind=='LAND')Object.assign(m.my,{strata:{value:strataT},panoT:{value:panoT},skyT:{value:skyT}});
   for(const k of {LAND:['grass','dirt','rock','nGrass','nDirt','nRock','nSnow',...(CITY?['wood','nWood']:AND?[]:CAP?['stone','nStone','sav']:KIL?['ash','nAsh','sav']:KYO||HK?['stone','nStone']:[])],THING:['rock','nRock','wood','nWood','bark','nBark',...(KYO||HK?['stone','nStone']:[]),...(HK?['signs']:[]),...(CAP?['rugs']:[]),...(AND?['cloth','grass','nGrass']:[]),...(CITY?['face','faceN','mural']:[])],MODEL:['nFur','nKnit'],HOUSE:['wood','nWood','masonry','nMasonry',...(CAN?[]:['shingle','nShingle','slate','nSlate'])],BIKE:['nFur','dirt']}[kind])m.my[k]={value:X[k]};
@@ -1039,6 +1075,9 @@ function pbr(kind,o={}){
       #endif`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
       varying vec4 vM;varying vec3 vW,vO,vNo;uniform sampler2D tN;uniform float uGlow;uniform mat3 normalMatrix;
+      #ifdef FADE
+      uniform float uFd;
+      #endif
       #ifdef CAPD
       uniform float uD;
       // the beds of the tuff: a colour for every fall of ash, more red towards the rose valley (z 4)
@@ -1120,6 +1159,9 @@ function pbr(kind,o={}){
       uniform sampler2D nFur,dirt;uniform float uY;
       #endif`)
     .replace('#include <color_fragment>',`#include <color_fragment>
+      #ifdef FADE
+      if(fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))>uFd)discard;
+      #endif
       vec3 G=vec3(0.),glow=vec3(0.);float RG=vM.x,MT=vM.y,SN=0.,FZ=0.,GL=0.,PANE=0.;
       #if defined(LAND)&&defined(ANDD)
       {vec3 nG=normalize((vec4(normalize(vNormal),0.)*viewMatrix).xyz);vec2 p=vW.xz;vec3 n0=texture2D(tN,p*.019).rgb,n1=texture2D(tN,p*.17).rgb,n2=texture2D(tN,p*.61+.3).rgb,tn=texture2D(nRock,p*.25).xyz,dn=texture2D(nDirt,p*.34).xyz,ga=texture2D(nGrass,p*.25).xyz;
@@ -4401,6 +4443,7 @@ const note=()=>{const c=(v,a,k)=>clamp(Math.round((v+a)*k),0,65535),fall=S.crash
 const pack16=a=>{const b=new Uint8Array(new Uint16Array(a).buffer);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
 let foe='고스트';
 function summon(){                               // whom do we race: my own best ride, the leader's, or nobody
+  if(race){phantom=null;label(race.name);return}
   const f=foeOf(MAP),g=f.kind=='me'?f.g:f.kind=='top'?f.top:null,lead_=!!g&&(f.kind=='top'||f.first);phantom=null;gi=0;lead=0;gapAt=-9;foe=f.kind=='top'?f.top.r+'위':'고스트';if(!g)return;try{const a=new Uint16Array(bytes(g.d).buffer);if(a.length>GN*20)phantom={t:g.t,a,n:a.length/GN}}catch(e){}
   if(phantom)label(lead_?f.top.r+'위 '+f.top.n:'고스트 '+fmt(phantom.t),lead_&&f.top.r==1);
 }
@@ -4423,6 +4466,7 @@ const tapeAt=t=>{const {a,n}=phantom,q=clamp(t*10,0,n-1.001),i=floor(q),f=q-i,g=
 function gapNow(){const {a,n}=phantom;while(gi<n-1&&a[(gi+1)*GN]/20<S.s)gi++;const s0=a[gi*GN]/20,s1=a[min(n-1,gi+1)*GN]/20;return S.t-(gi+(s1>s0?clamp((S.s-s0)/(s1-s0),0,1):0))*.1}
 const tagV=new T.Vector3(),tagW=new T.Vector3();
 function spook(dt){
+  if(race){ghostG.visible=false;chase(dt);return}if(rival&&rival.G.visible)rival.G.visible=false;
   const on=!!phantom&&!!ghostBody&&ghostOn()&&(mode=='run'||mode=='pause')&&!staged;let k=0;
   if(on){const t=min(S.t,phantom.t),p=tapeAt(t),q=tapeAt(t+.06),o=tapeAt(max(0,t-.06)),ds=q.s-o.s,dist=hypot(p.x-S.x,p.s-S.s,(p.y-S.y)*.5);
     ghostG.position.set(p.x,p.y,-p.s);ghostG.rotation.set(p.pitch,-Math.atan2(ds>.05?q.x-o.x:slope(p.s),ds>.05?ds:1),0,'YXZ');ghostBody.rotation.z=p.roll;for(const w of ghostWheels)w.rotation.x-=ds/.12*dt/.444;
@@ -4436,6 +4480,39 @@ function spook(dt){
   if(clock-gapAt<.16&&clock>=gapAt||S.t<1.2)return;gapAt=clock;const g=gapNow(),v=abs(g);e.hidden=$('gmark').hidden=false;$('gmark').style.left=clamp(tapeAt(min(S.t,phantom.t)).s/LEN,0,1)*100+'%';
   e.className=v<.05?'even':g>0?'late':'';e.innerHTML=v<.05?foe+'와 나란히':`${foe}보다 <b>${v.toFixed(1)}</b>초 ${g>0?'늦어요':'빨라요'}`;
   const side_=g>.12?-1:g<-.12?1:0;if(side_&&side_!=lead){if(side_>0&&lead<0&&S.t-leadAt>6&&S.crash<=0){say(foe+' 추월!',900,'ice');tone(784,.16,.08,'triangle');tone(1175,.3,.08,'triangle',1175,.09);leadAt=S.t}lead=side_}
+}
+/* ---------- a live race: the friend rides next to the player, drawn where he is now and not where he was when the message left ---------- */
+let race=null,rival=null;const RV={on:0,s:0,d:0,y:0,v:0,vd:0,roll:0,pitch:0,k:0,side:0,at:-9};
+function twin(){                                 // a second rider on a second bicycle, in blue
+  const uFd={value:1},cc={phys:1,clearcoat:1,clearcoatRoughness:.07,envMapIntensity:1.15},m1=pbr('MODEL',{defines:{RIDER:1,FADE:1},phys:1,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.8,...(DARK?{emissive:0x05122a}:{})}),b1=pbr('BIKE',{...cc,defines:{FADE:1}}),b2=pbr('BIKE',{...cc,defines:{FADE:1}});m1.my.pk.value=manPaint.my.pk.value;b2.my.uY.value=PV.y;b1.my.uGlow.value=b2.my.uGlow.value=.10;for(const m of [m1,b1,b2])m.my.uFd=uFd;
+  const blue=g=>{g=g.clone();for(const n of ['color','aB']){const a=g.attributes[n];if(a)for(let i=0;i<a.count;i++){const r=a.getX(i),q=a.getY(i),b=a.getZ(i);if(r>.045&&r>q*2.1&&r>b*2.1){a.setX(i,b*.7);a.setY(i,r*.24+q*.4);a.setZ(i,min(1,r*1.15))}}}return g};
+  const seen=new Map(),copy=o=>{if(o===arms||o===dash.G)return null;const c=o.isMesh?new T.Mesh(blue(o.geometry),o===man?m1:o.material===bikePaint?b1:b2):new T.Group();c.position.copy(o.position);c.quaternion.copy(o.quaternion);c.scale.copy(o.scale);if(o.isMesh){c.castShadow=c.receiveShadow=true;c.frustumCulled=false}seen.set(o,c);for(const k of o.children){const q=copy(k);if(q)c.add(q)}return c};
+  steer.quaternion.identity();const b=copy(body);b.position.set(0,0,0);b.rotation.set(0,0,0);const G=new T.Group();G.add(b);G.scale.copy(bike.scale);G.visible=false;scene.add(G);return {G,b,w:[seen.get(w1),seen.get(w2)],steer:seen.get(steer),uFd,m1};
+}
+function chase(dt){
+  const a=race.a,b=race.b,T_=-race.left(),live_=!!a&&!race.gone&&performance.now()-a.at<4500;let k=0;rival??=twin();
+  if(a){
+    const q=b?a.t-b.t:0,ok=q>.04&&q<.6&&abs(a.s-b.s)<20,vs=ok?(a.s-b.s)/q:a.v,vd=ok?clamp((a.d-b.d)/q,-7,7):0,e=clamp(T_-a.t,0,1.2),u=min(e,.45)+max(0,e-.45)*.3,z=ok&&a.air&&b.air?(a.h-b.h)/q:0;
+    const s=a.s+vs*u,d=a.d+vd*min(u,.22);if(!RV.on||abs(s-RV.s)>28){Object.assign(RV,{on:1,s,d,roll:a.roll,pitch:a.pitch,y:null})}
+    const g=1-exp(-dt*7);RV.s+=vs*dt;RV.d+=vd*dt*.6;RV.s+=(s-RV.s)*g;RV.d+=(d-RV.d)*g;RV.v=vs;RV.vd+=(vd-RV.vd)*g;const x=trail(RV.s)+RV.d,f=floorAt(x,RV.s),y=a.air?max(f,drop(RV.s)+a.h+z*u-(b&&b.air?0:6.5*u*u)):f;RV.y=RV.y===null?y:a.air||RV.y>f+.05?max(f,RV.y+(y-RV.y)*(1-exp(-dt*16))):f;
+    RV.roll+=(a.roll-RV.roll)*(1-exp(-dt*11));RV.pitch+=(a.pitch-RV.pitch)*(1-exp(-dt*12));
+    const G=rival.G,dist=hypot(x-S.x,RV.s-S.s,(RV.y-S.y)*.5);G.position.set(x,RV.y,-RV.s);G.rotation.set(RV.pitch,-Math.atan(slope(RV.s))-Math.atan2(RV.vd,max(6,vs)),0,'YXZ');rival.b.rotation.z=RV.roll;for(const w of rival.w)w.rotation.x-=vs*dt/.444;rival.m1.my.uB.value.set(sin(-RV.roll)*-.10,a.air?.05:0,0);rival.m1.my.uF.value=calm?0:min(1,vs/20);
+    // never a wall in front of the player: thin when the two are in one place or when he is between the camera and the player
+    k=(live_?1:.35)*mix(.22*(1-eyeK),1,smooth(mix(.7,1.5,eyeK),mix(1.9,3.6,eyeK),dist));k*=1-.80*(1-smooth(-1.4,.3,RV.s-S.s))*(1-smooth(1.0,2.1,abs(RV.d-(S.x-trail(S.s)))));
+    const c=hypot(x-cam.position.x,-RV.s-cam.position.z);ghostTag.visible=RV.s>S.s-1.5&&c<230&&mode!='menu';if(ghostTag.visible){const z=clamp(c*.066,.46,5);ghostTag.position.set(x,RV.y+2.24+z*.55,-RV.s);tagV.copy(ghostTag.position).project(cam);tagW.set(S.x,S.y+2.05,-S.s).project(cam);const low=tagW.y+.05-tagV.y;if(eyeK<.5&&low>0&&abs(tagV.x-tagW.x)<.42)ghostTag.position.y+=low*c*Math.tan(cam.fov*PI/360)*(1-smooth(.26,.42,abs(tagV.x-tagW.x)));ghostTag.scale.set(z*7.111,z,1);ghostTag.material.opacity=.95}
+  }else ghostTag.visible=false;
+  rival.G.visible=k>.02;rival.uFd.value=k;
+  const e=$('gap');if(!a||mode!='run'||intro>0||S.done){if(!e.hidden&&S.done)e.hidden=true;if(!a)e.hidden=$('gmark').hidden=true;return}
+  if(clock-gapAt<.16&&clock>=gapAt)return;gapAt=clock;const g=S.s-RV.s,v=abs(g),n=race.name;$('gmark').hidden=e.hidden=false;$('gmark').style.left=clamp(RV.s/LEN,0,1)*100+'%';
+  if(race.gone){e.className='late';e.textContent=n+' 나감';return}if(!live_){e.className='late';e.textContent=n+' 연결이 불안정해요';return}
+  e.className=v<1.5?'even':g<0?'late':'';e.innerHTML=v<1.5?race.pal+' 나란히':`${n}보다 <b>${Math.round(v)}</b>m ${g>0?'앞서요':'뒤예요'}`;
+  const side_=g>2.5?1:g<-2.5?-1:0;if(side_&&side_!=RV.side){if(RV.side&&clock-RV.at>5&&S.crash<=0){RV.at=clock;if(side_>0){say(n+' 추월!',900,'ice');tone(784,.16,.08,'triangle');tone(1175,.3,.08,'triangle',1175,.09)}else{say('추월당했어요!',900,'hot');tone(392,.16,.08,'triangle');tone(294,.3,.08,'triangle',294,.09)}}RV.side=side_}
+}
+let sent=0;
+function report(){                               // ten times a second: where I am
+  if(!race)return;if(mode=='run'&&!S.done&&intro<=0){const t=-race.left();if(t-S.t>.3)S.t=t}      // the clock of a race never stands still
+  const now=performance.now();if(now-sent<98||race.over&&now-race.over>2600)return;sent=now;const fall=S.crash>0;
+  race.send([(-race.left()).toFixed(2),S.s.toFixed(2),(S.x-trail(S.s)).toFixed(2),(S.y-drop(S.s)).toFixed(2),((fall?sin(min(1,(1.15-S.crash)*2.2)*PI/2)*1.45:0)-S.lean).toFixed(2),S.pitch.toFixed(2),S.air>.03||S.fell||fall?1:0,(S.crash>0?0:S.v).toFixed(1)].join('|'));
 }
 function keepRide(){                             // after the finish: the faster ride becomes the ghost
   note();saved=0;const old=ghostOf(MAP);if(tape.length<GN*50)return;if(!old||S.t<old.t){STORE.set(MAP.key+'-ghost',JSON.stringify({v:1,t:S.t,d:pack16(tape)}));saved=old?2:1}
@@ -4525,6 +4602,8 @@ const halo=(()=>{const n=petals.length,g=new T.BufferGeometry(),a=new Float32Arr
 function step(dt){
   clock+=dt;staged=mode=='menu';
   for(const w of walkers){const o=sin(clock*.35+w.p)*4.6,dir=cos(clock*.35+w.p);w.x=trail(w.s)+o;w.m.position.set(w.x,ground(w.x,w.s)+abs(sin(clock*5))*.04,-w.s);w.m.rotation.y=dir>0?-PI/2:PI/2;const k=abs(dir);w.m.material.my.uW.value=.02+.32*smooth(0,.4,k);w.m.material.my.uT.value+=dt*(.25+.75*k)*.75}
+  if(race&&mode=='run'&&intro>0){                  // both phones count down by the same clock
+    const l=race.left(),n=Math.ceil(l);if(n!=race.n&&n>0&&n<4){race.n=n;say(''+n,850,'gold');tone(523.3,.16,.13,'triangle',523.3)}intro=l;if(l<=0){intro=0;say('START!',900);tone(130,.7,.4,'sine',36);tone(1046.5,.5,.12,'triangle',1046.5)}wander(dt);return}
   if(mode=='run'&&intro>0){intro-=dt;if(intro<=0){say('START!',900);tone(130,.7,.4,'sine',36);tone(164.8,.5,.12,'triangle',82.4)}wander(dt);return}
   if(mode=='pause')return;
   if(mode=='run'&&!S.done&&S.t*10>=tape.length/GN-1e-6)note();
@@ -4597,9 +4676,10 @@ function finish(){
   S.done=1;mode='end';const old=best,rec=best===null||S.t<best;
   if(rec){best=S.t;bestSplits=S.splits;const was=MAPS.map((m,i)=>opened(i));STORE.set(MAP.key,JSON.stringify({t:best,p:bestSplits}));S.key=MAPS.findIndex((m,i)=>opened(i)&&!was[i])}else S.key=-1;
   [659.3,784,987.8,1318.5].forEach((f,i)=>tone(f,.5,.11,'triangle',f,i*.09));tone(82.4,.9,.3,'sine',38);say('FINISH!',1700,'gold');tempo=.32;setTimeout(()=>tempo=1,900);
-  const got=medalOf(MAP,S.t),up=(got<0?4:got)-1,medal=got<0?null:MEDALS[got][0],next=up<0?null:[MEDALS[up][0],MAP.medal[up]],gd=phantom&&ghostOn()?S.t-phantom.t:null;keepRide();
+  if(race)race.done(S.t);const got=medalOf(MAP,S.t),up=(got<0?4:got)-1,medal=got<0?null:MEDALS[got][0],next=up<0?null:[MEDALS[up][0],MAP.medal[up]],gd=phantom&&ghostOn()?S.t-phantom.t:null;keepRide();
   const run=S;setTimeout(()=>{if(mode!='end'||S!==run)return;
     const col=(MEDALS.find(q=>q[0]==medal)||[]).slice(1),nx=MAPS.indexOf(MAP)+1;
+    if(race){document.querySelector('#rank').innerHTML='';$('result').innerHTML=`<div class="vsr"></div>${rec?`<div class="new">${old?'신기록! '+(old-S.t).toFixed(1)+'초 단축':'첫 기록'}</div>`:''}`;$('next').hidden=true;panel('result','다시 붙기');vsVerdict();if(ME.n)standing(MAP,rec);return}
     $('result').innerHTML=`${medal?`<svg class="medal" viewBox="0 0 104 118" role="img" aria-label="${medal}"><path d="M24 0h22l14 46-20 8zM80 0H58L44 46l20 8z" fill="#d8232a"/><path d="M31 0h8l14 48-7 3zM73 0h-8L51 48l7 3z" fill="#fff"/><circle cx="52" cy="78" r="38" fill="${col[2]}"/><circle cx="52" cy="76" r="37" fill="${col[1]}"/><circle cx="52" cy="76" r="29" fill="${col[0]}"/>${got?`<path d="M27 88 45 60l9 13 6-8 17 23z" fill="${col[2]}"/><path d="M45 60 38 71l6 2 3-3 4 3 1-2z" fill="#fff"/>`:`<path d="M39 60h26l10 12-23 26-23-26z" fill="#1b9fd6"/><path d="M39 60h26l-6 12H45z" fill="#d9f8ff"/><path d="M45 72h14l-7 26z" fill="#6fd6fb"/><path d="M39 60l6 12H29z" fill="#8fe3ff"/><path d="M59 72h16l-23 26z" fill="#1583b5"/>`}</svg>`:''}
       <div class="t">${big(S.t)}</div>${rec?`<div class="new">${old?'신기록! '+(old-S.t).toFixed(1)+'초 단축':'첫 기록'}</div>${S.key>0?`<div class="new">${MAPS[S.key].name} 열림!</div>`:''}`:`<p>최고 기록<b class="n">${fmt(best)}</b></p>`}
       ${next?`<p>${next[0]}까지<b class="n">${(S.t-next[1]+.05).toFixed(1)}</b>초</p>`:''}
@@ -4611,16 +4691,16 @@ function finish(){
 function panel(kind,label){
   const m=$('menu');m.hidden=false;m.className=kind;asked++;$('rank').textContent='';$('hud').hidden=true;$('home').hidden=kind!='home';$('result').hidden=kind!='result';if(kind!='result')$('next').hidden=true;
   $('title').textContent={home:'다운힐',pause:'일시정지',result:'결승'}[kind];$('logo').innerHTML=kind=='home'?emblem(CAN):lettering(kind=='pause'?[['일시정지',160]]:[['FINISH',118]],CAN);
-  $('re').hidden=$('eye2').hidden=kind!='pause';$('list').hidden=kind=='home';$('help').hidden=kind!='home';$('go').textContent=label;$('go').disabled=false;m.scrollTop=0;if(kind=='home')shelf();ghostChip(kind);
+  $('list').lastElementChild.textContent=race?kind=='pause'?'대결 나가기':'방으로':'맵 선택';$('re').hidden=$('eye2').hidden=kind!='pause';$('list').hidden=kind=='home';$('help').hidden=kind!='home';$('go').textContent=label;$('go').disabled=false;m.scrollTop=0;if(kind=='home')shelf();ghostChip(kind);
 }
-function home(){reset();mode='menu';staged=true;tempo=1;intro=0;shot=-1;panel('home','START');nextShot();step(0)}
+function home(){race=null;reset();mode='menu';staged=true;tempo=1;intro=0;shot=-1;panel('home','START');nextShot();step(0)}
 let dive=0;                                      // seconds the camera takes to come down from the clouds
 function play(fresh,sky){
   const film=mode=='menu';audio();if(fresh){reset();summon()}mode='run';staged=false;dive=film&&sky||0;intro=dive||(film?1.5:0);$('menu').hidden=true;$('hud').hidden=false;$('best').textContent=best?'최고 '+fmt(best):'';for(const k in key)key[k]=0;document.querySelectorAll('#pad .on').forEach(e=>e.classList.remove('on'));
   if(film){fromTop();say('READY',dive?dive*850:1300,'ice')}else if(fresh)say('START!',900);
 }
 function pause(){if(mode!='run')return;mode='pause';panel('pause','계속')}
-$('go').onclick=()=>mode=='menu'?depart():play(mode!='pause');$('re').onclick=()=>play(true);$('again').onclick=()=>play(true);$('pause').onclick=pause;$('list').onclick=home;
+$('go').onclick=()=>race&&mode=='end'?race.again():mode=='menu'?depart():play(mode!='pause');$('re').onclick=()=>play(true);$('again').onclick=()=>play(true);$('pause').onclick=pause;$('list').onclick=()=>race?race.room(mode):home();
 const eyes=()=>{$('eye').setAttribute('aria-pressed',EYE);$('eye').setAttribute('aria-label',EYE?'3인칭으로 바꾸기':'1인칭으로 바꾸기');$('eye2').lastElementChild.textContent='시점 '+(EYE?'1인칭':'3인칭');$('hud').classList.toggle('eye',EYE);$('eye').classList.toggle('new',STORE.get('downhill-eye')===null)},
   look2=()=>{EYE=!EYE;STORE.set('downhill-eye',EYE?'1':'0');eyes();if(mode=='run'){say(EYE?'1인칭':'3인칭',650,'ice');tone(EYE?660:520,.09,.07,'triangle',EYE?880:392)}else if(mode=='pause'&&S.crash<=0&&!S.done){eyeK=EYE?1:0;camCut=true;draw(1e-4);draw(1e-4)}};eyes();$('eye').onclick=$('eye2').onclick=look2;
 const labels=()=>{for(const [id,off] of [['mus',noMusic],['snd',noFx]]){$(id).className=off?'off':'';$(id).setAttribute('aria-pressed',!off)}}, keepSound=()=>{labels();STORE.set('alps-sound',JSON.stringify({noMusic,noFx}))};labels();
@@ -4634,7 +4714,7 @@ for(const k in key){const b=$(k),set=v=>e=>{e.preventDefault();if(v)try{b.setPoi
 for(const k of ['left','right'])on($(k),'pointermove',e=>{if(!key.left&&!key.right)return;const a=$('left').getBoundingClientRect(),b=$('right').getBoundingClientRect(),r=e.clientX>(a.right+b.left)/2;key.left=+!r;key.right=+r;$('left').classList.toggle('on',!r);$('right').classList.toggle('on',r)});
 for(const k of ['left','right'])for(const n of ['pointerup','pointercancel'])on($(k),n,()=>{key.left=key.right=0;$('left').classList.remove('on');$('right').classList.remove('on')});
 const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowDown:'brake',KeyS:'brake',Space:'boost',ArrowUp:'boost',KeyW:'boost'};
-on(window,'keydown',e=>{if(map[e.code]&&mode=='run'){key[map[e.code]]=1;e.preventDefault()}if(e.repeat)return;if(e.code=='KeyR'&&mode!='menu')play(true);if((e.code=='KeyV'||e.code=='KeyC')&&(mode=='run'||mode=='pause'))look2();if(e.code=='Escape')mode=='pause'?play(false):pause()});
+on(window,'keydown',e=>{if(map[e.code]&&mode=='run'){key[map[e.code]]=1;e.preventDefault()}if(e.repeat)return;if(e.code=='KeyR'&&mode!='menu'&&!race)play(true);if((e.code=='KeyV'||e.code=='KeyC')&&(mode=='run'||mode=='pause'))look2();if(e.code=='Escape')mode=='pause'?play(false):pause()});
 on(window,'keyup',e=>{if(map[e.code])key[map[e.code]]=0});
 on(window,'blur',()=>{for(const k in key)key[k]=0});
 for(const n of ['contextmenu','gesturestart','dblclick'])on(document,n,e=>e.preventDefault());
@@ -4768,15 +4848,17 @@ function size(){targets();cam.aspect=innerWidth/innerHeight;cam.updateProjection
 on(window,'resize',size);reset();{const q=STORE.get('alps-gfx');setGfx(['높음','가벼움'].includes(q)?q:'자동')}panel('home','START');nextShot();step(0);if(AND){R.setRenderTarget(main);try{R.compile(scene,cam)}catch(e){}R.setRenderTarget(null)}      // everything that waits behind the cloud and the sandstorm is made ready now
 let last=0,acc=0,slow=0,frames=0,warm=0,held=false;
 function loop(t){
-  if(!live)return;requestAnimationFrame(loop);const raw=(t-last)/1000||0;last=t;if(held)return;const dt=min(raw,.05);
+  if(!live)return;requestAnimationFrame(loop);const raw=(t-last)/1000||0;last=t;if(held)return;const dt=min(raw,race?.25:.05);if(race)report();
   if(mode!='pause'){let k=tempo;if(mode=='menu'){shotT+=dt;const q=SHOTS[shot].slow;k=calm?.5:q.call?q(S.s):q}acc+=dt*k;while(acc>=1/120){step(1/120);acc-=1/120}draw(dt*k);hud(dt)}
   mix_();
   // lower the picture quality on phones that fall behind
   if(raw<.2&&quality=='자동'&&++warm>75){slow+=raw;if(++frames==45){if(t>1500&&slow/45>.0235&&level<3){level++;size()}slow=frames=0}}
 }
-window.game={petals,forAnd:()=>AND?{llamas,whirls,condors,hoops,WD,WORLD}:0,forCap:()=>CAP?{doors,horses,mares,jars,DAWN}:0,forKil:()=>KIL?{beasts,runners,slips,swings}:0,forHK:()=>HK?{trams,cabs,carts,HKT}:0,forKyoto:()=>KYO?{apes,tubs}:0,render,arms,toneMat,get eye(){return [EYE,eyeK,arms.visible]},set eye(v){EYE=!!v;eyeK=v?1:0;eyes()},eyePos(y,z){EY=y;EZ=z},solids,get dress(){return CITY?dress:[]},near:(x,s)=>CITY&&dressTown(s,1),get ghost(){return [!!phantom,!!ghostBody,ghostG.visible,ghostU.k.value,ghostG.position.toArray(),ghostTag.visible,ghostTag.position.toArray(),ghostTag.position.clone().project(cam).toArray(),new T.Vector3(S.x,S.y+1.9,-S.s).project(cam).toArray(),ghostTag.scale.x]},tapeAt:t=>tapeAt(t),get tape(){return tape},get phantom(){return phantom},summon,keepRide,note,camera(h,b,l){HI=h;BK=b;LK=l},MAP,COURSE,movers,ground,floorAt,snowAt,crash,home,SHOTS,TYPES,BUILD,homeOf,housePaint,flues,film(i,t){shot=i-1;nextShot();const q=SHOTS[i];for(let x=0;x<t;x+=1/60){const k=q.slow.call?q.slow(S.s):q.slow;for(let y=0;y<k*2;y+=1)step(1/120*min(1,k*2-y));shotT+=1/60;if(floor(x*60)%24==0||x>t-.05)draw(k/60)}},set intro(v){intro=v},set endT(v){endT=v},mix:()=>mix_(),get sound(){return {AC,mus,noFx,noMusic,mixed}},hook:null,trees,cam,scene,get S(){return S},set level(l){level=l;size()},R,key,step,draw,hud,trail,slope,near,play,stop(){live=false},LEN};
+window.game={petals,rv:()=>RV,get race(){return race},get rival(){return rival},forAnd:()=>AND?{llamas,whirls,condors,hoops,WD,WORLD}:0,forCap:()=>CAP?{doors,horses,mares,jars,DAWN}:0,forKil:()=>KIL?{beasts,runners,slips,swings}:0,forHK:()=>HK?{trams,cabs,carts,HKT}:0,forKyoto:()=>KYO?{apes,tubs}:0,render,arms,toneMat,get eye(){return [EYE,eyeK,arms.visible]},set eye(v){EYE=!!v;eyeK=v?1:0;eyes()},eyePos(y,z){EY=y;EZ=z},solids,get dress(){return CITY?dress:[]},near:(x,s)=>CITY&&dressTown(s,1),get ghost(){return [!!phantom,!!ghostBody,ghostG.visible,ghostU.k.value,ghostG.position.toArray(),ghostTag.visible,ghostTag.position.toArray(),ghostTag.position.clone().project(cam).toArray(),new T.Vector3(S.x,S.y+1.9,-S.s).project(cam).toArray(),ghostTag.scale.x]},tapeAt:t=>tapeAt(t),get tape(){return tape},get phantom(){return phantom},summon,keepRide,note,camera(h,b,l){HI=h;BK=b;LK=l},MAP,COURSE,movers,ground,floorAt,snowAt,crash,home,SHOTS,TYPES,BUILD,homeOf,housePaint,flues,film(i,t){shot=i-1;nextShot();const q=SHOTS[i];for(let x=0;x<t;x+=1/60){const k=q.slow.call?q.slow(S.s):q.slow;for(let y=0;y<k*2;y+=1)step(1/120*min(1,k*2-y));shotT+=1/60;if(floor(x*60)%24==0||x>t-.05)draw(k/60)}},set intro(v){intro=v},set endT(v){endT=v},mix:()=>mix_(),get sound(){return {AC,mus,noFx,noMusic,mixed}},hook:null,trees,cam,scene,get S(){return S},set level(l){level=l;size()},R,key,step,draw,hud,trail,slope,near,play,stop(){live=false},LEN};
 requestAnimationFrame(loop);
-return {id:MAP.id,ghost:summon,hold(v){held=v},start(sky){play(true,sky)},close(){live=false;undo.forEach(f=>{try{f()}catch(e){}})}};
+return {id:MAP.id,ghost:summon,hold(v){held=v;if(!v)last=performance.now()},home,shout(t){say(t,1500,'line gold')},
+  duel(r){race=r;sent=0;Object.assign(RV,{on:0,side:0,at:-9});eyeK=EYE?1:0;mode='end';play(true,0);fromTop();say('READY',1100,'ice');S.x+=r.side*1.15;S.y=floorAt(S.x,S.s);intro=max(.01,r.left());camInit=true;rival??=twin();rival.G.visible=false;$('gap').hidden=true},
+  start(sky){play(true,sky)},close(){live=false;undo.forEach(f=>{try{f()}catch(e){}})}};
 };
 /* ---------- choosing a map ---------- */
 const CROWN='<svg class="crown" viewBox="0 0 20 16" aria-label="1위"><path d="M1 15V3l5 5 4-7 4 7 5-5v12z"/></svg>';
@@ -4904,7 +4986,7 @@ function pushTo(d){   // d=1: the next place, -1: the one before; they go round 
 const shutRanks=()=>{el('ranks').hidden=true;tabOn=null;renaming=false;clearTimeout(PUSH.wait);PUSH.to=PUSH.g=null;slide(0)};
 el('rk').onclick=()=>ranks(MAPS[peek>=0?peek:here]);el('shut').onclick=()=>{shutRanks();if(el('menu').className.includes('result'))standing(MAPS[here],false)};
 el('tabs').onclick=e=>{const b=e.target.closest('button');if(b){clearTimeout(PUSH.wait);PUSH.to=null;slide(0);renaming=false;ranks(MAPS.find(m=>m.id==b.dataset.id))}};
-for(const n of ['keydown','keyup'])addEventListener(n,e=>{const open=!el('ranks').hidden;if(!open&&!el('rank').contains(e.target))return;e.stopImmediatePropagation();if(open&&n=='keydown'&&e.key=='Escape')el('shut').click();const d=open&&n=='keydown'&&!e.repeat&&e.target.tagName!='INPUT'?{ArrowLeft:-1,ArrowRight:1}[e.key]:0;if(d){e.preventDefault();pushTo(d)}},true);   // typing a name must not steer the bike
+for(const n of ['keydown','keyup'])addEventListener(n,e=>{const open=!el('ranks').hidden,room=!el('room').hidden;if(!open&&!room&&!el('rank').contains(e.target))return;e.stopImmediatePropagation();if(open&&n=='keydown'&&e.key=='Escape')el('shut').click();const d=open&&n=='keydown'&&!e.repeat&&e.target.tagName!='INPUT'?{ArrowLeft:-1,ArrowRight:1}[e.key]:0;if(d){e.preventDefault();pushTo(d)}},true);   // typing a name must not steer the bike
 function shelf(note){
   const m=MAPS[here],shut=peek>=0&&!busy,cards=MAPS.map((m,i)=>{const b=record(m),k=b?medalOf(m,b.t):-1,ok=opened(i),q=MEDALS[k],p=MAPS[i-1];
     return `<button class="map${ok?'':' shut'}" data-i="${i}" style="background-image:url(${m.thumb})"><i></i>${ok?'':'<svg class="key" viewBox="0 0 24 28" aria-hidden="true"><path d="M4 12h16v13H4zM8 12V8a4 4 0 0 1 8 0v4M12 17v4"/></svg>'}<span><b>${m.name}</b>${ok?`<em>${q?`<svg viewBox="0 0 17 20" role="img" aria-label="${q[0]}"><path d="M3 0h4l2 7-4 1zM14 0h-4L8 7l4 1z" fill="#d8232a"/><circle cx="8.500" cy="13" r="6.500" fill="${q[2]}"/><circle cx="8.500" cy="13" r="4.200" fill="${q[1]}"/></svg>`:''}${b?clockText(b.t):'첫 도전'}</em>`:`<em class="say">앞 맵을 ${clockText(p.medal[3]).slice(0,-2)} 안에<br>완주하면 열려요</em>`}</span></button>`}).join('');
@@ -4949,7 +5031,7 @@ function land(t){
     RING.v=Math.max(-9,Math.min(9,v));STORE.set('downhill-swiped','1');land(Math.max(g.from-2,Math.min(g.from+2,Math.round(RING.at+RING.v*.15))))};
   box.onpointerup=box.onpointercancel=up;
   box.onclick=e=>{const b=e.target.closest('.map');if(!b||!free()||performance.now()-RING.hush<350)return;const i=+b.dataset.i,at=Math.round(RING.at),t=at+Math.round(lap(i-at));land(t);if(peek==i&&t==at){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}};
-  addEventListener('keydown',e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s||!free()||el('menu').hidden||el('menu').className!='home'||!el('ranks').hidden)return;e.preventDefault();land(Math.round(RING.to??RING.at)+s)});
+  addEventListener('keydown',e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s||!free()||el('menu').hidden||el('menu').className!='home'||!el('ranks').hidden||!el('room').hidden)return;e.preventDefault();land(Math.round(RING.to??RING.at)+s)});
   addEventListener('resize',()=>{if(!el('menu').hidden)ringDraw()});
 }
 el('help').onclick=()=>{helpOn=el('how').hidden||el('help').getAttribute('aria-pressed')!='true';if(!helpOn)helpOn=null;const h=helpOn;shelf();if(!h){el('how').hidden=true;ghostChip('home')}};
@@ -5016,7 +5098,7 @@ const FULL=(()=>{
   const tip=()=>/iPhone|iPad|iPod/.test(ua)?'공유 버튼에서 홈 화면에 추가한 뒤, 그 아이콘으로 열면 전체화면이에요':'여기서는 전체화면이 안 돼요. 크롬이나 삼성 인터넷으로 열어 주세요';
   const show=()=>{const on=F.on();b.hidden=app||!can&&!hosted;b.className=can?'':'ask';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'전체화면 끄기':'전체화면 켜기');view.content=plain+(on||app?',viewport-fit=cover':'')};
   for(const e of ['fullscreenchange','webkitfullscreenchange'])d.addEventListener(e,()=>{show();if(!F.on()&&!el('hud').hidden&&!busy)el('pause').click()});
-  d.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#go,#next,#re,#again,#duel');if(t&&!t.disabled&&F.want())F.enter()},true);
+  d.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#go,#next,#re,#again,#duel,#vsgo');if(t&&!t.disabled&&F.want())F.enter()},true);
   b.onclick=()=>F.tap();show();return F})();
 function counter(){                              // back to the choosing screen
   const m=el('menu');m.hidden=false;m.className='home';el('hud').hidden=true;el('result').hidden=el('next').hidden=el('re').hidden=el('list').hidden=el('gh').hidden=true;el('home').hidden=el('help').hidden=false;el('title').textContent='다운힐';el('logo').innerHTML=emblem(MAPS[here].id!='alps');
@@ -5024,8 +5106,8 @@ function counter(){                              // back to the choosing screen
 const loading=()=>{el('go').disabled=true;el('go').textContent='불러오는 중';el('go').style.setProperty('--p','0%')}, failed=()=>{if(!el('go').textContent.includes('요'))el('go').textContent='불러오지 못했어요. 맵을 다시 눌러 주세요'};
 // opening the page: the chosen map is built behind the menu
 async function visit(i){
-  if(busy)return;busy=early=true;peek=-1;here=i;STORE.set('downhill-map',MAPS[i].id);counter();loading();document.body.style.backgroundImage=`url(${MAPS[i].thumb})`;shelf();
-  try{world=await WORLD(MAPS[i])||null}catch(e){console.error(e)}busy=early=false;if(!world)failed();shelf();if(world&&!loaded())scenery();
+  if(busy)return;busy=early=true;peek=-1;here=i;if(opened(i))STORE.set('downhill-map',MAPS[i].id);counter();loading();document.body.style.backgroundImage=`url(${MAPS[i].thumb})`;shelf();
+  try{world=await WORLD(MAPS[i])||null}catch(e){console.error(e)}busy=early=false;if(!world)failed();shelf();if(world&&!loaded())scenery();if(world&&!el('room').hidden){world.hold(true);vsPaint()}
   if(world&&!still&&!STORE.get('downhill-swiped'))setTimeout(()=>{if(!RING.drag&&RING.to===null&&!el('menu').hidden){RING.v=5.5;spin(RING.at)}},900);      // a little push shows that the ring turns
   setTimeout(()=>{MAPS.forEach((m,j)=>{if(!opened(j))return;if(!still)EARTH.need(m).forEach(p=>p.catch(()=>{}));if(j!=here)for(const k of [1,2,3])new Image().src=m.view+k+'.webp'})},1500);   // fetch the flight and the other pictures quietly in the background
 }
@@ -5038,7 +5120,118 @@ async function depart(){
   if(!world){failed();document.body.style.backgroundImage=`url(${m.thumb})`;shelf();if(trip)trip.land();return}
   world.hold(false);const w=world,go=()=>{if(world===w)w.start(trip?trip.quick()?1.6:2.8:0)};if(trip)await trip.land(go);else go();
 }
-{const i=MAPS.findIndex(m=>m.id==STORE.get('downhill-map'));visit(i>0&&opened(i)?i:0)}
+/* ---------- racing a friend, live: a room with six letters, two seats, one start for both. only the copy that names a store in <meta name="live"> has it ---------- */
+const LIVEAT=(document.querySelector('meta[name=live]')||{}).content||'';if(LIVEAT)document.documentElement.classList.add('live');
+const VS={net:null,code:'',seat:'',h:null,p:{},round:0,race:null,win:[0,0],up:false,want:'',note:'',bad:false,q:null,job:null,done:null};
+VS.id=(()=>{let v=null;try{v=sessionStorage.getItem('downhill-seat')}catch(e){}if(!/^[0-9a-f]{12}$/.test(v||'')){v=[...crypto.getRandomValues(new Uint8Array(6))].map(b=>b.toString(16).padStart(2,'0')).join('');try{sessionStorage.setItem('downhill-seat',v)}catch(e){}}return v})();
+const HELM=c=>`<svg viewBox="0 0 58 52" aria-hidden="true"><path d="M8 30C8 14 19 5 32 5c13 0 21 9 21 20l-2 6-15 1-3 9H15C10 41 8 36 8 30z" fill="${c}"/><path d="M25 21h27l-1 10H33c-6 0-8-4-8-10z" fill="#08142a"/><path d="M30 24h20l-.6 4H34c-2 0-4-1-4-4z" fill="#8fd8ff"/><path d="M18 7 5 4l9 12zM15 41h18l3 6H20z" fill="#fff"/></svg>`;
+const wa=(n,a,b)=>{const c=n.charCodeAt(n.length-1);return n+(c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28?a:b)},nick=()=>tidy(STORE.get('downhill-nick')||ME.n||''),his=()=>VS.p[VS.seat=='a'?'b':'a']||null,mine_=()=>VS.p[VS.seat]||null,placeOf=()=>MAPS.findIndex(m=>VS.h&&m.id==VS.h.m);
+const vsSay=(t,bad=false)=>{VS.note=t;VS.bad=bad;vsPaint()};
+const vsPath=p=>`rooms/${VS.code}/${p}`;
+function vsPaint(){
+  if(el('room').hidden)return;const box=el('vsb'),tip_=`<p class="tip${VS.bad?' bad':''}" role="status"></p>`,typing=box.contains(document.activeElement)&&document.activeElement.tagName=='INPUT';
+  if(!VS.code){
+    const inv=VS.want,m=inv&&MAPS.find(q=>q.id==VS.wantMap),kind='door'+(inv||'');
+    if(box.dataset.kind!=kind){box.dataset.kind=kind;box.innerHTML=inv?`<p class="lead">${m?`<b>${m.name}</b> `:''}대결 초대가 왔어요!</p><form id="vsj"><label>내 닉네임<input id="vsn" maxlength="8" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="8자까지"></label><p style="margin:7px 0 14px;font-size:13.5px">친구에게 보여요. 본명은 쓰지 마세요.</p><button class="big">들어가기</button></form>${tip_}`
+      :`<p class="lead">링크를 보내고, 친구와 같은 길을 동시에 달려요.</p><form id="vsm"><label>내 닉네임<input id="vsn" maxlength="8" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="8자까지"></label><p style="margin:7px 0 14px;font-size:13.5px">친구에게 보여요. 본명은 쓰지 마세요.</p><button class="big">방 만들기</button></form><hr><p>친구가 방을 만들었다면 코드를 넣으세요.</p><form id="vsj" class="row"><input id="vsc" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="코드 6자리" aria-label="방 코드"><button class="sky">들어가기</button></form>${tip_}`;
+      el('vsn').value=nick();const name=()=>{const n=tidy(el('vsn').value);if(!n){vsSay('닉네임을 써 주세요.',true);el('vsn').focus();return ''}STORE.set('downhill-nick',n);el('vsn').value=n;document.activeElement.blur();return n};
+      if(el('vsm'))el('vsm').onsubmit=e=>{e.preventDefault();if(name())vsMake()};
+      el('vsj').onsubmit=e=>{e.preventDefault();const c=inv||(el('vsc').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!name())return;if(!/^[A-HJ-NP-Z2-9]{6}$/.test(c)){vsSay('코드는 영어와 숫자 6자리예요.',true);el('vsc')?.focus();return}vsJoin(c)}}
+    const t=box.querySelector('.tip');t.className='tip'+(VS.bad?' bad':'');t.textContent=VS.note;box.querySelectorAll('button').forEach(b=>b.disabled=!!VS.job);return}
+  if(typing)return;box.dataset.kind='room';
+  const me=mine_(),he=his(),m=MAPS[placeOf()],n=(VS.h&&VS.h.n||0)+1,ready=!!me&&me.r==n,host=VS.seat=='a',ok=loaded()&&m&&world&&world.id==m.id,state=p=>!p?'':p.r==n?'준비 완료':p.r==n-1&&n>1&&!p.f&&VS.race&&!VS.race.over?'달리는 중':p.l?'준비 전':'맵 받는 중';
+  const card=(p,c,who,col)=>`<div class="rd ${c}${p?p.r==n?' ok':'':' no'}">${HELM(p?col:'#8ea3bb')}<b></b><em>${who}</em></div>`;
+  box.innerHTML=`<div class="code"><span><small>방 코드</small><b>${VS.code}</b></span><button class="sky" id="vss">${he?'링크 보내기':'초대 링크 보내기'}</button></div>
+    <div class="duo">${card(me||{r:0,l:1},'',VS.up?state(me)||'들어가는 중':'연결하는 중','#ff4a36')}<i>${VS.win[0]+VS.win[1]?`<u>${VS.win[0]} : ${VS.win[1]}</u>`:'VS'}</i>${card(he,'he',he?state(he):'기다리는 중','#2f8dff')}</div>
+    <div class="where" style="background-image:url(${m?m.thumb:''})">${host?'<button id="vsl" aria-label="앞 맵"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>':''}<span>${m?m.name:''}<small>${m?m.line:''}</small></span>${host?'<button id="vsr" aria-label="다음 맵"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>':''}</div>
+    <button class="big${ready?' on':''}" id="vsgo">${ready?'준비 취소':'준비'}</button>${tip_}`;
+  const names=box.querySelectorAll('.rd b');names[0].textContent=nick()||'나';names[1].textContent=he?he.n:'친구';
+  const g=el('vsgo');if(!ok){g.disabled=true;g.className='big';g.textContent=busy?el('go').textContent:'맵을 불러오는 중';g.style.setProperty('--p',el('go').style.getPropertyValue('--p')||'0%')}else g.disabled=!VS.up||!me;
+  const t=box.querySelector('.tip');t.textContent=VS.note||(!VS.up?'인터넷에 연결하는 중이에요.':!he?'링크를 받은 친구가 들어오면 여기에 보여요.':ready?he.r==n?'곧 출발해요!':`${wa(he.n,'이','가')} 준비하기를 기다려요.`:'둘 다 준비를 누르면 함께 출발해요.');
+  el('vss').onclick=vsShare;g.onclick=()=>{soundOn();VS.note='';VS.net.update(vsPath('p/'+VS.seat),{r:ready?0:n,f:null}).catch(vsLost)};
+  if(host&&el('vsl')){const turn=d=>{if(he&&he.r==n&&ready)return;let i=placeOf();do i=(i+d+MAPS.length)%MAPS.length;while(!opened(i));if(i!=placeOf())VS.net.update(vsPath('h'),{m:MAPS[i].id,at:VS.net.stamp()}).catch(vsLost)};el('vsl').onclick=()=>turn(-1);el('vsr').onclick=()=>turn(1)}
+}
+const vsLost=()=>vsSay('연결이 안 됐어요. 인터넷을 확인해 주세요.',true);
+async function vsShare(){
+  const m=MAPS[placeOf()],url=location.origin+location.pathname+`?r=${VS.code}&m=${m.id}`,text=`${wa(nick(),'이','가')} ${m.name}에서 대결하재요! 링크를 누르면 바로 들어와요.`;
+  if(navigator.share)try{await navigator.share({title:'다운힐 대결',text,url});return}catch(e){if(e.name=='AbortError')return}
+  try{await navigator.clipboard.writeText(url);vsSay('링크를 복사했어요. 친구에게 붙여 넣어 보내세요.')}catch(e){vsSay('이 주소를 보내세요: '+url)}
+}
+async function vsNet(){                          // the part that talks to the store is fetched only when somebody wants to race
+  if(!window.DuelNet)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='live.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('live'))};document.head.append(s)});
+  return DuelNet(LIVEAT);
+}
+const newCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('');
+const soon=(p,ms=9000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('slow')),ms))]);
+async function vsMake(){
+  if(VS.job)return;VS.job=1;vsSay('방을 만드는 중');const code=newCode();
+  try{const net=await vsNet();VS.net=net;await soon(net.set(`rooms/${code}/h`,{m:MAPS[here].id,at:net.stamp(),n:0}));VS.job=null;vsEnter(code,'a')}catch(e){vsDrop();vsSay('방을 만들지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.',true)}
+}
+async function vsJoin(code){
+  if(VS.job)return;VS.job=1;vsSay('방을 찾는 중');
+  try{const net=await vsNet();VS.net=net;const h=await soon(new Promise((ok,no)=>{const e=net.watch(`rooms/${code}/h`,v=>{ok(v);setTimeout(()=>e())},no)}));if(!h||!MAPS.some(m=>m.id==h.m)){vsDrop();VS.want='';vsSay('없는 방이에요. 코드를 다시 확인해 주세요.',true);return}
+    const p=await soon(new Promise((ok,no)=>{const e=net.watch(`rooms/${code}/p`,v=>{ok(v||{});setTimeout(()=>e())},no)}));const seat=p.a&&p.a.id==VS.id?'a':!p.b||p.b.id==VS.id?'b':'';if(!seat){vsDrop();vsSay('이미 두 명이 들어가 있는 방이에요.',true);return}
+    VS.job=null;vsEnter(code,seat)}catch(e){vsDrop();vsSay('방에 들어가지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.',true)}
+}
+function vsDrop(){VS.job=null;if(VS.net){VS.net.close();VS.net=null}}
+function vsEnter(code,seat){
+  Object.assign(VS,{code,seat,h:null,p:{},round:0,race:null,win:[0,0],note:'',bad:false,want:'',sentGo:0,ly:null});const net=VS.net,me='p/'+seat,alive=()=>VS.net===net;
+  const sit=()=>{const k=mine_()||{},r=VS.race;net.gone(vsPath(me));net.gone(vsPath('m/'+seat));net.set(vsPath(me),{id:VS.id,n:nick()||'라이더',l:vsHas()?1:0,r:r?r.no:k.r||0,...(r&&r.mine?{f:r.mine}:{})}).catch(()=>{if(alive())vsSay('자리를 잡지 못했어요. 나갔다가 다시 들어와 주세요.',true)})};
+  net.link(on=>{if(!alive())return;VS.up=on;if(on)sit();vsPaint()});
+  net.watch(vsPath('h'),h=>{if(!alive()||!h)return;const old=VS.h;VS.h=h;if(!old)VS.round=h.n||0;
+    if(!old||old.m!=h.m)vsBring();if(h.n>VS.round&&h.go){VS.round=h.n;const k=mine_();if(k&&k.r==h.n&&h.go-net.now()>400)vsStart()}vsPaint()},vsLost);
+  net.watch(vsPath('p'),p=>{if(!alive())return;const was=his();VS.p=p||{};for(const k in VS.p)VS.p[k].n=tidy(VS.p[k].n||'')||'친구';const he=his(),r=VS.race,n=(VS.h&&VS.h.n||0)+1;
+    if(he&&!was){if(!el('room').hidden)vsDing();if(r&&he.id==r.id){r.lost=0;if(!r.final)r.gone=false}}
+    if(was&&!he&&r&&!r.his)r.lost=performance.now();
+    if(r&&he&&he.r==r.no&&he.f&&!r.his){r.his=he.f;if(!r.mine&&world&&world.shout)world.shout(he.n+' 도착!');vsCheck()}
+    if(seat=='a'&&he&&VS.h&&p.a&&p.a.r==n&&he.r==n&&p.a.l&&he.l&&VS.sentGo!=n){VS.sentGo=n;net.update(vsPath('h'),{go:Math.round(net.now()+4200),n,at:net.stamp()}).catch(()=>{VS.sentGo=0;vsLost()})}
+    vsPaint()},vsLost);
+  net.watch(vsPath('m/'+(seat=='a'?'b':'a')),v=>{const r=VS.race;if(!alive()||!r||!v)return;const q=v.split('|').map(Number);if(q.length<9||q.some(x=>!isFinite(x))||q[8]!=r.no)return;const [t,s,d,h,roll,pitch,air,sp]=q;if(r.a&&t<=r.a.t)return;r.b=r.a;r.a={t,s,d,h,roll,pitch,air,v:sp,at:performance.now()}});
+  el('room').hidden=false;vsPaint();try{navigator.wakeLock?.request('screen').then(w=>{VS.awake?.release();VS.awake=w}).catch(()=>{})}catch(e){}clearInterval(VS.tick);VS.tick=setInterval(()=>{if(busy)vsPaint();const r=VS.race;if(!r||r.final)return;if(r.lost&&!r.gone&&performance.now()-r.lost>6000){r.gone=true;if(!r.mine&&world&&world.shout)world.shout(wa(r.name,'이','가')+' 나갔어요')}if(r.over)vsCheck()},300);
+}
+const vsHas=()=>{const m=MAPS[placeOf()];return !!m&&!!world&&!busy&&world.id==m.id};
+function vsDing(){const A=SND.AC;if(!A||A.state!='running')return;[659.3,987.8].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,A.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.10,A.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+i*.12+.4);o.connect(g).connect(A.destination);o.start(A.currentTime+i*.12);o.stop(A.currentTime+i*.12+.45)})}
+// the room's map is built behind the sheet; a closed map is open in the room
+async function vsBring(){
+  const net=VS.net,tell=v=>{const k=mine_();if(VS.net===net&&k&&k.id)net.update(vsPath('p/'+VS.seat),v).catch(()=>{})};if(!vsHas())tell({l:0,r:0});else tell({l:1,r:0});
+  while(VS.net===net&&!vsHas()){const i=placeOf();if(i<0)return;if(busy){await nap(200);continue}if(!world||world.id!=MAPS[i].id){await bring(i);if(!world){vsSay('맵을 불러오지 못했어요. 나갔다가 다시 들어와 주세요.',true);return}}}
+  if(VS.net===net){if(world)world.hold(!el('room').hidden);tell({l:1});vsPaint()}
+}
+async function bring(i){
+  busy=true;peek=-1;here=i;el('views').textContent='';try{if(world){world.close();world=null}counter();loading();shelf();world=await WORLD(MAPS[i])||null}catch(e){console.error(e)}busy=false;if(!world)failed();shelf();
+}
+function vsStart(){
+  const net=VS.net,h=VS.h,he=his(),zero=performance.now()+(h.go-net.now()),no=h.n;if(!he||!vsHas())return;
+  const r=VS.race={no,id:he.id,name:he.n,pal:wa(he.n,'과','와'),a:null,b:null,gone:false,lost:0,side:VS.seat=='a'?-1:1,mine:0,his:0,over:0,final:false,left:()=>(zero-performance.now())/1000,
+    send:s=>{if(VS.up)net.set(vsPath('m/'+VS.seat),s+'|'+no).catch(()=>{})},
+    done(t){const real=(performance.now()-zero)/1000;r.mine=Math.round((Math.abs(real-t)<.4?t:real)*1000)/1000;r.over=performance.now();net.update(vsPath('p/'+VS.seat),{f:r.mine}).catch(()=>{});vsCheck()},
+    again(){el('menu').className='home';vsShow();if(vsHas())net.update(vsPath('p/'+VS.seat),{r:(VS.h.n||0)+1,f:null}).catch(vsLost)},
+    room(mode){if(mode=='pause')vsLeave();else vsShow()}};
+  document.documentElement.classList.add('racing');el('room').hidden=true;el('views').textContent='';world.hold(false);world.duel(r);
+}
+// who was faster? the friend's time decides; once my clock is well past his chance to be earlier, I have won
+function vsCheck(){
+  const r=VS.race;if(!r||r.final)return;const out=r.gone&&!r.his;if(r.mine&&(r.his||out)){r.final=true;if(r.his)VS.win[r.mine<=r.his?0:1]++}
+  vsVerdict();
+}
+function vsVerdict(){
+  const r=VS.race,box=document.querySelector('#result .vsr');if(!r||!box)return;const sure=r.mine&&!r.his&&!r.gone&&r.left()*-1>r.mine+1.6,win=r.his?r.mine<=r.his:sure,t=r.his?clockText(r.his):r.gone?'나감':'달리는 중';
+  box.className='vsr '+(r.his||sure?win?'win':'lose':r.gone?'off':'wait');const d=Math.abs(r.mine-r.his);
+  box.innerHTML=`<h3>${r.his||sure?win?'이겼어요!':'졌어요':r.gone?'친구가 나갔어요':'결과를 기다리는 중'}</h3><p class="${win?'first':''}"><span></span><u>${clockText(r.mine)}</u></p><p class="${r.his&&!win?'first':''}"><span></span><u>${t}</u></p><small>${r.his?`<b>${d<.1?d.toFixed(2):d.toFixed(1)}</b>초 차이 · 지금까지 <b>${VS.win[0]} : ${VS.win[1]}</b>`:sure?'친구가 아직 달리고 있어요':'&nbsp;'}</small>`;
+  const n=box.querySelectorAll('p span');n[0].textContent=nick()||'나';n[1].textContent=r.name;
+}
+function vsShow(){                               // back into the room, between two races
+  if(world&&world.home)world.home();document.documentElement.classList.remove('racing');el('room').hidden=false;if(world)world.hold(true);vsPaint();
+}
+function vsLeave(){
+  const net=VS.net;clearInterval(VS.tick);VS.awake?.release().catch(()=>{});VS.awake=null;if(net){net.stay(vsPath('p/'+VS.seat));net.set(vsPath('m/'+VS.seat),null).catch(()=>{});Promise.race([net.set(vsPath('p/'+VS.seat),null).catch(()=>{}),nap(700)]).then(()=>net.close())}
+  Object.assign(VS,{net:null,code:'',seat:'',h:null,p:{},race:null,up:false,want:'',note:'',bad:false,job:null});document.documentElement.classList.remove('racing');el('room').hidden=true;el('vsb').dataset.kind='';if(location.search)history.replaceState(null,'',location.pathname);
+  if(world){world.hold(false);if(world.home)world.home()}const back=()=>{if(VS.code)return;if(busy){setTimeout(back,300);return}if(!opened(here)){let i=here;while(i>0&&!opened(i))i--;visit(i)}else{shelf();scenery()}};back()
+}
+el('vs').onclick=()=>{if(busy&&!early)return;soundOn();el('room').hidden=false;el('vsb').dataset.kind='';VS.note='';if(world)world.hold(true);vsPaint()};
+el('vsx').onclick=vsLeave;
+addEventListener('pageshow',()=>{if(VS.net)VS.net.wake()});
+{const i=MAPS.findIndex(m=>m.id==STORE.get('downhill-map')),q=new URLSearchParams(location.search),k=(q.get('r')||'').toUpperCase(),j=MAPS.findIndex(m=>m.id==q.get('m')),asked=LIVEAT&&/^[A-HJ-NP-Z2-9]{6}$/.test(k);if(asked){VS.want=k;VS.wantMap=q.get('m');el('room').hidden=false;vsPaint()}visit(asked&&j>=0?j:i>0&&opened(i)?i:0)}
 setTimeout(sendRides,5000);
 </script>
 </body>
