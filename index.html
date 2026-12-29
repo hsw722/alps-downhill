@@ -393,7 +393,8 @@ function soundOn(){                              // one sound output for every m
     N.soft=AC.createBiquadFilter();N.soft.type='lowpass';N.soft.Q.value=.3;N.soft.frequency.value=16000;N.soft.connect(AC.destination)}
     if(N.AC.state!='running')N.AC.resume();return true}catch(e){N.AC=null;return false}
 }
-const WORLD=async (MAP,trip)=>{
+const PACE_={lv:0,even:0,lag:0,warm:0,slow:0,n:0,poor:0};      // how much picture this phone can carry: found out once, kept for every map
+const WORLD=async (MAP,trip)=>{PACE_.warm=PACE_.slow=PACE_.n=0;
 const CAN=MAP.id!='alps',VOL=MAP.id=='volcano',CITY=MAP.id=='valparaiso',KYO=MAP.id=='kyoto',HK=MAP.id=='hongkong',KIL=MAP.id=='kilimanjaro',CAP=MAP.id=='cappadocia',AND=MAP.id=='andes',URB=CITY||KYO||HK||KIL||CAP||AND,TRI=KYO||KIL||CAP||AND,DARK=VOL||HK,undo=[],on=(el,ev,f,o)=>{el.addEventListener(ev,f,o);undo.push(()=>el.removeEventListener(ev,f,o))};
 const $=i=>document.getElementById(i), T=window.THREE;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -4751,7 +4752,7 @@ const eyes=()=>{$('eye').setAttribute('aria-pressed',EYE);$('eye').setAttribute(
 const labels=()=>{for(const [id,off] of [['mus',noMusic],['snd',noFx]]){$(id).className=off?'off':'';$(id).setAttribute('aria-pressed',!off)}}, keepSound=()=>{labels();STORE.set('alps-sound',JSON.stringify({noMusic,noFx}))};labels();
 $('mus').onclick=()=>{noMusic=!noMusic;keepSound()};$('snd').onclick=()=>{noFx=!noFx;keepSound();audio();const k=staged;staged=false;bell();staged=k};
 if(SND.AC)audio();else on(document,'click',audio,{once:true});                    // browsers only allow sound after the first tap
-let quality='자동';const setGfx=q=>{quality=q;level={자동:0,높음:0,가벼움:2}[q];$('gfx').lastElementChild.textContent='화질 '+q;size()};
+let quality='자동';const setGfx=q=>{quality=q;level={자동:PACE_.lv,높음:0,가벼움:2}[q];$('gfx').lastElementChild.textContent='화질 '+q;size()};
 $('gfx').onclick=()=>{const l=['자동','높음','가벼움'],q=l[(l.indexOf(quality)+1)%3];setGfx(q);STORE.set('alps-gfx',q)};
 on(document,'visibilitychange',()=>{if(document.hidden){pause();if(AC)AC.suspend()}else if(AC)AC.resume()});
 for(const k in key){const b=$(k),set=v=>e=>{e.preventDefault();if(v)try{b.setPointerCapture(e.pointerId)}catch(_){}key[k]=v;b.classList.toggle('on',!!v)};on(b,'pointerdown',set(1));for(const n of ['pointerup','pointercancel','lostpointercapture'])on(b,n,set(0))}
@@ -4803,6 +4804,7 @@ const toneMat=film({tZ:{value:null},ip:{value:cam.projectionMatrixInverse},cw:{v
   c=aces(c*ex*fade/.6);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.14);vec2 q=u-.5;c*=1.-dot(q,q)*.42;c=clamp(c,0.,1.);
   c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));${GRADE}gl_FragColor=vec4(c+(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.2)))*43758.5)-.5)/255.,1.);}`);
 const LEVELS=[{px:1.75,fog:1,aa:4,mir:.6},{px:1.35,fog:1,aa:4,mir:.5},{px:1.1,fog:0,aa:2,mir:.4},{px:.85,fog:0,aa:0,mir:.3}];
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)LEVELS[2].aa=4;      // there another count of samples means that every program is prepared again
 let level=0,main,fogRT,glow=[],lastDt=.016,camCut=true;
 undo.push(()=>[main,fogRT,mirRT,...glow.flat()].forEach(t=>t&&t.dispose()));
 function targets(){
@@ -4889,19 +4891,47 @@ function hud(dt){
   if((hudT-=dt)>0||$('hud').hidden)return;hudT=.05;$('time').innerHTML=big(S.t);$('speed').firstChild.textContent=Math.round(S.v*3.6);$('bar').firstChild.style.transform=`scaleX(${clamp(S.s/LEN,0,1)})`;$('boost').firstChild.style.transform=`scaleY(${S.boost/100})`;$('boost').classList.toggle('ready',S.boost>=45&&!S.using);
   const n=Math.round(clamp(S.v/28,0,1)*22);if(n!=lit){lit=n;[...$('rev').children].forEach((e,i)=>e.className=i<n?'on':'')}
 }
+/* ---------- everything heavy is done before the start: each thing on the course is drawn once, tiny and unseen, so that its shape and pictures lie ready in the graphics chip and nothing has to be prepared in the middle of a ride (phones, above all Safari, stand still for that) ---------- */
+async function heat(objs,mirrored){
+  const L=5,dry=new Set([ice,dots,under,flakes,smoke,ghostTag]),seen=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true};let t0=performance.now(),n=6;
+  objs=objs.filter(o=>(o.isMesh||o.isPoints||o.isLine||o.isSprite)&&o.material);
+  for(let i=0;i<objs.length;){
+    const t1=performance.now(),part=objs.slice(i,i+n),keep=[],put=(o,k,v)=>{keep.push([o,k,o[k]]);o[k]=v},lamps=[],cm=cam.layers.mask,au=R.shadowMap.autoUpdate,views=[main,mirRT].map(t=>[t,t.viewport.clone()]);
+    scene.traverse(o=>{if(o.isLight&&seen(o))lamps.push(o)});for(const o of lamps)put(o.layers,'mask',o.layers.mask|1<<L);
+    for(const o of part){for(let p=o;p&&p!==scene;p=p.parent)if(!p.visible)put(p,'visible',true);if(o.frustumCulled)put(o,'frustumCulled',false);if(o.isInstancedMesh&&!o.count)put(o,'count',1);const g=o.geometry;if(g&&g.isInstancedBufferGeometry&&g.instanceCount===0)put(g,'instanceCount',1);put(o.layers,'mask',1<<L)}
+    const shoot=(t,sh)=>{t.viewport.set(0,0,24,24);R.shadowMap.autoUpdate=sh;R.setRenderTarget(t);R.render(scene,cam)};cam.layers.mask=1<<L;
+    try{shoot(main,true);if(mirrored){for(const o of part)if(dry.has(o))o.layers.mask=0;shoot(mirRT,false)}}catch(e){console.warn('warm',e)}
+    for(const [o,k,v] of keep.reverse())o[k]=v;cam.layers.mask=cm;for(const [t,v] of views)t.viewport.copy(v);R.shadowMap.autoUpdate=au;R.setRenderTarget(null);
+    i+=n;const d=performance.now()-t1;n=max(3,min(60,Math.round(n*clamp(14/max(1,d),.4,2))));
+    if(performance.now()-t0>30){await new Promise(r=>setTimeout(r));if(gone)return;t0=performance.now()}
+  }
+}
+let palsUp=0,gone=false;undo.push(()=>{gone=true});
+const everything=()=>{const a=[];scene.traverse(o=>a.push(o));return a};
+async function pals(){                           // the three friends of a race are made in the room, not on the start line
+  if(palsUp)return;palsUp=1;const q=[];for(const c of [0,1,2]){rivals[c]??=twin(c);rivals[c].name(' ');rivals[c].G.traverse(o=>q.push(o));q.push(rivals[c].tag);await new Promise(r=>setTimeout(r))}
+  await heat(q,true);for(const c of [0,1,2]){rivals[c].size(2);rivals[c].size(0)}await heat(q);alone();palsUp=2;
+}
+// phones that fall behind get a simpler picture. the first two steps are small; the last one takes the shadows away, and with them everything has to be made anew: not in the middle of a ride
+function ease_(raw,t){
+  const G=PACE_;if(raw>=.2||quality!='자동'||++G.warm<=75)return;G.slow+=raw;if(++G.n<45)return;const a=G.slow/45;G.slow=G.n=0;if(t<1500)return;
+  if(mode!='run'&&G.poor>2&&level==2){G.poor=0;G.lv=level=3;size();heat(everything(),true);return}
+  if(a<=.0235||level>2||G.even>1)return;if(level==2){if(mode=='run')G.poor++;return}
+  G.even=G.lag&&a>G.lag*.93?G.even+1:0;G.lag=a;if(G.even<2){G.lv=++level;size()}      // a phone that is held at 30 pictures a second gains nothing from a simpler picture
+}
 function size(){targets();cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(mode=='pause')draw(1e-4)}
-on(window,'resize',size);reset();{const q=STORE.get('alps-gfx');setGfx(['높음','가벼움'].includes(q)?q:'자동')}panel('home','START');nextShot();step(0);if(AND){R.setRenderTarget(main);try{R.compile(scene,cam)}catch(e){}R.setRenderTarget(null)}      // everything that waits behind the cloud and the sandstorm is made ready now
-let last=0,acc=0,slow=0,frames=0,warm=0,held=false;
+let sizeT=0,sized='';on(window,'resize',()=>{clearTimeout(sizeT);sizeT=setTimeout(()=>{const k=innerWidth+'x'+innerHeight;if(!live||k==sized)return;sized=k;size()},160)});reset();{const q=STORE.get('alps-gfx');setGfx(['높음','가벼움'].includes(q)?q:'자동')}sized=innerWidth+'x'+innerHeight;panel('home','START');nextShot();step(0);if(!trip){$('go').textContent='출발 준비 중';$('go').disabled=true}await heat(everything(),true);panel('home','START');
+let last=0,acc=0,held=false;
 function loop(t){
   if(!live)return;requestAnimationFrame(loop);const raw=(t-last)/1000||0;last=t;if(held)return;const dt=min(raw,race?.25:.05);if(race)report();
   if(mode!='pause'){let k=tempo;if(mode=='menu'){shotT+=dt;const q=SHOTS[shot].slow;k=calm?.5:q.call?q(S.s):q}acc+=dt*k;while(acc>=1/120){step(1/120);acc-=1/120}draw(dt*k);hud(dt)}
   mix_();
   // lower the picture quality on phones that fall behind
-  if(raw<.2&&quality=='자동'&&++warm>75){slow+=raw;if(++frames==45){if(t>1500&&slow/45>.0235&&level<3){level++;size()}slow=frames=0}}
+  ease_(raw,t);
 }
 window.game={petals,rv:i=>race&&race.riders[i||0].V||{},get race(){return race},rivals,forAnd:()=>AND?{llamas,whirls,condors,hoops,WD,WORLD}:0,forCap:()=>CAP?{doors,horses,mares,jars,DAWN}:0,forKil:()=>KIL?{beasts,runners,slips,swings}:0,forHK:()=>HK?{trams,cabs,carts,HKT}:0,forKyoto:()=>KYO?{apes,tubs}:0,render,arms,toneMat,get eye(){return [EYE,eyeK,arms.visible]},set eye(v){EYE=!!v;eyeK=v?1:0;eyes()},eyePos(y,z){EY=y;EZ=z},solids,get dress(){return CITY?dress:[]},near:(x,s)=>CITY&&dressTown(s,1),get ghost(){return [!!phantom,!!ghostBody,ghostG.visible,ghostU.k.value,ghostG.position.toArray(),ghostTag.visible,ghostTag.position.toArray(),ghostTag.position.clone().project(cam).toArray(),new T.Vector3(S.x,S.y+1.9,-S.s).project(cam).toArray(),ghostTag.scale.x]},tapeAt:t=>tapeAt(t),get tape(){return tape},get phantom(){return phantom},summon,keepRide,note,camera(h,b,l){HI=h;BK=b;LK=l},MAP,COURSE,movers,ground,floorAt,snowAt,crash,home,SHOTS,TYPES,BUILD,homeOf,housePaint,flues,film(i,t){shot=i-1;nextShot();const q=SHOTS[i];for(let x=0;x<t;x+=1/60){const k=q.slow.call?q.slow(S.s):q.slow;for(let y=0;y<k*2;y+=1)step(1/120*min(1,k*2-y));shotT+=1/60;if(floor(x*60)%24==0||x>t-.05)draw(k/60)}},set intro(v){intro=v},set endT(v){endT=v},mix:()=>mix_(),get sound(){return {AC,mus,noFx,noMusic,mixed}},hook:null,trees,cam,scene,get S(){return S},set level(l){level=l;size()},R,key,step,draw,hud,trail,slope,near,play,stop(){live=false},LEN};
-requestAnimationFrame(loop);
-return {id:MAP.id,ghost:summon,hold(v){held=v;if(!v)last=performance.now()},home,shout(t){say(t,1500,'line gold')},
+draw(1e-4);requestAnimationFrame(loop);
+return {id:MAP.id,ghost:summon,pals,get set(){return palsUp==2},hold(v){held=v;if(!v)last=performance.now()},home,shout(t){say(t,1500,'line gold')},
   duel:lineup,
   start(sky){play(true,sky)},close(){live=false;undo.forEach(f=>{try{f()}catch(e){}})}};
 };
@@ -5187,7 +5217,7 @@ function vsPaint(){
       el('vsj').onsubmit=e=>{e.preventDefault();const c=inv||(el('vsc').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!name())return;if(!/^[A-HJ-NP-Z2-9]{6}$/.test(c)){vsSay('코드는 영어와 숫자 6자리예요.',true);el('vsc')?.focus();return}vsJoin(c)}}
     const t=box.querySelector('.tip');t.className='tip'+(VS.bad?' bad':'');t.textContent=VS.note;box.querySelectorAll('button').forEach(b=>b.disabled=!!VS.job);return}
   if(typing)return;box.dataset.kind='room';
-  const me=mine_(),m=MAPS[placeOf()],n=vsN(),ready=!!me&&me.r==n,host=vsHost()==VS.seat,ok=loaded()&&m&&world&&world.id==m.id,pals=mates(),on=[VS.seat,...pals].filter(k=>VS.p[k]&&VS.p[k].r==n&&VS.p[k].l),part=host&&ready&&on.length>1&&on.length<=pals.length;
+  const me=mine_(),m=MAPS[placeOf()],n=vsN(),ready=!!me&&me.r==n,host=vsHost()==VS.seat,ok=loaded()&&vsHas()&&VS.tuned,pals=mates(),on=[VS.seat,...pals].filter(k=>VS.p[k]&&VS.p[k].r==n&&VS.p[k].l),part=host&&ready&&on.length>1&&on.length<=pals.length;
   const list=[[VS.seat,me||{r:0,l:1,g:0},0],...pals.map(k=>[k,VS.p[k],1+rest().indexOf(k)])],card=([k,p,c])=>`<div class="rd c${c}${p.r==n&&p.l?' ok':''}">${HELM(DYE[c])}<span><b></b><em>${k==VS.seat&&!VS.up?'연결하는 중':vsState(p)}</em></span>${vsWins(c?p.id:VS.id)?`<u>${vsWins(c?p.id:VS.id)}승</u>`:''}</div>`,free=i=>`<div class="rd no">${HELM('#8ea3bb')}<span><b>${i||pals.length?'빈 자리':'친구'}</b><em>${i||pals.length?'':'기다리는 중'}</em></span></div>`;
   box.innerHTML=`<div class="code"><span><small>방 코드</small><b>${VS.code}</b></span>${pals.length<3?`<button class="sky" id="vss">${pals.length?'링크 보내기':'초대 링크 보내기'}</button>`:'<em>모두 모였어요</em>'}</div>
     <div class="grid">${list.map(card).join('')}${[0,1,2].slice(pals.length).map((_,i)=>free(i)).join('')}</div>
@@ -5226,11 +5256,11 @@ async function vsJoin(code){
 }
 function vsDrop(){VS.job=null;if(VS.net){VS.net.close();VS.net=null}}
 function vsEnter(code,seat){
-  Object.assign(VS,{code,seat,h:null,p:{},my:{l:0,r:0},round:0,race:null,win:{},note:'',bad:false,want:'',sentGo:0,ly:null});const net=VS.net,me='p/'+seat,alive=()=>VS.net===net;
-  const sit=()=>{net.gone(vsPath(me));net.gone(vsPath('m/'+seat));VS.my.l=vsHas()?1:0;net.set(vsPath(me),{id:VS.id,n:nick()||'라이더',...VS.my,...(vsWins(VS.id)?{w:vsWins(VS.id)}:{})}).catch(()=>{if(alive())vsSay('자리를 잡지 못했어요. 나갔다가 다시 들어와 주세요.',true)})};
+  Object.assign(VS,{code,seat,h:null,p:{},my:{l:0,r:0},off:null,tuned:false,ping:null,round:0,race:null,win:{},note:'',bad:false,want:'',sentGo:0,ly:null});const net=VS.net,me='p/'+seat,alive=()=>VS.net===net;
+  const sit=()=>{net.gone(vsPath(me));net.gone(vsPath('m/'+seat));VS.my.l=vsHas()&&VS.tuned?1:0;net.set(vsPath(me),{id:VS.id,n:nick()||'라이더',...VS.my,...(vsWins(VS.id)?{w:vsWins(VS.id)}:{})}).catch(()=>{if(alive())vsSay('자리를 잡지 못했어요. 나갔다가 다시 들어와 주세요.',true)})};
   net.link(on=>{if(!alive())return;VS.up=on;if(on)sit();vsPaint()});
-  net.watch(vsPath('h'),h=>{if(!alive()||!h)return;const old=VS.h;VS.h=h;if(!old)VS.round=h.n||0;
-    if(!old||old.m!=h.m)vsBring();if(h.n>VS.round&&h.go){VS.round=h.n;if(VS.my.r==h.n&&h.go-net.now()>400)vsStart()}vsPaint()},vsLost);
+  net.watch(vsPath('h'),h=>{if(!alive()||!h)return;const old=VS.h;VS.h=h;if(VS.ping)VS.ping(h.at);if(!old)VS.round=h.n||0;
+    if(!old||old.m!=h.m)vsBring();if(h.n>VS.round&&h.go){VS.round=h.n;if(VS.my.r==h.n&&h.go-vsNow()>400)vsStart()}vsPaint()},vsLost);
   net.watch(vsPath('p'),p=>{if(!alive())return;const old=VS.p,r=VS.race;VS.p={};
     for(const k of SEATS){const q=p&&p[k];if(!q||!q.id)continue;q.n=tidy(q.n||'')||'친구';VS.p[k]=q;if(q.w>vsWins(q.id))VS.win[q.id]=q.w;if(k!=seat&&(!old[k]||old[k].id!=q.id)&&!el('room').hidden)vsDing()}
     if(r)for(const t of r.riders){if(t.his)continue;const q=VS.p[t.seat],same=q&&q.id==t.id,f=same&&(q.g===undefined?q.r==r.no:q.g==r.no)&&q.f;
@@ -5243,21 +5273,26 @@ function vsEnter(code,seat){
 // the first one in the room gives the start: when all are ready, or when he says that those who are ready are enough
 function vsGo(some){
   const n=vsN(),k=VS.seat;if(!VS.h||!VS.up||vsHost()!=k||VS.sentGo==n)return;const all=[...SEATS].filter(s=>VS.p[s]),on=all.filter(s=>VS.p[s].r==n&&VS.p[s].l);if(!on.includes(k)||on.length<2||!some&&on.length<all.length)return;
-  const net=VS.net;VS.sentGo=n;net.update(vsPath('h'),{go:Math.round(net.now()+4200),n,at:net.stamp()}).catch(()=>{vsLost();setTimeout(()=>{if(VS.net===net&&VS.sentGo==n)VS.sentGo=0},2000)});
+  const net=VS.net;VS.sentGo=n;net.update(vsPath('h'),{go:Math.round(vsNow()+4200),n,at:net.stamp()}).catch(()=>{vsLost();setTimeout(()=>{if(VS.net===net&&VS.sentGo==n)VS.sentGo=0},2000)});
 }
-const vsHas=()=>{const m=MAPS[placeOf()];return !!m&&!!world&&!busy&&world.id==m.id};
+const vsHas=()=>{const m=MAPS[placeOf()];return !!m&&!!world&&!busy&&world.id==m.id&&world.set};
 function vsDing(){const A=SND.AC;if(!A||A.state!='running')return;[659.3,987.8].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,A.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.10,A.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+i*.12+.4);o.connect(g).connect(A.destination);o.start(A.currentTime+i*.12);o.stop(A.currentTime+i*.12+.45)})}
 // the room's map is built behind the sheet; a closed map is open in the room
+const vsNow=()=>VS.off===null?VS.net.now():Date.now()+VS.off;
+async function vsSync(){
+  const net=VS.net,C=[];for(let i=0;i<5&&VS.net===net&&VS.up;i++){const t0=Date.now();let guess=null;const got=new Promise(ok=>{VS.ping=at=>{if(guess===null)guess=at;else if(at!==guess)ok([at,Date.now()])};setTimeout(ok,1500,null)});net.update(vsPath('h'),{at:net.stamp()}).catch(()=>{});const q=await got;VS.ping=null;if(q)C.push(q[0]-(t0+q[1])/2);await nap(50)}
+  if(VS.net===net){if(C.length>1){C.sort((a,b)=>a-b);VS.off=C[C.length>>1]}VS.tuned=true}
+}
 async function vsBring(){
-  const net=VS.net;vsPut({l:vsHas()?1:0,r:VS.race&&!VS.race.over?VS.my.r:0});
-  while(VS.net===net&&!vsHas()){const i=placeOf();if(i<0)return;if(busy||el('room').hidden){await nap(250);continue}if(!world||world.id!=MAPS[i].id){await bring(i);if(!world){vsSay('맵을 불러오지 못했어요. 나갔다가 다시 들어와 주세요.',true);return}}}      // never while I am still riding
-  if(VS.net===net){if(world)world.hold(!el('room').hidden);if(!VS.my.l)vsPut({l:1});vsPaint()}
+  const net=VS.net;vsPut({l:vsHas()&&VS.tuned?1:0,r:VS.race&&!VS.race.over?VS.my.r:0});
+  while(VS.net===net&&!vsHas()){const i=placeOf();if(i<0)return;if(busy||el('room').hidden){await nap(250);continue}if(world&&world.id==MAPS[i].id){try{await world.pals()}catch(e){console.error(e)}if(!world.set)await nap(200);continue}if(!world||world.id!=MAPS[i].id){await bring(i);if(!world){vsSay('맵을 불러오지 못했어요. 나갔다가 다시 들어와 주세요.',true);return}}}      // never while I am still riding
+  if(VS.net===net&&!VS.tuned)await vsSync();if(VS.net===net){if(world)world.hold(!el('room').hidden);if(!VS.my.l&&vsHas())vsPut({l:1});vsPaint()}
 }
 async function bring(i){
   busy=true;peek=-1;here=i;el('views').textContent='';try{if(world){world.close();world=null}counter();loading();shelf();world=await WORLD(MAPS[i])||null}catch(e){console.error(e)}busy=false;if(!world)failed();shelf();
 }
 function vsStart(){
-  const net=VS.net,h=VS.h,zero=performance.now()+(h.go-net.now()),no=h.n,by=rest().filter(k=>VS.p[k]&&VS.p[k].r==no);if(!by.length||!vsHas())return;const row=[...by,VS.seat].sort(),gap=[0,0,2.3,1.55,1.4][row.length];
+  const net=VS.net,h=VS.h,zero=performance.now()+(h.go-vsNow()),no=h.n,by=rest().filter(k=>VS.p[k]&&VS.p[k].r==no);if(!by.length||!vsHas())return;const row=[...by,VS.seat].sort(),gap=[0,0,2.3,1.55,1.4][row.length];
   const r=VS.race={no,off:(row.indexOf(VS.seat)-(row.length-1)/2)*gap,mine:0,over:0,final:false,had:{...VS.win},left:()=>(zero-performance.now())/1000,
     riders:by.map(k=>{const q=VS.p[k];return {seat:k,id:q.id,hue:rest().indexOf(k),name:q.n,pal:wa(q.n,'과','와'),wa:wa(q.n,'이','가'),a:null,b:null,gone:false,lost:0,his:0}}),
     send:s=>{if(VS.up)net.set(vsPath('m/'+VS.seat),s+'|'+no).catch(()=>{})},
