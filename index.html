@@ -5,6 +5,7 @@
 <title>다운힐</title>
 <meta name="ranks" content="downhill-rank">
 <meta name="live" content="https://downhill-rank-default-rtdb.asia-southeast1.firebasedatabase.app">
+<meta name="keep" content="2026.12.30 14:08">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="i/icon-192.png">
 <link rel="apple-touch-icon" href="i/icon-180.png">
@@ -15,8 +16,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="폰에서 바로 하는 3D 산악자전거 다운힐 타임어택 게임. 맵은 아홉 가지, 눈 덮인 알프스, 노을 진 그랜드 캐니언, 은하수가 뜬 하와이 화산, 알록달록한 칠레 항구 도시 발파라이소, 벚꽃과 붉은 도리이의 교토, 비에 젖은 네온 거리 홍콩, 빙하에서 사바나까지 내려가는 킬리만자로, 열기구가 뜨는 새벽의 카파도키아, 마추픽추에서 나스카 하늘을 지나 우유니까지 가는 안데스다. 동메달을 따면 다음 맵이 열리고, 맵마다 최고 기록과 메달이 따로 남는다. 좌우 버튼으로 조향하고 브레이크와 부스트를 쓰며 바위, 젖소, 노새, 낙석, 화산탄을 피하고 끊긴 길과 용암 강을 뛰어넘는다. 한 번 완주하면 내 최고 주행이 고스트로 나와 함께 달린다. 빠른 록 음악이 흐른다. mountain bike downhill racing game, three.js, Swiss Alps, Grand Canyon, Hawaii volcano, Valparaiso urban downhill.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Black+Han+Sans&family=Gothic+A1:wght@600;800&display=swap">
 <style>
+@font-face{font-family:'Black Han Sans';font-style:normal;font-weight:400;font-display:swap;src:url(f/bhs.woff2) format('woff2');unicode-range:U+20-5F,U+61-7E,U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC11,U+AC14-AC15,U+AC19,U+AC1C,U+AC70,U+AC74,U+AC77,U+AC80,U+AC8C,U+ACA8,U+ACB0,U+ACBC-ACBD,U+ACC4,U+ACE0-ACE1,U+ACE7-ACE8,U+ACF5,U+ACFC,U+AD11,U+AD50,U+AD6C-AD6D,U+AD74,U+ADF8,U+AE00,U+AE08-AE09,U+AE30,U+AE34,U+AE38,U+AE4C,U+AE4E,U+AE68,U+AEBE,U+AED8,U+AF2D,U+AF43,U+AF49,U+AF65,U+AFB8-AFB9,U+B044,U+B04A,U+B054,U+B05D,U+B07C,U+B098-B099,U+B0A0,U+B0A8,U+B0AC-B0AD,U+B0B4,U+B108,U+B110,U+B118,U+B123-B124,U+B137,U+B178,U+B192-B193,U+B204,U+B208,U+B20C,U+B215,U+B290,U+B294,U+B298,U+B2A6,U+B2C8-B2C9,U+B2E4-B2E5,U+B2E8,U+B2EB-B2EC,U+B2F4,U+B2F9,U+B300,U+B354-B355,U+B35C,U+B369,U+B36E,U+B370,U+B378,U+B3C4,U+B3CC,U+B3D9,U+B3FC,U+B410,U+B418,U+B41C,U+B450,U+B465,U+B4A4,U+B4B7,U+B4DC-B4DD,U+B4E4,U+B4F1,U+B514,U+B524,U+B52A,U+B530,U+B561,U+B5A0,U+B5A8,U+B5B4,U+B5D0,U+B6F0,U+B728,U+B72C,U+B744,U+B77C-B77D,U+B780,U+B78C,U+B790,U+B797-B798,U+B79C,U+B7A8,U+B7EC-B7ED,U+B800,U+B808,U+B824-B825,U+B838,U+B85C-B85D,U+B86C-B86D,U+B8CC,U+B8E8-B8E9,U+B974,U+B978,U+B97C,U+B984,U+B9AC,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9C1,U+B9C8-B9C9,U+B9CC,U+B9D0,U+B9DE,U+B9E4,U+B9F5,U+BA3C,U+BA48,U+BA4B,U+BA4D,U+BA54,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BAAC,U+BABB,U+BB18,U+BB34,U+BB38,U+BB3C,U+BBF8,U+BC14,U+BC18,U+BC1B-BC1C,U+BC1F,U+BC24,U+BC27,U+BC29,U+BC2D,U+BC31,U+BC84,U+BC88,U+BC95,U+BC97,U+BC9A,U+BCBC-BCBD,U+BCC0,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD09,U+BD80,U+BD84,U+BD88-BD89,U+BD95,U+BD99,U+BE0C,U+BE14,U+BE44-BE45,U+BE48,U+BE57,U+BE59,U+BE60,U+BE64,U+BE68,U+BFCC,U+C0AC,U+C0B0,U+C0BC,U+C0C1,U+C0C8-C0C9,U+C11C-C11D,U+C120,U+C12F,U+C131,U+C138,U+C158,U+C18C-C18D,U+C190,U+C218,U+C21C,U+C220,U+C22B,U+C22D,U+C232,U+C2A4,U+C2AC,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2EC,U+C313,U+C368,U+C4F0,U+C4F8,U+C544-C545,U+C548,U+C54A,U+C54C,U+C554,U+C557-C558,U+C55E,U+C560-C561,U+C57C,U+C591,U+C5B4,U+C5B8,U+C5BC,U+C5C6,U+C5C8,U+C5D0,U+C5EC,U+C5F0,U+C5F4,U+C600-C601,U+C606,U+C608,U+C624,U+C628,U+C62C,U+C635,U+C640,U+C644,U+C654-C655,U+C67C,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C0,U+C6CC,U+C6D0,U+C6D4,U+C704,U+C720,U+C73C,U+C740,U+C744,U+C74C,U+C758,U+C774,U+C778,U+C77C,U+C784,U+C788,U+C78E,U+C790-C791,U+C7A0-C7A1,U+C7A5,U+C7AC,U+C800,U+C804,U+C808,U+C810,U+C815-C816,U+C838,U+C84C,U+C870,U+C88C,U+C8FC,U+C900,U+C904,U+C911,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9DC,U+CABD,U+CBE4,U+CC14,U+CC28-CC29,U+CC3C-CC3E,U+CC44,U+CC98,U+CCAB,U+CCAD,U+CCB4,U+CCE4,U+CD08,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA9,U+CDB0,U+CDE8,U+CE35,U+CE5C,U+CE60,U+CE6D,U+CE74,U+CE78,U+CE90,U+CEA0,U+CEE8,U+CEF9,U+CF1C,U+CF54,U+CF58,U+CF69,U+D034,U+D06C,U+D070,U+D0A4,U+D0AC,U+D0C0,U+D0C4,U+D0C8,U+D0D4,U+D0DD,U+D130,U+D14C,U+D150,U+D1A0-D1A1,U+D1B5,U+D22C,U+D280,U+D2A4,U+D2B8,U+D2BC,U+D2C8,U+D30C,U+D398,U+D3EC-D3ED,U+D3F0,U+D48D,U+D504,U+D50C,U+D53C-D53D,U+D540,U+D544,U+D558,U+D55C,U+D560,U+D568,U+D56D,U+D574,U+D588-D589,U+D5A5,U+D611,U+D614,U+D648-D649,U+D64D,U+D654-D655,U+D658,U+D669,U+D68C,U+D6A8,U+D718,U+D750,U+D758-D759,U+D769,U+D770,U+D788,U+D790,U+D79D}
+@font-face{font-family:'Gothic A1';font-style:normal;font-weight:600;font-display:swap;src:url(f/ga6.woff2) format('woff2');unicode-range:U+20-7E,U+B0,U+B7,U+CD,U+DC,U+2032,U+2190-2192,U+2196-2197,U+25B6,U+25C0,U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC11,U+AC14-AC15,U+AC19,U+AC1C,U+AC70,U+AC74,U+AC77,U+AC80,U+AC8C,U+ACA8,U+ACB0,U+ACBC-ACBD,U+ACC4,U+ACE0-ACE1,U+ACE7-ACE8,U+ACF5,U+ACFC,U+AD11,U+AD50,U+AD6C-AD6D,U+AD74,U+ADF8,U+AE00,U+AE08-AE09,U+AE30,U+AE34,U+AE38,U+AE4C,U+AE4E,U+AE68,U+AEBE,U+AED8,U+AF2D,U+AF43,U+AF49,U+AF65,U+AFB8-AFB9,U+B044,U+B04A,U+B054,U+B05D,U+B07C,U+B098-B099,U+B0A0,U+B0A8,U+B0AC-B0AD,U+B0B4,U+B108,U+B110,U+B118,U+B123-B124,U+B137,U+B178,U+B192-B193,U+B204,U+B208,U+B20C,U+B215,U+B290,U+B294,U+B298,U+B2A6,U+B2C8-B2C9,U+B2E4-B2E5,U+B2E8,U+B2EB-B2EC,U+B2F4,U+B2F9,U+B300,U+B354-B355,U+B35C,U+B369,U+B36E,U+B370,U+B378,U+B3C4,U+B3CC,U+B3D9,U+B3FC,U+B410,U+B418,U+B41C,U+B450,U+B465,U+B4A4,U+B4B7,U+B4DC-B4DD,U+B4E4,U+B4F1,U+B514,U+B524,U+B52A,U+B530,U+B561,U+B5A0,U+B5A8,U+B5B4,U+B5D0,U+B6F0,U+B728,U+B72C,U+B744,U+B77C-B77D,U+B780,U+B78C,U+B790,U+B797-B798,U+B79C,U+B7A8,U+B7EC-B7ED,U+B800,U+B808,U+B824-B825,U+B838,U+B85C-B85D,U+B86C-B86D,U+B8CC,U+B8E8-B8E9,U+B974,U+B978,U+B97C,U+B984,U+B9AC,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9C1,U+B9C8-B9C9,U+B9CC,U+B9D0,U+B9DE,U+B9E4,U+B9F5,U+BA3C,U+BA48,U+BA4B,U+BA4D,U+BA54,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BAAC,U+BABB,U+BB18,U+BB34,U+BB38,U+BB3C,U+BBF8,U+BC14,U+BC18,U+BC1B-BC1C,U+BC1F,U+BC24,U+BC27,U+BC29,U+BC2D,U+BC31,U+BC84,U+BC88,U+BC95,U+BC97,U+BC9A,U+BCBC-BCBD,U+BCC0,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD09,U+BD80,U+BD84,U+BD88-BD89,U+BD95,U+BD99,U+BE0C,U+BE14,U+BE44-BE45,U+BE48,U+BE57,U+BE59,U+BE60,U+BE64,U+BE68,U+BFCC,U+C0AC,U+C0B0,U+C0BC,U+C0C1,U+C0C8-C0C9,U+C11C-C11D,U+C120,U+C12F,U+C131,U+C138,U+C158,U+C18C-C18D,U+C190,U+C218,U+C21C,U+C220,U+C22B,U+C22D,U+C232,U+C2A4,U+C2AC,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2EC,U+C313,U+C368,U+C4F0,U+C4F8,U+C544-C545,U+C548,U+C54A,U+C54C,U+C554,U+C557-C558,U+C55E,U+C560-C561,U+C57C,U+C591,U+C5B4,U+C5B8,U+C5BC,U+C5C6,U+C5C8,U+C5D0,U+C5EC,U+C5F0,U+C5F4,U+C600-C601,U+C606,U+C608,U+C624,U+C628,U+C62C,U+C635,U+C640,U+C644,U+C654-C655,U+C67C,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C0,U+C6CC,U+C6D0,U+C6D4,U+C704,U+C720,U+C73C,U+C740,U+C744,U+C74C,U+C758,U+C774,U+C778,U+C77C,U+C784,U+C788,U+C78E,U+C790-C791,U+C7A0-C7A1,U+C7A5,U+C7AC,U+C800,U+C804,U+C808,U+C810,U+C815-C816,U+C838,U+C84C,U+C870,U+C88C,U+C8FC,U+C900,U+C904,U+C911,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9DC,U+CABD,U+CBE4,U+CC14,U+CC28-CC29,U+CC3C-CC3E,U+CC44,U+CC98,U+CCAB,U+CCAD,U+CCB4,U+CCE4,U+CD08,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA9,U+CDB0,U+CDE8,U+CE35,U+CE5C,U+CE60,U+CE6D,U+CE74,U+CE78,U+CE90,U+CEA0,U+CEE8,U+CEF9,U+CF1C,U+CF54,U+CF58,U+CF69,U+D034,U+D06C,U+D070,U+D0A4,U+D0AC,U+D0C0,U+D0C4,U+D0C8,U+D0D4,U+D0DD,U+D130,U+D14C,U+D150,U+D1A0-D1A1,U+D1B5,U+D22C,U+D280,U+D2A4,U+D2B8,U+D2BC,U+D2C8,U+D30C,U+D398,U+D3EC-D3ED,U+D3F0,U+D48D,U+D504,U+D50C,U+D53C-D53D,U+D540,U+D544,U+D558,U+D55C,U+D560,U+D568,U+D56D,U+D574,U+D588-D589,U+D5A5,U+D611,U+D614,U+D648-D649,U+D64D,U+D654-D655,U+D658,U+D669,U+D68C,U+D6A8,U+D718,U+D750,U+D758-D759,U+D769,U+D770,U+D788,U+D790,U+D79D}
+@font-face{font-family:'Gothic A1';font-style:normal;font-weight:800;font-display:swap;src:url(f/ga8.woff2) format('woff2');unicode-range:U+20-7E,U+B0,U+B7,U+CD,U+DC,U+2032,U+2190-2192,U+2196-2197,U+25B6,U+25C0,U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC11,U+AC14-AC15,U+AC19,U+AC1C,U+AC70,U+AC74,U+AC77,U+AC80,U+AC8C,U+ACA8,U+ACB0,U+ACBC-ACBD,U+ACC4,U+ACE0-ACE1,U+ACE7-ACE8,U+ACF5,U+ACFC,U+AD11,U+AD50,U+AD6C-AD6D,U+AD74,U+ADF8,U+AE00,U+AE08-AE09,U+AE30,U+AE34,U+AE38,U+AE4C,U+AE4E,U+AE68,U+AEBE,U+AED8,U+AF2D,U+AF43,U+AF49,U+AF65,U+AFB8-AFB9,U+B044,U+B04A,U+B054,U+B05D,U+B07C,U+B098-B099,U+B0A0,U+B0A8,U+B0AC-B0AD,U+B0B4,U+B108,U+B110,U+B118,U+B123-B124,U+B137,U+B178,U+B192-B193,U+B204,U+B208,U+B20C,U+B215,U+B290,U+B294,U+B298,U+B2A6,U+B2C8-B2C9,U+B2E4-B2E5,U+B2E8,U+B2EB-B2EC,U+B2F4,U+B2F9,U+B300,U+B354-B355,U+B35C,U+B369,U+B36E,U+B370,U+B378,U+B3C4,U+B3CC,U+B3D9,U+B3FC,U+B410,U+B418,U+B41C,U+B450,U+B465,U+B4A4,U+B4B7,U+B4DC-B4DD,U+B4E4,U+B4F1,U+B514,U+B524,U+B52A,U+B530,U+B561,U+B5A0,U+B5A8,U+B5B4,U+B5D0,U+B6F0,U+B728,U+B72C,U+B744,U+B77C-B77D,U+B780,U+B78C,U+B790,U+B797-B798,U+B79C,U+B7A8,U+B7EC-B7ED,U+B800,U+B808,U+B824-B825,U+B838,U+B85C-B85D,U+B86C-B86D,U+B8CC,U+B8E8-B8E9,U+B974,U+B978,U+B97C,U+B984,U+B9AC,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9C1,U+B9C8-B9C9,U+B9CC,U+B9D0,U+B9DE,U+B9E4,U+B9F5,U+BA3C,U+BA48,U+BA4B,U+BA4D,U+BA54,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BAAC,U+BABB,U+BB18,U+BB34,U+BB38,U+BB3C,U+BBF8,U+BC14,U+BC18,U+BC1B-BC1C,U+BC1F,U+BC24,U+BC27,U+BC29,U+BC2D,U+BC31,U+BC84,U+BC88,U+BC95,U+BC97,U+BC9A,U+BCBC-BCBD,U+BCC0,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD09,U+BD80,U+BD84,U+BD88-BD89,U+BD95,U+BD99,U+BE0C,U+BE14,U+BE44-BE45,U+BE48,U+BE57,U+BE59,U+BE60,U+BE64,U+BE68,U+BFCC,U+C0AC,U+C0B0,U+C0BC,U+C0C1,U+C0C8-C0C9,U+C11C-C11D,U+C120,U+C12F,U+C131,U+C138,U+C158,U+C18C-C18D,U+C190,U+C218,U+C21C,U+C220,U+C22B,U+C22D,U+C232,U+C2A4,U+C2AC,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2EC,U+C313,U+C368,U+C4F0,U+C4F8,U+C544-C545,U+C548,U+C54A,U+C54C,U+C554,U+C557-C558,U+C55E,U+C560-C561,U+C57C,U+C591,U+C5B4,U+C5B8,U+C5BC,U+C5C6,U+C5C8,U+C5D0,U+C5EC,U+C5F0,U+C5F4,U+C600-C601,U+C606,U+C608,U+C624,U+C628,U+C62C,U+C635,U+C640,U+C644,U+C654-C655,U+C67C,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C0,U+C6CC,U+C6D0,U+C6D4,U+C704,U+C720,U+C73C,U+C740,U+C744,U+C74C,U+C758,U+C774,U+C778,U+C77C,U+C784,U+C788,U+C78E,U+C790-C791,U+C7A0-C7A1,U+C7A5,U+C7AC,U+C800,U+C804,U+C808,U+C810,U+C815-C816,U+C838,U+C84C,U+C870,U+C88C,U+C8FC,U+C900,U+C904,U+C911,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9DC,U+CABD,U+CBE4,U+CC14,U+CC28-CC29,U+CC3C-CC3E,U+CC44,U+CC98,U+CCAB,U+CCAD,U+CCB4,U+CCE4,U+CD08,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA9,U+CDB0,U+CDE8,U+CE35,U+CE5C,U+CE60,U+CE6D,U+CE74,U+CE78,U+CE90,U+CEA0,U+CEE8,U+CEF9,U+CF1C,U+CF54,U+CF58,U+CF69,U+D034,U+D06C,U+D070,U+D0A4,U+D0AC,U+D0C0,U+D0C4,U+D0C8,U+D0D4,U+D0DD,U+D130,U+D14C,U+D150,U+D1A0-D1A1,U+D1B5,U+D22C,U+D280,U+D2A4,U+D2B8,U+D2BC,U+D2C8,U+D30C,U+D398,U+D3EC-D3ED,U+D3F0,U+D48D,U+D504,U+D50C,U+D53C-D53D,U+D540,U+D544,U+D558,U+D55C,U+D560,U+D568,U+D56D,U+D574,U+D588-D589,U+D5A5,U+D611,U+D614,U+D648-D649,U+D64D,U+D654-D655,U+D658,U+D669,U+D68C,U+D6A8,U+D718,U+D750,U+D758-D759,U+D769,U+D770,U+D788,U+D790,U+D79D}
+@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-display:swap;src:url(f/bc.woff2) format('woff2');unicode-range:U+20-7E,U+B0,U+B7,U+CD,U+DC,U+2032}
 :root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);color-scheme:light;--sign:#ffd400;--ink:#14213a;--red:#d8232a;--snow:#fff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -284,6 +288,7 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
 #row{margin-top:16px;gap:0 6px}#row button,#row #rk{height:46px;padding:0 12px;gap:8px;font-size:16px;font-weight:800;color:#e6f0fa;text-shadow:0 1px 4px #08142a}#row svg{width:21px;height:21px}#row #rk{display:none;color:#ffe27a}.ranked .home #row #rk{display:flex}#row #set:disabled{opacity:.45}@media(max-width:374px){#row{gap:0 2px}#row button,#row #rk{padding:0 7px;font-size:15px;gap:6px}}@media(max-width:345px){#row{gap:0}#row button,#row #rk{padding:0 6px;font-size:14.5px;gap:5px}#row svg{width:18px;height:18px}}@media(max-height:520px){#row{margin-top:10px}#row button,#row #rk{height:40px}}
 #opts{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;gap:12px;overflow-y:auto;overscroll-behavior:contain;padding:calc(max(2.4vh,14px) + var(--st)) calc(16px + var(--sr)) calc(max(3vh,18px) + var(--sb)) calc(16px + var(--sl));color:#fff;background:linear-gradient(#0b1b38fb,#08142afd);word-break:keep-all;touch-action:pan-y}
 #opts[hidden]{display:none}#opts>*{width:min(100%,440px)}#opts header{display:flex;align-items:center;gap:10px;flex:none}#opts h2{flex:1;margin:0;font:400 32px/44px "Black Han Sans",sans-serif;transform:skewX(-8deg)}
+#keep[hidden]{display:none}#keep small{display:block}#fill{flex:none;height:42px;padding:0 13px;border-radius:5px;background:linear-gradient(90deg,#ffd400 var(--p,0%),#5fd4f5 0);color:#08142a;font:400 16px/42px "Black Han Sans",sans-serif;transform:skewX(-10deg);white-space:nowrap}#fill:disabled{opacity:.45}#fill[hidden]{display:none}#ver{margin:12px 0 0;text-align:center;font:700 13px/1.4 "Gothic A1","Apple SD Gothic Neo",sans-serif;color:#8ea3bb}#ver:empty{display:none}#keep span{white-space:normal}#hs{margin:10px 2px 0;font:600 14px/1.5 "Gothic A1","Apple SD Gothic Neo",sans-serif;color:#b9c9da}#hs[hidden]{display:none}@media(orientation:portrait){#keep{flex-wrap:wrap;height:auto}#fill{flex:1 0 100%;margin:2px 0 6px}}
 #optx{width:46px;height:44px;margin-right:-4px;border-radius:8px;background:#ffffff1a;display:grid;place-items:center}#optx svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
 #optb>div{display:flex;flex-direction:column;gap:7px}#optb h3{display:flex;align-items:baseline;gap:9px;margin:18px 2px 3px;font:400 20px/1.2 "Black Han Sans",sans-serif}#optb small{font:700 13px/1.3 "Gothic A1","Apple SD Gothic Neo",sans-serif;color:#b9cadb}
 .op{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 14px;border-radius:6px;background:#ffffff12;color:#fff;text-align:left}.op>svg{flex:none;width:23px;height:23px;fill:none;stroke:#a5e6ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -342,10 +347,13 @@ body{background-size:max(100vw,140vh) auto;background-position:center top;backgr
       <button id="mus" class="op"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span>음악<small>빨리 달릴수록 신나게</small></span><i class="sw"></i></button>
       <button id="snd" class="op"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9zM18 8.500a5 5 0 0 1 0 7"/></svg><span>효과음<small>꽃, 점프, 뒷바퀴 소리</small></span><i class="sw"></i></button>
       <div class="op"><svg viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 3-4 6 10zM17 5h.01"/></svg><span>화질</span><p id="gfx" class="seg" role="group" aria-label="화질"><button data-q="자동">자동</button><button data-q="높음">높음</button><button data-q="가벼움">가벼움</button></p></div>
+      <div class="op" id="keep" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4.500 4.500 0 0 1-.6-8.960A6 6 0 0 1 18 8.500a4.750 4.750 0 0 1 .5 9.400M12 11v9M8.500 16.800 12 20.300l3.500-3.500"/></svg><span>인터넷 없이 달리기<small id="kept" role="status"></small></span><button id="fill">모두 받기</button></div>
+      <p id="hs" hidden>아이폰은 일주일쯤 안 열면 저장한 맵과 기록이 지워질 수 있어요. 공유 버튼에서 <b>홈 화면에 추가</b>를 해서 쓰면 더 안전해요. 대신 홈 화면 쪽은 기록이 따로라서 새로 시작해요.</p>
     </div>
     <div>
       <h3>조작법</h3><ul class="how" id="keys"></ul>
       <h3>공중 묘기<small>부스트 버튼이 파랗게 켜지면</small></h3><ul class="how air"><li><b>톡</b>백플립</li><li><b>꾹</b>눕히기</li><li><b>◀▶ + 톡</b>360 스핀</li></ul>
+      <p id="ver"></p>
     </div>
   </div>
 </section>
@@ -4926,7 +4934,7 @@ function finish(){
       ${next?`<p>${next[0]}까지<b class="n">${(S.t-next[1]+.05).toFixed(1)}</b>초</p>`:''}
       ${gd!==null?`<p class="gd">${foe}보다<b class="n">${abs(gd).toFixed(1)}</b>초 ${gd<0?'빨랐어요':'늦었어요'}</p>`:saved==1?'<p class="gd">이 주행이 고스트로 저장됐어요</p>':''}
       <dl><div><dt>넘어짐</dt><dd>${S.crashes}<small>번</small></dd></div><div><dt>묘기</dt><dd>${S.tricks}<small>번</small></dd></div><div><dt>${MAP.flower}</dt><dd>${S.pick}<small>개</small></dd></div></dl>`;
-    const nb=$('next');nb.hidden=!(nx<MAPS.length&&opened(nx)&&(S.key==nx||!record(MAPS[nx])));if(!nb.hidden){nb.textContent=MAPS[nx].name+' 달리기';nb.onclick=()=>{here=nx;STORE.set('downhill-map',MAPS[nx].id);depart()}}
+    const nb=$('next');nb.hidden=!(nx<MAPS.length&&opened(nx)&&(S.key==nx||!record(MAPS[nx])))||KEEP.off()&&!KEEP.has(MAPS[nx]);if(!nb.hidden){nb.textContent=MAPS[nx].name+' 달리기';nb.onclick=()=>{here=nx;STORE.set('downhill-map',MAPS[nx].id);depart()}}
     panel('result','한 번 더');standing(MAP,rec)})},calm||!pickMoments().length?2300:1500);
 }
 function panel(kind,label){
@@ -5141,6 +5149,64 @@ return {id:MAP.id,ghost:summon,pals,get set(){return palsUp==2},hold(v){held=v;i
   duel:lineup,
   start(sky){play(true,sky)},close(){live=false;undo.forEach(f=>{try{f()}catch(e){}})}};
 };
+/* ---------- riding without the internet: sw.js keeps the files on the phone; this side looks what is there, asks for the rest and changes to a new version between rides ---------- */
+const KEEP=(()=>{
+  const tag=document.querySelector('meta[name=keep]'),SW=navigator.serviceWorker,on=!!tag&&!!SW&&window.isSecureContext,K={on,have:null,kb:{},job:null,done:0,all:0},off=()=>navigator.onLine===false;
+  const dir=m=>m.thumb.split('/')[0]+'/',needs=m=>m.needs??=[...new Set([...filesOf(m.id).map(f=>f[0]),...['riff','beat','rush'].map(n=>dir(m)+n+'.mp3'),...[1,2,3].map(k=>m.view+k+'.webp'),`e/${m.id}_far.webp`,`e/${m.id}_near.webp`])];
+  // only Safari on an iPhone or iPad clears pages that were not opened for a while, and not those on the home screen
+  K.apple=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;K.has=m=>!K.on||!K.have||needs(m).every(p=>K.have.has(p));K.off=()=>K.on&&!!K.have&&off();
+  const lack=l=>[...new Set(l.flatMap(needs))].filter(p=>!K.have.has(p)),kb=l=>l.reduce((a,p)=>a+(K.kb[p]||0),0);
+  const mb=k=>k<950?Math.max(1,Math.round(k/100))/10+'MB':Math.round(k/1000)+'MB';
+  const look=()=>new Promise(ok=>{const c=SW.controller;if(!c)return ok(false);const p=new MessageChannel(),w=setTimeout(()=>ok(false),5000);p.port1.onmessage=e=>{clearTimeout(w);K.have=new Set(e.data.have);K.kb=e.data.kb;paint();ok(true)};c.postMessage('state',[p.port2])});
+  // fetching is enough: whatever passes the keeper stays there
+  async function fetchAll(maps,tell){
+    const q=lack(maps);let bad=0;K.all=kb(q);K.done=0;const mine=K.job={};
+    await Promise.all([1,2,3,4].map(async()=>{while(q.length&&K.job===mine&&bad<4){const p=q.shift();try{const r=await fetch(p);if(!r.ok)throw 0;await r.arrayBuffer();K.done+=K.kb[p]||0;if(tell)paint()}catch(e){bad++}}}));
+    if(K.job===mine)K.job=null;await look();return !bad;
+  }
+  function paint(){
+    const row=el('keep');if(!K.on||!K.have){row.hidden=true;return}row.hidden=false;el('hs').hidden=!K.apple;const b=el('fill'),t=el('kept'),n=MAPS.filter(K.has).length,left=kb(lack(MAPS)),mine=[...new Set(MAPS.filter(K.has).flatMap(needs))];b.hidden=!left;b.disabled=!K.big&&off();
+    if(K.big){const q=K.all?Math.min(99,Math.floor(K.done/K.all*100)):0;b.textContent='멈추기';b.style.setProperty('--p',q+'%');t.textContent=`받는 중 ${q}% · ${mb(K.all)}`;return}
+    b.style.setProperty('--p','0%');b.textContent=`모두 받기 ${mb(left)}`;
+    t.textContent=K.note||(left?`저장된 맵 ${n}개 · ${n?mb(kb(mine)):'0MB'}`:`아홉 맵을 모두 저장했어요 · ${mb(kb(mine))}`);
+  }
+  K.fill=async()=>{
+    if(K.big){K.quit=true;K.job=null;return}K.big=true;K.quit=false;K.note='';paint();try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
+    const ok=await fetchAll(MAPS,true);K.big=false;K.note=lack(MAPS).length&&!K.quit?ok?'폰에 저장할 자리가 모자라요':'인터넷이 끊겼어요. 다시 누르면 이어서 받아요':'';paint();shelf();
+  };
+  // the map that has just been built is kept without asking; its files are fresh in the browser, so this costs next to nothing
+  K.save=async m=>{if(!K.on||K.big||K.job||!K.have&&!await look()||K.has(m)||off())return;await fetchAll([m],false);if(!el('menu').hidden)shelf()};
+  // ---- new versions
+  let reg=null,had=on&&!!SW.controller,leaving=false,old=false;      // old: another window has changed to the new version already
+  const ripe=()=>!busy&&!leaving&&!el('menu').hidden&&el('menu').className=='home'&&['ranks','room','opts'].every(i=>el(i).hidden)&&!VS.net&&!K.big&&el('trip').hidden;
+  const change=()=>{leaving=true;shelf('새 버전으로 바꾸는 중이에요');el('go').disabled=true;reg.waiting.postMessage('go');setTimeout(()=>{leaving=false;shelf();if(world)el('go').disabled=false},6000)};
+  const settled=w=>new Promise(ok=>{const f=()=>{if(w.state!='installing')ok()};w.addEventListener('statechange',f);f()});
+  if(on){
+    SW.addEventListener('controllerchange',()=>{if(had&&leaving){location.reload();return}old=had;had=true;look().then(()=>{if(world)K.save(MAPS[here])})});
+    addEventListener('online',()=>{paint();if(!el('menu').hidden)shelf();if(reg)reg.update().catch(()=>{});later()});addEventListener('offline',()=>{paint();if(!el('menu').hidden)shelf()});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reg&&!off())reg.update().catch(()=>{})});
+    setInterval(()=>{if(old&&ripe()){leaving=true;location.reload()}else if(reg&&reg.waiting&&had&&ripe())change()},2000);
+  }
+  // before anything is built: is there a newer version? the question is a small one; without an answer the ride starts with what is here
+  K.start=async()=>{
+    if(!on||!SW.controller)return;await look();
+    try{reg=await SW.getRegistration();if(!reg||off())return;
+      if(!reg.waiting)await Promise.race([reg.update().catch(()=>{}),nap(1500)]);const w=reg.installing;
+      if(w){el('go').textContent='새 버전을 받는 중';await Promise.race([settled(w),nap(9000)])}
+      if(reg.waiting){change();await nap(5000)}}catch(e){}
+  };
+  // the very first visit: the game comes first, then the keeper
+  K.join=async()=>{if(!on)return;try{reg=await SW.register('sw.js',{updateViaCache:'none'});if(SW.controller){await look();K.save(MAPS[here])}}catch(e){}};
+  K.paint=paint;K.version=tag?tag.content:'';return K;
+})();
+// a record made without the internet waits for it
+const waiting=()=>{try{return JSON.parse(STORE.get('downhill-wait'))||{}}catch(e){return {}}},await_=(id,on)=>{const w=waiting();if(on)w[id]=1;else delete w[id];STORE.set('downhill-wait',JSON.stringify(w))};
+let sending=false;
+async function later(){
+  if(!RANKS||!ME.n||sending||navigator.onLine===false)return;const add={};for(const id in waiting()){const m=MAPS.find(q=>q.id==id),t=m&&bestOf(m);if(!m||t===null||ME.up[id]<=t)await_(id,false);else add[id]=t}
+  if(!Object.keys(add).length)return;sending=true;
+  try{for(const [id,t] of Object.entries(add)){try{await put(ME.n,{[id]:t});await_(id,false);lists={}}catch(e){if(e.code==403)await_(id,false);else throw e}}}catch(e){}sending=false;
+}
 /* ---------- choosing a map ---------- */
 const CROWN='<svg class="crown" viewBox="0 0 20 16" aria-label="1위"><path d="M1 15V3l5 5 4-7 4 7 5-5v12z"/></svg>';
 function foeOf(m){                               // the ghosts to choose from on this map, and the one chosen
@@ -5193,9 +5259,12 @@ function leader(m){
     for(let i=0;i<Math.min(5,rows.length)&&!found;i++){const q=rows[i];let d=q.id==ME.id?rideAt(m.id,q.t):null;
       if(!d){const a=await fetch(`https://firestore.googleapis.com/v1/${RDOC}/ride_${m.id}/${q.id}`);if(a.status==404)continue;if(!a.ok)throw new Error('ride '+a.status);const f=(await a.json()).fields||{};d=Math.abs(num(f.t)-q.t)<.001&&f.d?f.d.stringValue:null}
       if(d&&whole(d,q.t,m))found={id:q.id,n:tidy(q.n)||'이름 없음',t:q.t,d,r:i+1}}
-    TOPS[m.id]=found;if(m==MAPS[here])ghostChip(el('menu').hidden?'':el('menu').className);return found})().catch(()=>{delete asking[m.id];return TOPS[m.id]||null});
+    TOPS[m.id]=found;if(found)letters(found.n);if(m==MAPS[here])ghostChip(el('menu').hidden?'':el('menu').className);return found})().catch(()=>{delete asking[m.id];return TOPS[m.id]||null});
   asking[m.id]={job,at:performance.now()};return job;
 }
+// the copy for the web carries the letters the game itself uses; a nickname with others asks for the rest once
+const LETTERS="\\u{20}-\\u{5f}\\u{61}-\\u{7e}\\u{ac00}-\\u{ac01}\\u{ac04}\\u{ac08}\\u{ac10}-\\u{ac11}\\u{ac14}-\\u{ac15}\\u{ac19}\\u{ac1c}\\u{ac70}\\u{ac74}\\u{ac77}\\u{ac80}\\u{ac8c}\\u{aca8}\\u{acb0}\\u{acbc}-\\u{acbd}\\u{acc4}\\u{ace0}-\\u{ace1}\\u{ace7}-\\u{ace8}\\u{acf5}\\u{acfc}\\u{ad11}\\u{ad50}\\u{ad6c}-\\u{ad6d}\\u{ad74}\\u{adf8}\\u{ae00}\\u{ae08}-\\u{ae09}\\u{ae30}\\u{ae34}\\u{ae38}\\u{ae4c}\\u{ae4e}\\u{ae68}\\u{aebe}\\u{aed8}\\u{af2d}\\u{af43}\\u{af49}\\u{af65}\\u{afb8}-\\u{afb9}\\u{b044}\\u{b04a}\\u{b054}\\u{b05d}\\u{b07c}\\u{b098}-\\u{b099}\\u{b0a0}\\u{b0a8}\\u{b0ac}-\\u{b0ad}\\u{b0b4}\\u{b108}\\u{b110}\\u{b118}\\u{b123}-\\u{b124}\\u{b137}\\u{b178}\\u{b192}-\\u{b193}\\u{b204}\\u{b208}\\u{b20c}\\u{b215}\\u{b290}\\u{b294}\\u{b298}\\u{b2a6}\\u{b2c8}-\\u{b2c9}\\u{b2e4}-\\u{b2e5}\\u{b2e8}\\u{b2eb}-\\u{b2ec}\\u{b2f4}\\u{b2f9}\\u{b300}\\u{b354}-\\u{b355}\\u{b35c}\\u{b369}\\u{b36e}\\u{b370}\\u{b378}\\u{b3c4}\\u{b3cc}\\u{b3d9}\\u{b3fc}\\u{b410}\\u{b418}\\u{b41c}\\u{b450}\\u{b465}\\u{b4a4}\\u{b4b7}\\u{b4dc}-\\u{b4dd}\\u{b4e4}\\u{b4f1}\\u{b514}\\u{b524}\\u{b52a}\\u{b530}\\u{b561}\\u{b5a0}\\u{b5a8}\\u{b5b4}\\u{b5d0}\\u{b6f0}\\u{b728}\\u{b72c}\\u{b744}\\u{b77c}-\\u{b77d}\\u{b780}\\u{b78c}\\u{b790}\\u{b797}-\\u{b798}\\u{b79c}\\u{b7a8}\\u{b7ec}-\\u{b7ed}\\u{b800}\\u{b808}\\u{b824}-\\u{b825}\\u{b838}\\u{b85c}-\\u{b85d}\\u{b86c}-\\u{b86d}\\u{b8cc}\\u{b8e8}-\\u{b8e9}\\u{b974}\\u{b978}\\u{b97c}\\u{b984}\\u{b9ac}\\u{b9b0}\\u{b9b4}\\u{b9bc}-\\u{b9bd}\\u{b9c1}\\u{b9c8}-\\u{b9c9}\\u{b9cc}\\u{b9d0}\\u{b9de}\\u{b9e4}\\u{b9f5}\\u{ba3c}\\u{ba48}\\u{ba4b}\\u{ba4d}\\u{ba54}\\u{ba70}\\u{ba74}\\u{ba85}\\u{baa8}-\\u{baa9}\\u{baac}\\u{babb}\\u{bb18}\\u{bb34}\\u{bb38}\\u{bb3c}\\u{bbf8}\\u{bc14}\\u{bc18}\\u{bc1b}-\\u{bc1c}\\u{bc1f}\\u{bc24}\\u{bc27}\\u{bc29}\\u{bc2d}\\u{bc31}\\u{bc84}\\u{bc88}\\u{bc95}\\u{bc97}\\u{bc9a}\\u{bcbc}-\\u{bcbd}\\u{bcc0}\\u{bcf4}-\\u{bcf5}\\u{bcf8}\\u{bcfc}\\u{bd09}\\u{bd80}\\u{bd84}\\u{bd88}-\\u{bd89}\\u{bd95}\\u{bd99}\\u{be0c}\\u{be14}\\u{be44}-\\u{be45}\\u{be48}\\u{be57}\\u{be59}\\u{be60}\\u{be64}\\u{be68}\\u{bfcc}\\u{c0ac}\\u{c0b0}\\u{c0bc}\\u{c0c1}\\u{c0c8}-\\u{c0c9}\\u{c11c}-\\u{c11d}\\u{c120}\\u{c12f}\\u{c131}\\u{c138}\\u{c158}\\u{c18c}-\\u{c18d}\\u{c190}\\u{c218}\\u{c21c}\\u{c220}\\u{c22b}\\u{c22d}\\u{c232}\\u{c2a4}\\u{c2ac}\\u{c2b9}\\u{c2dc}-\\u{c2dd}\\u{c2e0}\\u{c2ec}\\u{c313}\\u{c368}\\u{c4f0}\\u{c4f8}\\u{c544}-\\u{c545}\\u{c548}\\u{c54a}\\u{c54c}\\u{c554}\\u{c557}-\\u{c558}\\u{c55e}\\u{c560}-\\u{c561}\\u{c57c}\\u{c591}\\u{c5b4}\\u{c5b8}\\u{c5bc}\\u{c5c6}\\u{c5c8}\\u{c5d0}\\u{c5ec}\\u{c5f0}\\u{c5f4}\\u{c600}-\\u{c601}\\u{c606}\\u{c608}\\u{c624}\\u{c628}\\u{c62c}\\u{c635}\\u{c640}\\u{c644}\\u{c654}-\\u{c655}\\u{c67c}\\u{c694}\\u{c6a9}\\u{c6b0}\\u{c6b4}\\u{c6b8}\\u{c6c0}\\u{c6cc}\\u{c6d0}\\u{c6d4}\\u{c704}\\u{c720}\\u{c73c}\\u{c740}\\u{c744}\\u{c74c}\\u{c758}\\u{c774}\\u{c778}\\u{c77c}\\u{c784}\\u{c788}\\u{c78e}\\u{c790}-\\u{c791}\\u{c7a0}-\\u{c7a1}\\u{c7a5}\\u{c7ac}\\u{c800}\\u{c804}\\u{c808}\\u{c810}\\u{c815}-\\u{c816}\\u{c838}\\u{c84c}\\u{c870}\\u{c88c}\\u{c8fc}\\u{c900}\\u{c904}\\u{c911}\\u{c9c0}-\\u{c9c1}\\u{c9c4}\\u{c9c8}\\u{c9d0}-\\u{c9d1}\\u{c9dc}\\u{cabd}\\u{cbe4}\\u{cc14}\\u{cc28}-\\u{cc29}\\u{cc3c}-\\u{cc3e}\\u{cc44}\\u{cc98}\\u{ccab}\\u{ccad}\\u{ccb4}\\u{cce4}\\u{cd08}\\u{cd5c}\\u{cd94}-\\u{cd95}\\u{cd9c}\\u{cda9}\\u{cdb0}\\u{cde8}\\u{ce35}\\u{ce5c}\\u{ce60}\\u{ce6d}\\u{ce74}\\u{ce78}\\u{ce90}\\u{cea0}\\u{cee8}\\u{cef9}\\u{cf1c}\\u{cf54}\\u{cf58}\\u{cf69}\\u{d034}\\u{d06c}\\u{d070}\\u{d0a4}\\u{d0ac}\\u{d0c0}\\u{d0c4}\\u{d0c8}\\u{d0d4}\\u{d0dd}\\u{d130}\\u{d14c}\\u{d150}\\u{d1a0}-\\u{d1a1}\\u{d1b5}\\u{d22c}\\u{d280}\\u{d2a4}\\u{d2b8}\\u{d2bc}\\u{d2c8}\\u{d30c}\\u{d398}\\u{d3ec}-\\u{d3ed}\\u{d3f0}\\u{d48d}\\u{d504}\\u{d50c}\\u{d53c}-\\u{d53d}\\u{d540}\\u{d544}\\u{d558}\\u{d55c}\\u{d560}\\u{d568}\\u{d56d}\\u{d574}\\u{d588}-\\u{d589}\\u{d5a5}\\u{d611}\\u{d614}\\u{d648}-\\u{d649}\\u{d64d}\\u{d654}-\\u{d655}\\u{d658}\\u{d669}\\u{d68c}\\u{d6a8}\\u{d718}\\u{d750}\\u{d758}-\\u{d759}\\u{d769}\\u{d770}\\u{d788}\\u{d790}\\u{d79d}";let more=!LETTERS;
+function letters(t){if(more||!t||!new RegExp('[^'+LETTERS+']','u').test(t))return;more=true;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@600;800&display=swap';document.head.insertBefore(l,document.querySelector('style'))}
 const tidy=s=>[...String(s).normalize('NFC').replace(/[\p{C}<>]/gu,'').replace(/\s+/g,' ').trim()].slice(0,8).join('');
 const trouble=e=>e.code==403?'이 기록은 올릴 수 없어요':e.code==429?'오늘은 순위가 꽉 찼어요. 내일 다시 해 주세요':'인터넷 연결을 확인하고 다시 눌러 주세요';
 const nameForm=(label,value='')=>`<form class="up"><input name="n" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="닉네임 (8자까지)" aria-label="닉네임"><button>${label}</button></form><p class="tip" role="status">닉네임은 모두에게 보여요. 본명은 쓰지 마세요.</p>`;
@@ -5215,12 +5284,12 @@ async function standing(m,rec,sent=false){
     if(ME.n){box.innerHTML=`<p>${sent?`<b>${up+1}위</b>에 올랐어요`:`내 순위 <b>${up+1}위</b>`}<small>전체 ${Math.max(all,up+1)}명</small></p>${see}`;open();return}
     el('menu').classList.add('ask');box.innerHTML=`<p>${all?`${rec?'이 기록은':'내 최고 기록은'} ${all+1}명 중 <b>${up+1}위</b>예요`:'아직 아무도 없어요. 첫 <b>1위</b>를 남겨 보세요'}</p>${nameForm('순위 올리기')}`;
     onName(box,async n=>{await put(n,{[m.id]:t});lists={};if(mine())await standing(m,rec,true)});
-  }catch(e){if(mine()){box.innerHTML=`<p>지금은 순위를 볼 수 없어요</p><button class="see">다시 시도</button>`;box.querySelector('.see').onclick=()=>standing(m,rec)}}
+  }catch(e){const cut=!e.code&&!(ME.up[m.id]<=t);if(cut&&ME.n)await_(m.id,true);if(mine()){box.innerHTML=`<p>${cut?`인터넷이 안 돼요<small>${ME.n?'기록은 저장했어요. 인터넷이 되면 순위에 올릴게요':'기록은 폰에 저장했어요'}</small>`:'지금은 순위를 볼 수 없어요'}</p><button class="see">다시 시도</button>`;box.querySelector('.see').onclick=()=>standing(m,rec)}}
 }
 // the full list
 let lists={},tabOn=null,renaming=false;
 const badge=(m,t,me)=>{const b=me&&record(m),q=MEDALS[b&&Math.abs(b.t-t)<.06?heldBy(m,b):medalOf(m,t)];return q?`<svg viewBox="0 0 17 20" role="img" aria-label="${q[0]}"><path d="M3 0h4l2 7-4 1zM14 0h-4L8 7l4 1z" fill="#d8232a"/><circle cx="8.500" cy="13" r="6.500" fill="${q[2]}"/><circle cx="8.500" cy="13" r="4.200" fill="${q[1]}"/></svg>`:'<s></s>'};
-const rowOf=(m,i,r)=>{const li=document.createElement('li');li.className=(r.id==ME.id?'me ':'')+(i<4?'top':'');li.innerHTML=`<i>${i}</i>${badge(m,r.t,r.id==ME.id)}<span></span><u>${clockText(r.t)}</u>`;li.querySelector('span').textContent=r.n;return li};
+const rowOf=(m,i,r)=>{letters(r.n);const li=document.createElement('li');li.className=(r.id==ME.id?'me ':'')+(i<4?'top':'');li.innerHTML=`<i>${i}</i>${badge(m,r.t,r.id==ME.id)}<span></span><u>${clockText(r.t)}</u>`;li.querySelector('span').textContent=r.n;return li};
 function tabs_(m,glide){
   const t=el('tabs');if(t.children.length!=MAPS.length)t.innerHTML=MAPS.map(q=>`<button data-id="${q.id}">${q.name}</button>`).join('');
   for(const b of t.children){const on=b.dataset.id==m.id;b.setAttribute('aria-pressed',on);if(on)t.scrollTo({left:b.offsetLeft-t.offsetLeft-(t.clientWidth-b.offsetWidth)/2,behavior:glide&&!still?'smooth':'auto'})}
@@ -5230,7 +5299,7 @@ async function ranks(m){
   tabs_(m,!first);foot.innerHTML='';
   const say_=(t,again)=>{ol.innerHTML='<li class="say"></li>';ol.firstChild.textContent=t;if(again){const b=document.createElement('button');b.textContent='다시 시도';b.onclick=()=>ranks(m);ol.firstChild.append(b)}};
   const old=lists[m.id];let q=old&&performance.now()-old.at<120000?old:null;
-  if(!q){say_('순위를 불러오는 중');try{const [rows,all]=await Promise.all([listOf(m),count(m)]);q=lists[m.id]={rows,all,at:performance.now()};if(ME.up[m.id]&&!rows.some(r=>r.id==ME.id))q.up=await count(m,ME.up[m.id])}catch(e){if(tabOn==m)say_('지금은 순위를 볼 수 없어요.',true);return}}
+  if(!q){say_('순위를 불러오는 중');try{const [rows,all]=await Promise.all([listOf(m),count(m)]);q=lists[m.id]={rows,all,at:performance.now()};if(ME.up[m.id]&&!rows.some(r=>r.id==ME.id))q.up=await count(m,ME.up[m.id])}catch(e){if(tabOn==m)say_(navigator.onLine===false?'순위는 인터넷이 있어야 볼 수 있어요. 기록은 폰에 그대로 있어요.':'지금은 순위를 볼 수 없어요.',true);return}}
   if(tabOn!=m||box.hidden)return;
   el('total').textContent=q.all?`전체 ${q.all}명`:'';ol.innerHTML='';ol.scrollTop=0;
   if(q.rows.length)q.rows.forEach((r,i)=>ol.append(rowOf(m,i+1,r)));else say_('아직 기록이 없어요. 첫 1위를 남겨 보세요!');
@@ -5273,14 +5342,15 @@ function shelf(note){
     return `<button class="map${ok?'':' shut'}" data-i="${i}" style="background-image:url(${m.thumb})"><i></i>${ok?'':'<svg class="key" viewBox="0 0 24 28" aria-hidden="true"><path d="M4 12h16v13H4zM8 12V8a4 4 0 0 1 8 0v4M12 17v4"/></svg>'}<span><b>${m.name}</b>${ok?`<em>${q?`<svg viewBox="0 0 17 20" role="img" aria-label="${q[0]}"><path d="M3 0h4l2 7-4 1zM14 0h-4L8 7l4 1z" fill="#d8232a"/><circle cx="8.500" cy="13" r="6.500" fill="${q[2]}"/><circle cx="8.500" cy="13" r="4.200" fill="${q[1]}"/></svg>`:''}${b?clockText(b.t):'첫 도전'}</em>`:`<em class="say">앞 맵을 ${clockText(p.medal[3]).slice(0,-2)} 안에<br>완주하면 열려요</em>`}</span></button>`}).join('');
   {const box=el('maps'),f=peek>=0?peek:here;if(box.said!==cards){box.innerHTML=cards;box.said=cards}if(!RING.seen){RING.seen=1;RING.at=f}else if(!RING.drag&&RING.to===null&&faceOf(RING.at)!=f)RING.at=f;ringDraw()}
   if(shut){const p=MAPS[peek-1];note??=`먼저 ${p.name}${(p.name.charCodeAt(p.name.length-1)-44032)%28?'을':'를'} ${clockText(p.medal[3]).slice(0,-2)} 안에 완주해 보세요`}
-  {const g=el('go');if(shut&&world){g.disabled=true;g.style.setProperty('--p','0%');g.textContent=LOCKED}else if(g.textContent==LOCKED){g.disabled=false;g.textContent='START'}}
+  const far=!shut&&KEEP.off()&&!KEEP.has(m)&&!loaded();if(far)note??='이 맵은 아직 저장하지 않았어요. 인터넷이 되면 달릴 수 있어요';
+  {const g=el('go');if((shut||far)&&world&&!busy){g.disabled=true;g.style.setProperty('--p','0%');g.textContent=shut?LOCKED:FAR}else if(g.textContent==LOCKED||g.textContent==FAR){g.disabled=false;g.textContent='START'}}
   el('line').textContent=note||m.line;el('line').className=note?'no':'';
   const mine=record(m),keys=here==0&&!mine,tips=keys?KEYS:!mine&&m.tips;el('how').hidden=!tips||shut;
   el('how').innerHTML=(tips||[]).map(([d,b,t],i)=>`<li><svg viewBox="0 0 24 24"${keys?'':' style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"'}><path fill-rule="evenodd" d="${d}"/></svg><b>${b}</b>${t}</li>`).join('');ghostChip('home');if(shut)el('gh').hidden=true;else if(opened(here))leader(m);
 }
 // what is set once: a page of its own, from the home screen as well as from a pause
 {const card=([d,b,t])=>`<li><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${d}"/></svg><b>${b}</b>${t}</li>`;el('keys').innerHTML=KEYS.map(card).join('');
-  el('set').onclick=()=>{soundOn();el('opts').hidden=false;el('opts').scrollTop=0;el('optx').focus({preventScroll:true})};el('optx').onclick=()=>{el('opts').hidden=true;if(!el('menu').hidden)el('set').focus({preventScroll:true})}}
+  el('fill').onclick=()=>KEEP.fill();el('ver').textContent=KEEP.version?'버전 '+KEEP.version:'';el('set').onclick=()=>{KEEP.paint();soundOn();el('opts').hidden=false;el('opts').scrollTop=0;el('optx').focus({preventScroll:true})};el('optx').onclick=()=>{el('opts').hidden=true;if(!el('menu').hidden)el('set').focus({preventScroll:true})}}
 const loaded=()=>!!world&&world.id==MAPS[here].id;
 function scenery(){
   const box=el('views'),m=MAPS[here],show=!!world&&!loaded(),now=box.lastElementChild;if(world)world.hold(show);
@@ -5290,7 +5360,7 @@ function scenery(){
 }
 function choose(i){here=i;STORE.set('downhill-map',MAPS[i].id);shelf();scenery();if(!busy)filesOf(MAPS[i].id).forEach(([p])=>grab(p).catch(()=>{}));EARTH.need(MAPS[i]).forEach(p=>p.catch(()=>{}))}
 /* ---------- the maps stand on a turning ring: push it sideways, or tap a card at the side ---------- */
-const RING={at:0,v:0,to:null,raf:0,drag:null,hush:0,seen:0},LOCKED='잠겨 있어요';let peek=-1,early=false;      // peek: a closed map that has been turned to the front
+const RING={at:0,v:0,to:null,raf:0,drag:null,hush:0,seen:0},LOCKED='잠겨 있어요',FAR='인터넷 필요';let peek=-1,early=false;      // peek: a closed map that has been turned to the front
 const lap=d=>{const n=MAPS.length;return ((d%n)+n*1.5)%n-n/2},faceOf=t=>{const n=MAPS.length;return ((Math.round(t)%n)+n)%n},reachOf=()=>{const b=el('maps'),c=b.firstElementChild;return Math.max(120,Math.min(b.clientWidth*.47,(c?c.offsetWidth:200)*.87))};
 function ringDraw(){
   const R=reachOf(),f=faceOf(RING.at);[...el('maps').children].forEach((c,i)=>{const d=lap(i-RING.at),q=Math.abs(d),a=d*1.0;
@@ -5401,7 +5471,7 @@ async function depart(){
   try{if(fresh){if(world){world.close();world=null}counter();loading();shelf();world=await WORLD(m,trip)||null}else if(trip)await trip.down}catch(e){console.error(e)}
   busy=false;el('views').textContent='';
   if(!world){failed();document.body.style.backgroundImage=`url(${m.thumb})`;shelf();if(trip)trip.land();return}
-  world.hold(false);const w=world,go=()=>{if(world===w)w.start(trip?trip.quick()?1.6:2.8:0)};if(trip)await trip.land(go);else go();
+  if(fresh)KEEP.save(m);world.hold(false);const w=world,go=()=>{if(world===w)w.start(trip?trip.quick()?1.6:2.8:0)};if(trip)await trip.land(go);else go();
 }
 /* ---------- racing friends, live: a room with six letters, four seats, one start for all. only the copy that names a store in <meta name="live"> has it ---------- */
 const LIVEAT=(document.querySelector('meta[name=live]')||{}).content||'';if(LIVEAT)document.documentElement.classList.add('live');
@@ -5415,6 +5485,7 @@ const vsPut=v=>{Object.assign(VS.my,v);if(VS.up&&VS.net)VS.net.update(vsPath('p/
 const vsRides=p=>{const n=vsN();return n>1&&p.r==n-1&&(p.g===undefined?!p.f:p.g!=n-1)},vsState=p=>p.r==vsN()&&p.l?'준비 완료':vsRides(p)?'달리는 중':p.l?'준비 전':'맵 받는 중';
 const DYE=['#ff4a36','#2f8dff','#ffc41f','#35c552'],vsWins=id=>VS.win[id]||0;
 function vsPaint(){
+  for(const k of SEATS)if(VS.p[k])letters(VS.p[k].n);
   if(el('room').hidden)return;const box=el('vsb'),tip_=`<p class="tip${VS.bad?' bad':''}" role="status"></p>`,typing=box.contains(document.activeElement)&&document.activeElement.tagName=='INPUT';
   if(!VS.code){
     const inv=VS.want,m=inv&&MAPS.find(q=>q.id==VS.wantMap),kind='door'+(inv||'');
@@ -5531,10 +5602,11 @@ function vsLeave(){
   Object.assign(VS,{net:null,code:'',seat:'',h:null,p:{},my:{},win:{},race:null,up:false,want:'',note:'',bad:false,job:null});document.documentElement.classList.remove('racing');el('room').hidden=true;el('vsb').dataset.kind='';if(location.search)history.replaceState(null,'',location.pathname);
   if(world){world.hold(false);if(world.home)world.home()}const back=()=>{if(VS.code)return;if(busy){setTimeout(back,300);return}if(!opened(here)){let i=here;while(i>0&&!opened(i))i--;visit(i)}else{shelf();scenery()}};back()
 }
-el('vs').onclick=()=>{if(busy&&!early)return;soundOn();el('room').hidden=false;el('vsb').dataset.kind='';VS.note='';if(world)world.hold(true);vsPaint()};
+el('vs').onclick=()=>{if(busy&&!early)return;soundOn();el('room').hidden=false;el('vsb').dataset.kind='';VS.note='';if(navigator.onLine===false){VS.note='친구 대결은 인터넷이 있어야 돼요.';VS.bad=true}if(world)world.hold(true);vsPaint()};
 el('vsx').onclick=vsLeave;
 addEventListener('pageshow',()=>{if(VS.net)VS.net.wake()});
-{const i=MAPS.findIndex(m=>m.id==STORE.get('downhill-map')),q=new URLSearchParams(location.search),k=(q.get('r')||'').toUpperCase(),j=MAPS.findIndex(m=>m.id==q.get('m')),asked=LIVEAT&&/^[A-HJ-NP-Z2-9]{6}$/.test(k);if(asked){VS.want=k;VS.wantMap=q.get('m');el('room').hidden=false;vsPaint()}visit(asked&&j>=0?j:i>0&&opened(i)?i:0)}
+{const i=MAPS.findIndex(m=>m.id==STORE.get('downhill-map')),q=new URLSearchParams(location.search),k=(q.get('r')||'').toUpperCase(),j=MAPS.findIndex(m=>m.id==q.get('m')),asked=LIVEAT&&/^[A-HJ-NP-Z2-9]{6}$/.test(k);if(asked){VS.want=k;VS.wantMap=q.get('m');el('room').hidden=false;vsPaint()}
+  let first=asked&&j>=0?j:i>0&&opened(i)?i:0;(async()=>{here=first;counter();loading();shelf();busy=true;await KEEP.start();busy=false;if(KEEP.off()&&!KEEP.has(MAPS[first])){const k=MAPS.findIndex((m,n)=>opened(n)&&KEEP.has(m));if(k>=0)first=k}await visit(first);await KEEP.join();later()})()}
 setTimeout(sendRides,5000);
 </script>
 </body>
